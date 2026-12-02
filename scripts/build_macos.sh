@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Đóng gói CIT Voice Studio cho macOS -> dist/CIT-Voice-Studio-v<version>-macos-<arch>.dmg
-# Người dùng mở .dmg rồi kéo "CIT Voice Studio" vào Applications.
+# Đóng gói VietVoice Studio cho macOS -> dist/VietVoice-Studio-v<version>-macos-<arch>.dmg
+# Người dùng mở .dmg rồi kéo "VietVoice Studio" vào Applications.
 # (bản Linux: build_linux.sh; bản Windows: build_desktop_exe.bat - ba script độc lập,
 #  sửa script này không ảnh hưởng hai bản kia).
 #
@@ -35,21 +35,21 @@ for arg in "$@"; do
 done
 
 ARCH="$(uname -m)"
-APP_NAME="CIT Voice Studio"
+APP_NAME="VietVoice Studio"
 APP="dist/${APP_NAME}.app"
 # Phiên bản lấy từ installer.iss để mọi hệ điều hành cùng một số phiên bản.
 VERSION="$(sed -n 's/^#define AppVersion *"\(.*\)".*/\1/p' scripts/installer.iss)"
 [[ -n "$VERSION" ]] || { echo "[ERROR] Không đọc được AppVersion trong scripts/installer.iss"; exit 1; }
-DMG="dist/CIT-Voice-Studio-v${VERSION}-macos-${ARCH}.dmg"
+DMG="dist/VietVoice-Studio-v${VERSION}-macos-${ARCH}.dmg"
 STAGE=".mac-stage"
 
 if [[ $BUILD_FRONTEND == 1 ]]; then
     echo "[+] 1/5 Build giao diện React..."
-    (cd app-desktop/cit-voice-app && npm ci --no-audit --no-fund && npm run build)
-elif [[ -f app-desktop/cit-voice-app/dist/index.html ]]; then
+    (cd app-desktop/vietvoice-app && npm ci --no-audit --no-fund && npm run build)
+elif [[ -f app-desktop/vietvoice-app/dist/index.html ]]; then
     echo "[+] 1/5 Dùng giao diện đã build sẵn."
 else
-    echo "[ERROR] Chưa có app-desktop/cit-voice-app/dist - bỏ --skip-frontend hoặc build trước."
+    echo "[ERROR] Chưa có app-desktop/vietvoice-app/dist - bỏ --skip-frontend hoặc build trước."
     exit 1
 fi
 
@@ -84,12 +84,12 @@ echo "[+] 4/5 Đóng gói bằng PyInstaller (.app)..."
 uv run pyinstaller --clean --noconfirm --onedir --windowed \
     --name "$APP_NAME" \
     --icon "assets/icons/icon.icns" \
-    --osx-bundle-identifier "vn.cit.voicestudio" \
+    --osx-bundle-identifier "io.github.letuanvu296.vietvoicestudio" \
     --paths src \
     --exclude-module torch --exclude-module torchaudio --exclude-module transformers \
-    --add-data "docs/cit-voice-studio.md:." \
+    --add-data "docs/vietvoice-studio.md:." \
     --add-data "DIEU-KHOAN.md:." \
-    --add-data "app-desktop/cit-voice-app/dist:app-desktop/cit-voice-app/dist" \
+    --add-data "app-desktop/vietvoice-app/dist:app-desktop/vietvoice-app/dist" \
     --collect-all onnxruntime --collect-all sea_g2p --collect-all soundfile \
     --collect-all tokenizers --collect-all vieneu --collect-all vieneu_utils \
     --collect-all pypdf --collect-all kaldi_native_fbank --collect-all soxr \
@@ -108,7 +108,7 @@ uv run pyinstaller --clean --noconfirm --onedir --windowed \
 # micro nếu Info.plist không khai báo lý do.
 PLIST="$APP/Contents/Info.plist"
 plutil -replace NSMicrophoneUsageDescription \
-    -string "CIT Voice Studio dùng micro để thu giọng mẫu khi nhân bản giọng nói." "$PLIST"
+    -string "VietVoice Studio dùng micro để thu giọng mẫu khi nhân bản giọng nói." "$PLIST"
 plutil -replace NSHighResolutionCapable -bool true "$PLIST"
 # Bản macOS tối thiểu theo wheel onnxruntime: arm64 1.24.4 = macosx_14_0, x86_64 1.23.2 = macosx_13_0.
 if [[ "$ARCH" == x86_64 ]]; then MIN_MACOS="13.0"; else MIN_MACOS="14.0"; fi

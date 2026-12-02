@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-22.04
     defaults:
       run:
-        working-directory: app-desktop/cit-voice-app
+        working-directory: app-desktop/vietvoice-app
     steps:
       - uses: actions/checkout@v4
 
@@ -42,7 +42,7 @@ jobs:
         with:
           node-version: "20"
           cache: npm
-          cache-dependency-path: app-desktop/cit-voice-app/package-lock.json
+          cache-dependency-path: app-desktop/vietvoice-app/package-lock.json
 
       - run: npm ci
       # Biome (ultracite): lỗi thì chặn, cảnh báo chỉ hiện ra để sửa dần.

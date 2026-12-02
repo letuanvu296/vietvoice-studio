@@ -1,6 +1,6 @@
-# Thông báo phần mềm bên thứ ba - CIT Voice Studio
+# Thông báo phần mềm bên thứ ba - VietVoice Studio
 
-CIT Voice Studio dùng các thành phần mã nguồn mở dưới đây. Mỗi thành phần giữ nguyên
+VietVoice Studio dùng các thành phần mã nguồn mở dưới đây. Mỗi thành phần giữ nguyên
 bản quyền và giấy phép của tác giả. Ghi công cho VieNeu-TTS, và các thành phần chỉ tải
 về máy khi người dùng bấm (hỗ trợ GPU, mô hình tải thêm), nằm trong file `NOTICE`.
 

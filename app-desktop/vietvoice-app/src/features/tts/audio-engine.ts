@@ -1,5 +1,5 @@
 /**
- * Streaming Audio Engine for CIT Voice Studio
+ * Streaming Audio Engine for VietVoice Studio
  * Supports:
  * - Real-time streaming playback via Web Audio API
  * - Audio analysis for real-time waveform visualization

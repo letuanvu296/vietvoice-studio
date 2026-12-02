@@ -1,10 +1,10 @@
 @echo off
 setlocal enabledelayedexpansion
-title CIT Voice Studio - Cap nhat
+title VietVoice Studio - Cap nhat
 cd /d "%~dp0"
 
 echo ================================================================
-echo            CIT Voice Studio - Cap nhat phien ban moi
+echo            VietVoice Studio - Cap nhat phien ban moi
 echo ================================================================
 echo.
 

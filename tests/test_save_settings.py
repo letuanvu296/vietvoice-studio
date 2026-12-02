@@ -133,7 +133,7 @@ def test_mo_thu_muc_duong_dan_co_dau_cach_dung_cu_phap_explorer(monkeypatch):
     calls = []
     monkeypatch.setattr(ss.sys, "platform", "win32")
     monkeypatch.setattr(ss.subprocess, "Popen", lambda cmd, *a, **k: calls.append(cmd))
-    p = Path(r"C:\Users\A\Downloads\cit-tts\cit_tts_Hải Đăng_1.mp3")
+    p = Path(r"C:\Users\A\Downloads\vietvoice-tts\vietvoice_tts_Hải Đăng_1.mp3")
     ss.open_path(p, reveal=True)
     assert calls == [f'explorer /select,"{p}"']
 

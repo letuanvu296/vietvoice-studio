@@ -6,7 +6,7 @@ import pytest
 # apps/web_stream.py nạp model thật trong thread nền ngay lúc import; thread đó gán
 # đè `vieneu` mà các test đã mock (test hỏng chập chờn) và có thể tải ~300 MB.
 # Phải đặt TRƯỚC khi bất kỳ test nào import web_stream.
-os.environ.setdefault("CIT_SKIP_MODEL_AUTOLOAD", "1")
+os.environ.setdefault("VIETVOICE_SKIP_MODEL_AUTOLOAD", "1")
 
 
 @pytest.fixture(autouse=True)

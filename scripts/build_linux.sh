@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Đóng gói CIT Voice Studio cho Linux -> dist/CIT-Voice-Studio-v<version>-linux-<arch>.tar.gz
-#                                   và dist/CIT-Voice-Studio-v<version>-<amd64|arm64>.deb
+# Đóng gói VietVoice Studio cho Linux -> dist/VietVoice-Studio-v<version>-linux-<arch>.tar.gz
+#                                   và dist/VietVoice-Studio-v<version>-<amd64|arm64>.deb
 # (bản macOS: build_macos.sh; bản Windows: build_desktop_exe.bat - ba script độc lập,
 #  sửa script này không ảnh hưởng hai bản kia).
 #
@@ -10,8 +10,8 @@
 #  - Không có cửa sổ riêng: app chạy trong Terminal và mở giao diện bằng trình duyệt
 #    (desktop_app.py tự chọn trên Linux), nên không cần nhóm `desktop`, không --windowed.
 #  - Kèm uv để app tự cài bộ GPU NVIDIA theo yêu cầu (xem apps/gpu_installer_linux.py).
-#  - Bản .deb cài vào /opt/cit-voice-studio (chỉ đọc) + lệnh `cit-voice-studio` + mục
-#    trong menu ứng dụng. Dữ liệu ghi được tự chuyển sang ~/CitVoiceStudio, mô hình đi
+#  - Bản .deb cài vào /opt/vietvoice-studio (chỉ đọc) + lệnh `vietvoice-studio` + mục
+#    trong menu ứng dụng. Dữ liệu ghi được tự chuyển sang ~/VietVoiceStudio, mô hình đi
 #    kèm được chép ra đó ở lần chạy đầu (apps/runtime_paths_linux.py).
 #  - Build trên glibc càng cũ càng tốt (CI dùng Ubuntu 22.04): bản build trên glibc mới
 #    không chạy được trên distro cũ hơn.
@@ -38,7 +38,7 @@ for arg in "$@"; do
 done
 
 ARCH="$(uname -m)"; [[ "$ARCH" == "aarch64" ]] && ARCH=arm64
-NAME="CIT-Voice-Studio"
+NAME="VietVoice-Studio"
 # Phiên bản lấy từ installer.iss để mọi hệ điều hành cùng một số phiên bản.
 VERSION="$(sed -n 's/^#define AppVersion *"\(.*\)".*/\1/p' scripts/installer.iss)"
 [[ -n "$VERSION" ]] || { echo "[ERROR] Không đọc được AppVersion trong scripts/installer.iss"; exit 1; }
@@ -46,11 +46,11 @@ OUT="dist/${NAME}-v${VERSION}-linux-${ARCH}"
 
 if [[ $BUILD_FRONTEND == 1 ]]; then
     echo "[+] 1/4 Build giao diện React..."
-    (cd app-desktop/cit-voice-app && npm ci --no-audit --no-fund && npm run build)
-elif [[ -f app-desktop/cit-voice-app/dist/index.html ]]; then
+    (cd app-desktop/vietvoice-app && npm ci --no-audit --no-fund && npm run build)
+elif [[ -f app-desktop/vietvoice-app/dist/index.html ]]; then
     echo "[+] 1/4 Dùng giao diện đã build sẵn."
 else
-    echo "[ERROR] Chưa có app-desktop/cit-voice-app/dist - bỏ --skip-frontend hoặc build trước."
+    echo "[ERROR] Chưa có app-desktop/vietvoice-app/dist - bỏ --skip-frontend hoặc build trước."
     exit 1
 fi
 
@@ -74,9 +74,9 @@ uv run pyinstaller --clean --noconfirm --onedir \
     --paths src \
     --exclude-module torch --exclude-module torchaudio --exclude-module transformers \
     --exclude-module webview \
-    --add-data "docs/cit-voice-studio.md:." \
+    --add-data "docs/vietvoice-studio.md:." \
     --add-data "DIEU-KHOAN.md:." \
-    --add-data "app-desktop/cit-voice-app/dist:app-desktop/cit-voice-app/dist" \
+    --add-data "app-desktop/vietvoice-app/dist:app-desktop/vietvoice-app/dist" \
     --add-binary "${UV_BIN}:tools" \
     --collect-all onnxruntime --collect-all sea_g2p --collect-all soundfile \
     --collect-all tokenizers --collect-all vieneu --collect-all vieneu_utils \
@@ -109,18 +109,18 @@ echo "[SUCCESS] ${OUT}.tar.gz"
 
 # ---- Gói .deb --------------------------------------------------------------
 case "$ARCH" in x86_64) DEB_ARCH=amd64 ;; *) DEB_ARCH="$ARCH" ;; esac
-# Tên file cùng kiểu các bản khác (CIT-Voice-Studio-v<version>-...); tên gói bên trong
-# vẫn là cit-voice-studio nên apt nhận bản mới là bản nâng cấp.
-DEB="dist/CIT-Voice-Studio-v${VERSION}-${DEB_ARCH}.deb"
+# Tên file cùng kiểu các bản khác (VietVoice-Studio-v<version>-...); tên gói bên trong
+# vẫn là vietvoice-studio nên apt nhận bản mới là bản nâng cấp.
+DEB="dist/VietVoice-Studio-v${VERSION}-${DEB_ARCH}.deb"
 PKG=".deb-stage"
 echo "[+] Tạo gói .deb ${VERSION}..."
 rm -rf "$PKG" "$DEB"
 mkdir -p "$PKG/DEBIAN" "$PKG/opt" "$PKG/usr/bin" "$PKG/usr/share/applications" \
     "$PKG/usr/share/metainfo"
 # Hard link thay vì chép ~600 MB (khác ổ đĩa thì chép).
-cp -al "$OUT" "$PKG/opt/cit-voice-studio" 2>/dev/null || cp -a "$OUT" "$PKG/opt/cit-voice-studio"
-printf '#!/bin/sh\nexec /opt/cit-voice-studio/CIT-Voice-Studio "$@"\n' > "$PKG/usr/bin/cit-voice-studio"
-cp packaging/linux/cit-voice-studio.desktop "$PKG/usr/share/applications/"
+cp -al "$OUT" "$PKG/opt/vietvoice-studio" 2>/dev/null || cp -a "$OUT" "$PKG/opt/vietvoice-studio"
+printf '#!/bin/sh\nexec /opt/vietvoice-studio/VietVoice-Studio "$@"\n' > "$PKG/usr/bin/vietvoice-studio"
+cp packaging/linux/vietvoice-studio.desktop "$PKG/usr/share/applications/"
 # Icon đủ cỡ: trước đây chỉ có 128px, trình khởi chạy/App Center cần 256/512 thì
 # không thấy logo.
 ICONS=assets/icons
@@ -128,32 +128,32 @@ for pair in "32x32:32x32.png" "64x64:64x64.png" "128x128:128x128.png" \
             "256x256:128x128@2x.png" "512x512:icon.png"; do
     size="${pair%%:*}"; src="${pair#*:}"
     mkdir -p "$PKG/usr/share/icons/hicolor/${size}/apps"
-    cp "$ICONS/$src" "$PKG/usr/share/icons/hicolor/${size}/apps/cit-voice-studio.png"
+    cp "$ICONS/$src" "$PKG/usr/share/icons/hicolor/${size}/apps/vietvoice-studio.png"
 done
 # AppStream metainfo: App Center / GNOME Software đọc tên, mô tả, giấy phép, icon
 # từ đây (thiếu file này thì hiện "License unknown", không có logo).
 sed -e "s/@VERSION@/${VERSION}/" -e "s/@DATE@/$(date +%Y-%m-%d)/" \
-    packaging/linux/cit-voice-studio.metainfo.xml > "$PKG/usr/share/metainfo/cit-voice-studio.metainfo.xml"
+    packaging/linux/vietvoice-studio.metainfo.xml > "$PKG/usr/share/metainfo/vietvoice-studio.metainfo.xml"
 # control bằng tiếng Anh, chỉ ASCII: App Center của Ubuntu hiện chữ có dấu thành
 # "Chuy??n v?n b??n" (người dùng báo, 2026-09).
 {
-    echo "Package: cit-voice-studio"
+    echo "Package: vietvoice-studio"
     echo "Version: ${VERSION}"
     echo "Architecture: ${DEB_ARCH}"
-    echo "Maintainer: Cuong IT <noreply@cit.vn>"
+    echo "Maintainer: Le Tuan Vu <letuanvu296@users.noreply.github.com>"
     echo "Installed-Size: $(du -sk "$PKG" | cut -f1)"
     echo "Recommends: xdg-utils"
     echo "Section: sound"
     echo "Priority: optional"
-    echo "Homepage: https://github.com/Cuongyd196/cit-voice-studio"
+    echo "Homepage: https://github.com/letuanvu296/vietvoice-studio"
     echo "Description: Vietnamese text-to-speech and voice cloning (VieNeu-TTS)"
-    echo " CIT Voice Studio turns Vietnamese text into natural speech and clones a"
+    echo " VietVoice Studio turns Vietnamese text into natural speech and clones a"
     echo " voice from a short sample. Runs offline on the CPU, models included;"
     echo " optional NVIDIA GPU support can be installed from the app."
 } > "$PKG/DEBIAN/control"
 # Quyền chuẩn cho gói cài hệ thống; chủ sở hữu root nhờ --root-owner-group.
 chmod -R u+rwX,go+rX,go-w "$PKG"
-chmod 755 "$PKG/usr/bin/cit-voice-studio"
+chmod 755 "$PKG/usr/bin/vietvoice-studio"
 find "$PKG/usr/share" -type f -exec chmod 644 {} +
 # gzip thay vì xz/zstd mặc định: nhanh hơn nhiều với ~600 MB, dpkg nào cũng đọc được.
 dpkg-deb --root-owner-group -Zgzip --build "$PKG" "$DEB"

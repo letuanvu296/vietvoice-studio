@@ -4,7 +4,7 @@ Người dùng góp ý: mỗi lần lưu đều phải chọn lại thư mục (
 Downloads), và lưu xong phải tự đi tìm file. Chỉ app desktop (PyWebView) dùng được:
 trình duyệt không cho trang web chọn thư mục hay mở file trên máy.
 
-Cấu hình ở ``%LOCALAPPDATA%\\CitVoiceStudio\\save-settings.json``:
+Cấu hình ở ``%LOCALAPPDATA%\\VietVoiceStudio\\save-settings.json``:
 ``{"folder": str | null, "ask": bool, "open_after": bool}``. ``folder`` null hoặc
 không còn tồn tại thì dùng Downloads.
 """
@@ -22,7 +22,7 @@ DEFAULTS: Dict[str, Any] = {"folder": None, "ask": True, "open_after": False}
 
 
 def settings_path() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "save-settings.json"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "save-settings.json"
 
 
 def default_folder() -> Path:
@@ -84,7 +84,7 @@ def effective_folder(settings: Optional[Dict[str, Any]] = None) -> Path:
 def unique_path(folder: Path, filename: str) -> Path:
     """Đường dẫn chưa có file: "ten.wav" -> "ten (1).wav"… Lưu thẳng không hỏi thì
     không được ghi đè file người dùng đã có."""
-    name = Path(filename).name or "cit-voice.wav"
+    name = Path(filename).name or "vietvoice.wav"
     target = folder / name
     stem, suffix = target.stem, target.suffix
     n = 1

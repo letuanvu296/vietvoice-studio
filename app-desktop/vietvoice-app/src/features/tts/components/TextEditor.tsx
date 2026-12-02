@@ -28,7 +28,7 @@ interface TextEditorProps {
 const PRESET_SAMPLES = [
   {
     label: "Giới thiệu",
-    text: "Xin chào các bạn! Chào mừng bạn đến với CIT Voice Studio. Đây là giọng đọc trí tuệ nhân tạo tiếng Việt chất lượng cao, phát âm tự nhiên và truyền cảm.",
+    text: "Xin chào các bạn! Chào mừng bạn đến với VietVoice Studio. Đây là giọng đọc trí tuệ nhân tạo tiếng Việt chất lượng cao, phát âm tự nhiên và truyền cảm.",
   },
   {
     label: "Cảm xúc",
@@ -53,7 +53,7 @@ const PRESET_SAMPLES = [
 const PRESET_SAMPLES_FOREIGN = [
   {
     label: "Giới thiệu",
-    text: "Hello everyone! Welcome to CIT Voice Studio. This is a high-quality AI voice that sounds natural and expressive.",
+    text: "Hello everyone! Welcome to VietVoice Studio. This is a high-quality AI voice that sounds natural and expressive.",
   },
   {
     label: "Cảm xúc",

@@ -31,14 +31,14 @@ def asset(**over):
 # ── Chọn bộ cài từ phản hồi GitHub ──────────────────────────────────────────
 
 def test_chon_dung_bo_cai_windows_cua_ban_moi():
-    other = asset(name=f"CIT-Voice-Studio-v{VERSION}-amd64.deb")
+    other = asset(name=f"VietVoice-Studio-v{VERSION}-amd64.deb")
     got = au.pick_installer([other, asset()], VERSION)
     assert got == {"name": NAME, "url": URL, "size": len(PAYLOAD), "sha256": SHA}
     assert au.pick_installer([asset()], "v9.0.0")["name"] == NAME
 
 
 @pytest.mark.parametrize("bad", [
-    {"name": "CIT-Voice-Studio-v8.0.0-win-x86_64.exe"},                      # bản khác
+    {"name": "VietVoice-Studio-v8.0.0-win-x86_64.exe"},                      # bản khác
     {"browser_download_url": "https://evil.example/" + NAME},                 # ngoài kho
     {"browser_download_url": "https://github.com/other/repo/releases/download/9.0.0/" + NAME},
     {"digest": None},                                                         # thiếu mã
@@ -161,7 +161,7 @@ def test_supported_chi_khi_ban_cai_windows(monkeypatch, tmp_path):
 
 def test_don_bo_cai_da_dung_nhung_giu_ban_moi_hon_va_nhat_ky(env, monkeypatch):
     env.dir.mkdir(parents=True, exist_ok=True)
-    for name in ("CIT-Voice-Studio-v0.0.1-win-x86_64.exe", "x.part", NAME, up.INSTALL_LOG):
+    for name in ("VietVoice-Studio-v0.0.1-win-x86_64.exe", "x.part", NAME, up.INSTALL_LOG):
         (env.dir / name).write_bytes(b"x")
     up.cleanup_after_update()
     assert sorted(p.name for p in env.dir.iterdir()) == sorted([NAME, up.INSTALL_LOG])

@@ -11,7 +11,7 @@ từ Settings khi tìm thấy công cụ `uv`, không yêu cầu cờ PyInstalle
 
 Lần đầu cần mạng và ít nhất 12 GB trống. Python được chọn cùng major/minor với
 app; dữ liệu nằm trong `gpu_venv/<phiên bản Python>` cạnh app, hoặc
-`%LOCALAPPDATA%/CitVoiceStudio/gpu_venv` nếu thư mục app chỉ đọc.
+`%LOCALAPPDATA%/VietVoiceStudio/gpu_venv` nếu thư mục app chỉ đọc.
 Cache tải và Python dùng chung nằm trong thư mục cha. PyTorch 2.8.0 / torchaudio
 2.8.0 lấy từ kho CUDA cu128; transformers 4.57.6 và safetensors lấy từ PyPI.
 

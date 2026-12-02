@@ -27,7 +27,7 @@ from urllib.parse import parse_qs, urlsplit
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
-# Khớp danh sách API công khai trong cit-voice-studio.md / tests/test_public_api_docs.py.
+# Khớp danh sách API công khai trong vietvoice-studio.md / tests/test_public_api_docs.py.
 PUBLIC_PATHS = frozenset({
     "/health",
     "/voices",
@@ -37,22 +37,22 @@ PUBLIC_PATHS = frozenset({
     "/api/tts/conversation",
 })
 # Tài liệu chỉ mô tả API công khai, đọc không cần khoá (Swagger tự tải openapi.json).
-DOC_PATHS = frozenset({"/cit-voice-studio.md", "/docs", "/docs/oauth2-redirect", "/openapi.json"})
+DOC_PATHS = frozenset({"/vietvoice-studio.md", "/docs", "/docs/oauth2-redirect", "/openapi.json"})
 
 _FORWARD_HEADERS = (b"x-forwarded-for", b"forwarded", b"x-real-ip", b"cf-connecting-ip", b"x-forwarded-host")
 _LOCAL_HOSTNAMES = {"127.0.0.1", "localhost", "::1"}
-LISTEN_ENV = "CIT_LISTEN_HOST"
+LISTEN_ENV = "VIETVOICE_LISTEN_HOST"
 
 _lock = threading.Lock()
 _state: dict | None = None
 
 
 def config_path() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "remote-access.json"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "remote-access.json"
 
 
 def new_key() -> str:
-    return "cit_" + secrets.token_urlsafe(24)
+    return "vv_" + secrets.token_urlsafe(24)
 
 
 def _write(state: dict) -> None:
@@ -204,7 +204,7 @@ class RemoteAccessMiddleware:
         path = scope.get("path", "")
         state = current()
         if not state["enabled"]:
-            await _deny(scope, send, 403, "Truy cập từ máy khác đang tắt. Bật trong Cài đặt của CIT Voice Studio.")
+            await _deny(scope, send, 403, "Truy cập từ máy khác đang tắt. Bật trong Cài đặt của VietVoice Studio.")
             return
         if path not in PUBLIC_PATHS and path not in DOC_PATHS:
             await _deny(scope, send, 404, "Không tìm thấy.")
@@ -229,7 +229,7 @@ async def _deny(scope, send, status: int, detail: str) -> None:
         (b"access-control-allow-origin", b"*"),
     ]
     if status == 401:
-        headers.append((b"www-authenticate", b'Bearer realm="CIT Voice Studio"'))
+        headers.append((b"www-authenticate", b'Bearer realm="VietVoice Studio"'))
     await send({"type": "http.response.start", "status": status, "headers": headers})
     await send({"type": "http.response.body", "body": body})
 

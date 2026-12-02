@@ -8,7 +8,7 @@ danh sách thì chỉ những file app cần mới vào, kể cả không bao gi
 bản (custom_voices_*.json, giọng người thật) của máy dev.
 
 Cách dùng (build_desktop_exe.bat gọi):
-    python copy_release_models.py dist/CIT-Voice-Studio/models
+    python copy_release_models.py dist/VietVoice-Studio/models
 
 Chép ra bố cục cache của huggingface_hub (refs/main + snapshots/<sha>/...), bỏ
 blobs: đọc offline chỉ cần file trong snapshot. shutil.copy2 đi theo symlink nên

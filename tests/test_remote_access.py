@@ -57,7 +57,7 @@ def _enable():
 def test_first_read_creates_key_and_defaults_off(cfg):
     state = ra.current()
     assert state["enabled"] is False
-    assert state["api_key"].startswith("cit_") and len(state["api_key"]) > 30
+    assert state["api_key"].startswith("vv_") and len(state["api_key"]) > 30
     saved = json.loads(cfg.read_text(encoding="utf-8"))
     assert saved == state
     ra.reset_cache()
@@ -186,5 +186,5 @@ def test_listen_host_follows_setting(cfg):
 def test_public_paths_match_openapi():
     from apps.web_stream import app
 
-    documented = set(app.openapi()["paths"]) - {"/cit-voice-studio.md"}
+    documented = set(app.openapi()["paths"]) - {"/vietvoice-studio.md"}
     assert documented == set(ra.PUBLIC_PATHS)

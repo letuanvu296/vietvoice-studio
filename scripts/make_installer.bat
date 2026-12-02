@@ -1,16 +1,16 @@
 @echo off
 setlocal
-title CIT Voice Studio - Dong goi Installer
+title VietVoice Studio - Dong goi Installer
 cd /d "%~dp0.."
 
 echo ================================================================
-echo   CIT Voice Studio - Tao file cai dat (Setup.exe)
+echo   VietVoice Studio - Tao file cai dat (Setup.exe)
 echo ================================================================
 echo.
 
 :: Phai co ban .exe truoc. Installer chi dong goi, khong build lai.
-if not exist "dist\CIT-Voice-Studio\CIT-Voice-Studio.exe" (
-    echo [ERROR] Chua co dist\CIT-Voice-Studio\CIT-Voice-Studio.exe
+if not exist "dist\VietVoice-Studio\VietVoice-Studio.exe" (
+    echo [ERROR] Chua co dist\VietVoice-Studio\VietVoice-Studio.exe
     echo         Chay build_desktop_exe.bat truoc.
     if not "%1"=="--no-pause" pause
     exit /b 1
@@ -18,8 +18,8 @@ if not exist "dist\CIT-Voice-Studio\CIT-Voice-Studio.exe" (
 
 :: Don file app sinh ra khi chay thu exe trong dist (log, chan doan, bo GPU tu
 :: cai), de ca ban zip nen tu dist cung sach. installer.iss con loai them lan nua.
-set "APPDIR=dist\CIT-Voice-Studio"
-for %%F in (cit-voice-studio.log chan-doan.txt gpu-selftest.txt kokoro-selftest.txt) do (
+set "APPDIR=dist\VietVoice-Studio"
+for %%F in (vietvoice-studio.log chan-doan.txt gpu-selftest.txt kokoro-selftest.txt) do (
     if exist "%APPDIR%\%%F" del /f /q "%APPDIR%\%%F"
 )
 for %%D in (gpu_venv addons) do (
@@ -67,7 +67,7 @@ echo ================================================================
 echo  [SUCCESS] Xong.
 echo.
 echo  File gui cho khach - CHI MOT FILE DUY NHAT:
-echo    ^> dist\CIT-Voice-Studio-v^<version^>-win-x86_64.exe  (version lay tu AppVersion trong scripts\installer.iss)
+echo    ^> dist\VietVoice-Studio-v^<version^>-win-x86_64.exe  (version lay tu AppVersion trong scripts\installer.iss)
 echo.
 echo  Khach bam dup vao do la cai duoc, khong can giai nen gi ca.
 echo ================================================================

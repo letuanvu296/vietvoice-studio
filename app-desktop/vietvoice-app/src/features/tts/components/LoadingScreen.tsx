@@ -50,7 +50,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
 
         {/* Title & Description */}
         <h2 className="mb-1.5 flex items-center gap-2 font-bold text-foreground text-xl tracking-tight">
-          <span>CIT Voice Studio</span>
+          <span>VietVoice Studio</span>
           <span className="rounded-full border border-brand-500/20 bg-brand-500/10 px-2 py-0.5 font-bold text-[12px] text-brand-600 uppercase dark:text-brand-400">
             v3 Turbo
           </span>

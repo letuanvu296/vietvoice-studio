@@ -9,12 +9,12 @@
 !THIRD-PARTY-NOTICES.md
 !PRIVACY.md
 !DIEU-KHOAN.md
-!docs/cit-voice-studio.md
+!docs/vietvoice-studio.md
 !src/
 !apps/
-!app-desktop/cit-voice-app/
+!app-desktop/vietvoice-app/
 
-app-desktop/cit-voice-app/node_modules
-app-desktop/cit-voice-app/dist
+app-desktop/vietvoice-app/node_modules
+app-desktop/vietvoice-app/dist
 **/__pycache__
 **/*.pyc

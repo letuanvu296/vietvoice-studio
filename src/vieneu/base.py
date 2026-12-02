@@ -141,7 +141,7 @@ class BaseVieneuTTS(ABC):
             logger.info("🔒 Audio watermarking initialized (Perth)")
         except Exception as e:
             self.watermarker = None
-            # CIT Voice Studio: debug, không warning — bản CPU không có torch nên watermark
+            # VietVoice Studio: debug, không warning — bản CPU không có torch nên watermark
             # Perth không bao giờ bật được; file xuất ra đã mang nhãn AI riêng (apps/ai_label.py).
             logger.debug("Watermarker init failed — output audio will NOT be watermarked: %s", e)
 

@@ -1,4 +1,4 @@
-# Giao diện CIT Voice Studio
+# Giao diện VietVoice Studio
 
 React 19 + Vite + Tailwind 4 + shadcn/ui. Bản build (`dist/`) được máy chủ Python
 (`apps/web_stream.py`) phục vụ ở `/`, và cửa sổ PyWebView của app mở chính trang đó.

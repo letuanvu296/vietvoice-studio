@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "CIT Voice Studio API",
-    "description": "Các API công khai của CIT Voice Studio (tài liệu đầy đủ: {{baseUrl}}/docs).\n\nCÁCH DÙNG\n1. Import file này vào Postman.\n2. Bấm vào collection -> tab Variables: sửa `baseUrl` (vd. http://192.168.5.8:8001) và dán khoá vào `apiKey`.\n   Khoá lấy trên máy chạy app: Cài đặt -> Cho máy khác truy cập API (hoặc file ~/CitVoiceStudio/remote-access.json trên Linux).\n3. Chạy \"Health\" trước để kiểm tra kết nối + khoá.\n\nKhoá được gửi tự động qua header X-API-Key (tab Authorization của collection).\nGọi trên chính máy chạy app (127.0.0.1) thì không cần khoá.\n\nAPI trả âm thanh (WAV/MP3): ở ô Response chọn Save Response -> Save to a file để nghe.",
+    "name": "VietVoice Studio API",
+    "description": "Các API công khai của VietVoice Studio (tài liệu đầy đủ: {{baseUrl}}/docs).\n\nCÁCH DÙNG\n1. Import file này vào Postman.\n2. Bấm vào collection -> tab Variables: sửa `baseUrl` (vd. http://192.168.5.8:8001) và dán khoá vào `apiKey`.\n   Khoá lấy trên máy chạy app: Cài đặt -> Cho máy khác truy cập API (hoặc file ~/VietVoiceStudio/remote-access.json trên Linux).\n3. Chạy \"Health\" trước để kiểm tra kết nối + khoá.\n\nKhoá được gửi tự động qua header X-API-Key (tab Authorization của collection).\nGọi trên chính máy chạy app (127.0.0.1) thì không cần khoá.\n\nAPI trả âm thanh (WAV/MP3): ở ô Response chọn Save Response -> Save to a file để nghe.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -81,7 +81,7 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"text\": \"Xin chào, đây là CIT Voice Studio chạy trên Linux. [nghỉ 1s] Chúc bạn một ngày tốt lành.\",\n  \"voice_id\": \"{{voiceId}}\",\n  \"speed\": 1.0,\n  \"temperature\": 0.8,\n  \"format\": \"wav\"\n}",
+          "raw": "{\n  \"text\": \"Xin chào, đây là VietVoice Studio chạy trên Linux. [nghỉ 1s] Chúc bạn một ngày tốt lành.\",\n  \"voice_id\": \"{{voiceId}}\",\n  \"speed\": 1.0,\n  \"temperature\": 0.8,\n  \"format\": \"wav\"\n}",
           "options": { "raw": { "language": "json" } }
         },
         "url": { "raw": "{{baseUrl}}/api/tts/generate", "host": ["{{baseUrl}}"], "path": ["api", "tts", "generate"] },
@@ -133,8 +133,8 @@
               "<style>body{font-family:sans-serif;font-size:14px} table{border-collapse:collapse;width:100%} td,th{border:1px solid #ddd;padding:4px 8px;text-align:left} a{margin-right:12px}</style>",
               "<p><b>{{duration}} s</b> audio · tạo mất {{elapsed}} s · RTF {{rtf}} · {{sr}} Hz</p>",
               "<audio controls style='width:100%' src='data:{{mime}};base64,{{audio}}'></audio>",
-              "<p><a download='cit-voice.{{format}}' href='data:{{mime}};base64,{{audio}}'>Tải audio</a>",
-              "<a download='cit-voice.srt' href='data:application/x-subrip;charset=utf-8,{{srtUri}}'>Tải phụ đề .srt</a></p>",
+              "<p><a download='vietvoice.{{format}}' href='data:{{mime}};base64,{{audio}}'>Tải audio</a>",
+              "<a download='vietvoice.srt' href='data:application/x-subrip;charset=utf-8,{{srtUri}}'>Tải phụ đề .srt</a></p>",
               "<table><tr><th>Bắt đầu</th><th>Kết thúc</th><th>Phụ đề</th></tr>",
               "{{#each cues}}<tr><td>{{start}}</td><td>{{end}}</td><td>{{text}}</td></tr>{{/each}}</table>`;",
               "pm.visualizer.set(template, {",
@@ -183,7 +183,7 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"turns\": [\n    { \"speaker\": \"MC\", \"text\": \"Chào mừng quý vị đến với CIT Voice Studio Podcast!\", \"voice_id\": \"Minh Đức\" },\n    { \"speaker\": \"Khách\", \"text\": \"Xin chào, rất vui được tham gia chương trình.\", \"voice_id\": \"Trúc Ly\" }\n  ],\n  \"silence_duration\": 0.4,\n  \"speed\": 1.0,\n  \"format\": \"wav\"\n}",
+          "raw": "{\n  \"turns\": [\n    { \"speaker\": \"MC\", \"text\": \"Chào mừng quý vị đến với VietVoice Studio Podcast!\", \"voice_id\": \"Minh Đức\" },\n    { \"speaker\": \"Khách\", \"text\": \"Xin chào, rất vui được tham gia chương trình.\", \"voice_id\": \"Trúc Ly\" }\n  ],\n  \"silence_duration\": 0.4,\n  \"speed\": 1.0,\n  \"format\": \"wav\"\n}",
           "options": { "raw": { "language": "json" } }
         },
         "url": { "raw": "{{baseUrl}}/api/tts/conversation", "host": ["{{baseUrl}}"], "path": ["api", "tts", "conversation"] },

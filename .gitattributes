@@ -6,5 +6,5 @@
 packaging/linux/* text eol=lf
 
 # Giao dien React: Biome doi LF; de Git doi sang CRLF thi `npm run check` tren Windows bao loi dinh dang.
-app-desktop/cit-voice-app/** text=auto eol=lf
+app-desktop/vietvoice-app/** text=auto eol=lf
 packaging/docker/* text eol=lf

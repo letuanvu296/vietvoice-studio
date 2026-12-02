@@ -6,10 +6,10 @@ from apps import runtime_paths, runtime_paths_linux as rl
 
 
 def _fake_linux_app(monkeypatch, tmp_path):
-    app = tmp_path / "opt" / "cit-voice-studio"
+    app = tmp_path / "opt" / "vietvoice-studio"
     monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.setattr(sys, "frozen", True, raising=False)
-    monkeypatch.setattr(sys, "executable", str(app / "CIT-Voice-Studio"))
+    monkeypatch.setattr(sys, "executable", str(app / "VietVoice-Studio"))
     snap = app / "models" / "hf_cache" / "hub" / "models--x" / "snapshots" / "abc"
     snap.mkdir(parents=True)
     (snap / "model.onnx").write_bytes(b"onnx")
@@ -18,7 +18,7 @@ def _fake_linux_app(monkeypatch, tmp_path):
 
 def test_cai_deb_chep_mo_hinh_ra_cache_nguoi_dung(monkeypatch, tmp_path):
     _fake_linux_app(monkeypatch, tmp_path)
-    cache = tmp_path / "home" / "CitVoiceStudio" / "hf_cache"
+    cache = tmp_path / "home" / "VietVoiceStudio" / "hf_cache"
     rl.seed_bundled_models(cache)
     assert (cache / "hub" / "models--x" / "snapshots" / "abc" / "model.onnx").read_bytes() == b"onnx"
     assert not cache.with_name("hf_cache.seeding").exists()
@@ -50,5 +50,5 @@ def test_setup_hf_home_khi_thu_muc_app_chi_doc(monkeypatch, tmp_path):
     monkeypatch.setattr(runtime_paths, "_is_writable",
                         lambda d: False if app in d.parents else real(d))
     cache = runtime_paths.setup_hf_home()
-    assert cache == user / "CitVoiceStudio" / "hf_cache"
+    assert cache == user / "VietVoiceStudio" / "hf_cache"
     assert (cache / "hub" / "models--x" / "snapshots" / "abc" / "model.onnx").is_file()

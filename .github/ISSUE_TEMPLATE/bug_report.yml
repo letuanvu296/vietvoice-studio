@@ -56,4 +56,4 @@ body:
     id: chan-doan
     attributes:
       label: File chẩn đoán
-      description: Trên Windows, chạy chan-doan.bat cạnh file .exe rồi kéo file chan-doan.txt vào đây. Kèm cit-voice-studio.log nếu có.
+      description: Trên Windows, chạy chan-doan.bat cạnh file .exe rồi kéo file chan-doan.txt vào đây. Kèm vietvoice-studio.log nếu có.

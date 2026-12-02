@@ -1,11 +1,11 @@
 @echo off
 setlocal enabledelayedexpansion
-title CIT Voice Studio - Ban GPU (NVIDIA CUDA)
+title VietVoice Studio - Ban GPU (NVIDIA CUDA)
 cd /d "%~dp0"
 
 echo ================================================================
-echo         CIT Voice Studio - BAN GPU (NVIDIA CUDA)
-echo         Tac gia: Cuong IT (https://me.cuongit.net)
+echo         VietVoice Studio - BAN GPU (NVIDIA CUDA)
+echo         Tac gia: Le Tuan Vu
 echo         Phat trien dua tren: VieNeu-TTS (Pham Nguyen Ngoc Bao)
 echo ================================================================
 echo.
@@ -101,7 +101,7 @@ for /f "tokens=5" %%a in ('netstat -aon ^| findstr :8001 ^| findstr LISTENING 2^
 
 echo.
 echo ================================================================
-echo  [+] Dang khoi dong CIT Voice Studio (ban GPU)...
+echo  [+] Dang khoi dong VietVoice Studio (ban GPU)...
 echo  [+] Dia chi: http://127.0.0.1:8001
 echo ================================================================
 echo.

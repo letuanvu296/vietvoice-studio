@@ -49,7 +49,7 @@ _cancel = threading.Event()
 
 
 def updates_dir() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "updates"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "updates"
 
 
 def _install_dir() -> Path:
@@ -115,7 +115,7 @@ def _download(version: str, installer: dict) -> None:
             need = (installer["size"] + DISK_MARGIN_BYTES) / 1024 ** 3
             raise RuntimeError(f"Ổ đĩa không đủ chỗ trống: cần khoảng {need:.1f} GB.")
         request = urllib.request.Request(installer["url"], headers={
-            "User-Agent": f"CIT-Voice-Studio/{APP_VERSION}",
+            "User-Agent": f"VietVoice-Studio/{APP_VERSION}",
         })
         h = hashlib.sha256()
         done = 0

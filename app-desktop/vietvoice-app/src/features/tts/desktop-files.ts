@@ -33,7 +33,7 @@ interface DesktopApi {
   ) => Promise<SaveSettings & { error?: string; success: boolean }>;
 }
 
-const SAVED_EVENT = "cit:file-saved";
+const SAVED_EVENT = "vietvoice:file-saved";
 
 function currentApi(): DesktopApi | null {
   // biome-ignore lint/suspicious/noExplicitAny: cầu nối PyWebView không có kiểu

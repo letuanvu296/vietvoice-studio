@@ -7,10 +7,10 @@ from apps import runtime_paths, runtime_paths_macos as rm
 
 def _fake_mac_app(monkeypatch, tmp_path):
     home = tmp_path / "home"
-    bundle = tmp_path / "CIT Voice Studio.app" / "Contents"
+    bundle = tmp_path / "VietVoice Studio.app" / "Contents"
     monkeypatch.setattr(sys, "platform", "darwin")
     monkeypatch.setattr(sys, "frozen", True, raising=False)
-    monkeypatch.setattr(sys, "executable", str(bundle / "MacOS" / "CIT Voice Studio"))
+    monkeypatch.setattr(sys, "executable", str(bundle / "MacOS" / "VietVoice Studio"))
     monkeypatch.setattr(sys, "_MEIPASS", str(bundle / "Frameworks"), raising=False)
     monkeypatch.setattr(Path, "home", classmethod(lambda cls: home))
     return home, bundle
@@ -19,14 +19,14 @@ def _fake_mac_app(monkeypatch, tmp_path):
 def test_app_root_tren_mac_nam_ngoai_goi_app(monkeypatch, tmp_path):
     home, bundle = _fake_mac_app(monkeypatch, tmp_path)
     root = runtime_paths.app_root()
-    assert root == home / "Library" / "Application Support" / "CIT Voice Studio"
+    assert root == home / "Library" / "Application Support" / "VietVoice Studio"
     assert bundle not in root.parents
 
 
 def test_windows_linux_van_dung_thu_muc_file_chay(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.setattr(sys, "frozen", True, raising=False)
-    monkeypatch.setattr(sys, "executable", str(tmp_path / "app" / "CIT-Voice-Studio"))
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "app" / "VietVoice-Studio"))
     assert runtime_paths.app_root() == (tmp_path / "app").resolve()
 
 

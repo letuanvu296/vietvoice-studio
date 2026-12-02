@@ -1,10 +1,10 @@
 @echo off
 setlocal enabledelayedexpansion
-title CIT Voice Studio - Desktop App
+title VietVoice Studio - Desktop App
 cd /d "%~dp0"
 
 echo ================================================================
-echo       CIT Voice Studio - Desktop App (PyWebView + VieNeu-TTS)
+echo       VietVoice Studio - Desktop App (PyWebView + VieNeu-TTS)
 echo ================================================================
 echo.
 
@@ -29,7 +29,7 @@ if %errorlevel% neq 0 (
 
 :: Desktop launcher tu chon cong trong, khong tat phien dang chay.
 
-echo [+] Dang mo ung dung Desktop CIT Voice Studio...
+echo [+] Dang mo ung dung Desktop VietVoice Studio...
 ".venv\Scripts\python.exe" -m apps.desktop_app
 
 if %errorlevel% neq 0 (

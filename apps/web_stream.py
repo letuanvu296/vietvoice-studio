@@ -1,5 +1,5 @@
 """
-CIT Voice Studio - Comprehensive Backend API Server (FastAPI + VieNeu-TTS)
+VietVoice Studio - Comprehensive Backend API Server (FastAPI + VieNeu-TTS)
 ==========================================================================
 Cung cấp toàn bộ các API tính năng tương đương bản Web Studio (Gradio UI):
 - TTS Streaming thời gian thực (WAV 48kHz)
@@ -76,9 +76,9 @@ _mime_fixed = fix_web_mime_types()
 # đầu tiên trong tiến trình, ở bất cứ đâu (kể cả trong `vieneu`).
 from apps.gpu_installer import activate_gpu_venv, run_gpu_selftest
 activate_gpu_venv()
-if os.getenv("CIT_GPU_SELFTEST") == "1":
+if os.getenv("VIETVOICE_GPU_SELFTEST") == "1":
     run_gpu_selftest()
-if os.getenv("CIT_KOKORO_SELFTEST") == "1":
+if os.getenv("VIETVOICE_KOKORO_SELFTEST") == "1":
     from apps.kokoro_installer import run_selftest as run_kokoro_selftest
     run_kokoro_selftest()
 
@@ -91,7 +91,7 @@ SAMPLE_RATE = 48_000
 DOCS_DESCRIPTION = """
 ### 🤖 Tài Liệu Kết Nối Cho AI Agent & Lập Trình Viên
 
-CIT Voice Studio tạo giọng nói trên máy người dùng. API công khai gồm:
+VietVoice Studio tạo giọng nói trên máy người dùng. API công khai gồm:
 - **Tạo audio WAV/MP3**, luồng WAV PCM16 và audio kèm phụ đề SRT.
 - **Mô hình đang chạy**: VieNeu v3 Turbo (48 kHz), v3 Nano (24 kHz), Supertonic 3 (44,1 kHz, 31 ngôn ngữ) hoặc Kokoro (24 kHz, 8 ngôn ngữ, không có tiếng Việt). Kiểm tra `/health`, lấy giọng từ `/voices`; không gắn cứng giọng hay tần số.
 - **Dùng giọng nhân bản đã lưu** qua `voice_id`. Tạo giọng ở tab **Nhân bản giọng** bằng micro hoặc file âm thanh kèm cam kết quyền sử dụng; giọng và cam kết chỉ lưu trên máy. Không có API nhân bản công khai từ file (`/api/tts/clone` đã bỏ). Supertonic 3 và Kokoro chỉ có giọng sẵn.
@@ -103,13 +103,13 @@ Chỉ gửi yêu cầu tạo giọng khi `/health` trả `status: "ok"`. `/strea
 🔑 **Gọi từ máy khác** (khi đã bật trong Cài đặt của ứng dụng): gửi kèm header `X-API-Key: <khoá>`. Gọi từ chính máy này thì không cần khoá.
 
 ---
-📥 **[Tải xuống file cit-voice-studio.md](/cit-voice-studio.md?download=1)** *(Tải trực tiếp file về máy để nạp vào Cursor, Claude, ChatGPT, AutoGen...)*  
-📄 **[Xem trực tiếp tài liệu Markdown (/cit-voice-studio.md)](/cit-voice-studio.md)** *(Mở đọc và sao chép trực tiếp trên trình duyệt)*  
+📥 **[Tải xuống file vietvoice-studio.md](/vietvoice-studio.md?download=1)** *(Tải trực tiếp file về máy để nạp vào Cursor, Claude, ChatGPT, AutoGen...)*  
+📄 **[Xem trực tiếp tài liệu Markdown (/vietvoice-studio.md)](/vietvoice-studio.md)** *(Mở đọc và sao chép trực tiếp trên trình duyệt)*  
 📋 **[Đặc tả OpenAPI JSON chuẩn (/openapi.json)](/openapi.json)**
 """
 
 app = FastAPI(
-    title="CIT Voice Studio TTS API",
+    title="VietVoice Studio TTS API",
     version=APP_VERSION,
     description=DOCS_DESCRIPTION,
 )
@@ -143,23 +143,23 @@ app.include_router(terms.router, include_in_schema=False)
 from apps import ui_prefs
 app.include_router(ui_prefs.router, include_in_schema=False)
 
-@app.get("/cit-voice-studio.md", response_class=FileResponse, tags=["Documentation"])
-async def get_cit_voice_studio_doc(download: bool = False):
-    """Tải xuống hoặc đọc file Markdown cit-voice-studio.md hướng dẫn kết nối API cho AI Agent."""
+@app.get("/vietvoice-studio.md", response_class=FileResponse, tags=["Documentation"])
+async def get_vietvoice_studio_doc(download: bool = False):
+    """Tải xuống hoặc đọc file Markdown vietvoice-studio.md hướng dẫn kết nối API cho AI Agent."""
     from apps.runtime_paths import app_root
     # Bản đóng gói: cạnh file chạy, rồi trong gói (--add-data). Mã nguồn: docs/.
-    candidates = (app_root() / "cit-voice-studio.md", ROOT_DIR / "cit-voice-studio.md",
-                  ROOT_DIR / "docs" / "cit-voice-studio.md")
+    candidates = (app_root() / "vietvoice-studio.md", ROOT_DIR / "vietvoice-studio.md",
+                  ROOT_DIR / "docs" / "vietvoice-studio.md")
     doc_path = next((p for p in candidates if p.exists()), candidates[-1])
     if not doc_path.exists():
-        raise HTTPException(status_code=404, detail="File cit-voice-studio.md không tồn tại.")
+        raise HTTPException(status_code=404, detail="File vietvoice-studio.md không tồn tại.")
     disposition = "attachment" if download else "inline"
     return FileResponse(
         str(doc_path),
         media_type="text/markdown; charset=utf-8",
-        filename="cit-voice-studio.md",
+        filename="vietvoice-studio.md",
         headers={
-            "Content-Disposition": f'{disposition}; filename="cit-voice-studio.md"',
+            "Content-Disposition": f'{disposition}; filename="vietvoice-studio.md"',
             "Access-Control-Allow-Origin": "*",
         },
     )
@@ -190,7 +190,7 @@ current_model_info = {
 }
 model_lock = threading.Lock()
 
-DIST_DIR = ROOT_DIR / "app-desktop" / "cit-voice-app" / "dist"
+DIST_DIR = ROOT_DIR / "app-desktop" / "vietvoice-app" / "dist"
 
 # Mount static assets if modern frontend build exists
 if (DIST_DIR / "assets").exists():
@@ -253,7 +253,7 @@ def _custom_voices_path() -> Path:
     if _is_writable(d):
         return d / filename
     base = os.getenv("LOCALAPPDATA") or str(Path.home())
-    p = Path(base) / "CitVoiceStudio" / filename
+    p = Path(base) / "VietVoiceStudio" / filename
     p.parent.mkdir(parents=True, exist_ok=True)
     return p
 
@@ -287,9 +287,9 @@ def _load_kokoro(gpu: bool = False):
             "Chưa cài bộ tách âm cho Kokoro. Mở Cài đặt và bấm Tải về ở mô hình Kokoro "
             "để ứng dụng tự cài."
         )
-    # Máy dev không có GPU: CIT_KOKORO_TORCH_DEVICE=cpu chạy đúng đường PyTorch trên
+    # Máy dev không có GPU: VIETVOICE_KOKORO_TORCH_DEVICE=cpu chạy đúng đường PyTorch trên
     # CPU để thử trọn luồng (tải, nạp, đọc) - chậm, chỉ để kiểm tra.
-    device = os.getenv("CIT_KOKORO_TORCH_DEVICE", "cuda")
+    device = os.getenv("VIETVOICE_KOKORO_TORCH_DEVICE", "cuda")
     if gpu and device == "cuda" and not cuda_is_available():
         raise RuntimeError(
             "Không tìm thấy GPU NVIDIA dùng được, hoặc PyTorch/CUDA chưa nạp xong. "
@@ -307,7 +307,7 @@ def _load_kokoro(gpu: bool = False):
         raise RuntimeError(
             "Chưa tải mô hình Kokoro. Mở Cài đặt và bấm Tải về ở mô hình Kokoro."
         ) from e
-    cache = Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "kokoro"
+    cache = Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "kokoro"
     return KokoroTTS(model_path, Path(heart).parent, cache_dir=cache,
                      languages=kokoro_installer.ready_languages(),
                      torch_config=config, device=device)
@@ -449,7 +449,7 @@ def load_model_instance(model_name: str = "VieNeu-TTS-v3-Turbo (int8)", device: 
 
 
 def _last_model_path() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "last-model.json"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "last-model.json"
 
 
 def _remember_model(model_id: str) -> None:
@@ -495,7 +495,7 @@ def _friendly_load_error(e: BaseException) -> str:
             )
         return (
             "Chưa có bộ hỗ trợ GPU và không tìm thấy công cụ cài tự động. "
-            "Hãy cập nhật hoặc cài lại đầy đủ bộ CIT Voice Studio mới nhất."
+            "Hãy cập nhật hoặc cài lại đầy đủ bộ VietVoice Studio mới nhất."
         )
 
     if "onnxruntime" in msg or "dll load failed" in msg:
@@ -570,10 +570,10 @@ def _startup_load() -> None:
 #
 # Giờ server mở cổng ngay, /health báo "loading", giao diện hiện màn hình chờ thật.
 model_status: Dict[str, str] = {"state": "loading", "message": "Đang khởi động..."}
-# Test đặt CIT_SKIP_MODEL_AUTOLOAD=1 (tests/conftest.py): thread này nạp model THẬT
+# Test đặt VIETVOICE_SKIP_MODEL_AUTOLOAD=1 (tests/conftest.py): thread này nạp model THẬT
 # và gán đè biến `vieneu` mà test đã mock - xong giữa chừng một test là test hỏng
 # chập chờn; máy chưa có cache còn tải ~300 MB.
-if os.getenv("CIT_SKIP_MODEL_AUTOLOAD") != "1":
+if os.getenv("VIETVOICE_SKIP_MODEL_AUTOLOAD") != "1":
     threading.Thread(target=_startup_load, name="model-loader", daemon=True).start()
 
 
@@ -667,7 +667,7 @@ def _require_language(text: str) -> None:
         raise HTTPException(
             status_code=400,
             detail="Mô hình đang dùng (Kokoro) không đọc được tiếng Việt. Hãy chuyển sang "
-                   "VieNeu-TTS v3 Turbo trong Cài đặt của CIT Voice Studio.",
+                   "VieNeu-TTS v3 Turbo trong Cài đặt của VietVoice Studio.",
         )
 
 
@@ -847,7 +847,7 @@ wav_file_to_mp3 = history_store.wav_file_to_mp3
 
 
 def _temp_audio_path(suffix: str = ".wav") -> Path:
-    fd, name = tempfile.mkstemp(prefix="cit-tts-", suffix=suffix)
+    fd, name = tempfile.mkstemp(prefix="vietvoice-tts-", suffix=suffix)
     os.close(fd)
     return Path(name)
 
@@ -900,12 +900,12 @@ def _synthesize_with_cues(text: str, sr: int, infer_one, speed: float = 1.0, use
 async def ui():
     if (DIST_DIR / "index.html").exists():
         return FileResponse(DIST_DIR / "index.html", media_type="text/html")
-    return Response("CIT Voice Studio UI not found. Build the frontend first.", status_code=404, media_type="text/plain")
+    return Response("VietVoice Studio UI not found. Build the frontend first.", status_code=404, media_type="text/plain")
 
 
 @app.get("/favicon.ico", include_in_schema=False)
 async def favicon():
-    # Logo CIT: Vite chép public/favicon.ico vào dist/, mà chỉ /assets được mount nên phải trả tay.
+    # Logo app: Vite chép public/favicon.ico vào dist/, mà chỉ /assets được mount nên phải trả tay.
     ico = DIST_DIR / "favicon.ico"
     if ico.exists():
         return FileResponse(ico, media_type="image/x-icon")
@@ -1704,7 +1704,7 @@ async def remove_custom_voice(name: str):
 # Nghe thử giọng trước khi chọn
 # -------------------------------------------------------------
 VOICE_PREVIEW_TEXT = (
-    "Xin chào, đây là giọng đọc mẫu của CIT Voice Studio. "
+    "Xin chào, đây là giọng đọc mẫu của VietVoice Studio. "
     "Chúc bạn một ngày làm việc thật hiệu quả."
 )
 
@@ -1733,7 +1733,7 @@ def _preview_text(language: Optional[str] = None, voice_id: Optional[str] = None
 
 
 def voice_preview_dir() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "voice_previews"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "voice_previews"
 
 
 def _voice_fingerprint(voice_id: str) -> str:

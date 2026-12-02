@@ -1,5 +1,5 @@
 """
-CIT Voice Studio - Desktop App Launcher (PyWebView + FastAPI + VieNeu-TTS)
+VietVoice Studio - Desktop App Launcher (PyWebView + FastAPI + VieNeu-TTS)
 ========================================================================
 Tự động khởi chạy Backend AI ngầm và mở cửa sổ ứng dụng Desktop Native.
 Không cần cài đặt Node.js hay Rust khi chạy hoặc đóng gói.
@@ -50,20 +50,20 @@ def _log_path() -> "Path":
         if sys.platform == "darwin" and getattr(sys, "frozen", False):
             # Không ghi log vào trong gói .app (xem apps/runtime_paths_macos.py).
             from apps.runtime_paths_macos import data_dir
-            return data_dir() / "cit-voice-studio.log"
+            return data_dir() / "vietvoice-studio.log"
         base = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) \
             else Path(__file__).resolve().parents[1]
         probe = base / ".write_test"
         probe.write_bytes(b"")
         probe.unlink()
-        return base / "cit-voice-studio.log"
+        return base / "vietvoice-studio.log"
     except Exception:
-        d = Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio"
+        d = Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio"
         try:
             d.mkdir(parents=True, exist_ok=True)
         except Exception:
             pass
-        return d / "cit-voice-studio.log"
+        return d / "vietvoice-studio.log"
 
 
 LOG_FILE = _log_path()
@@ -600,7 +600,7 @@ def _run_in_browser(reason=None) -> None:
     if not opened:
         # Hết đường tự động - phải cho người dùng thấy địa chỉ, không được im lặng.
         _show_error(
-            "CIT Voice Studio",
+            "VietVoice Studio",
             "Không mở được cửa sổ ứng dụng lẫn trình duyệt.\n\n"
             f"Hãy tự mở địa chỉ này bằng trình duyệt:\n{BACKEND_URL}\n\n"
             "Giữ cửa sổ/ứng dụng này chạy trong lúc sử dụng.",
@@ -615,7 +615,7 @@ def _run_in_browser(reason=None) -> None:
         log("[Desktop App] Đã dừng.")
 
 
-_RESTART_WAIT_ENV = "CIT_RESTART_WAIT_PID"
+_RESTART_WAIT_ENV = "VIETVOICE_RESTART_WAIT_PID"
 
 
 def _restart_app() -> None:
@@ -695,7 +695,7 @@ def main():
         listener = _reserve_listener(PORT)
     except Exception as e:
         splash_close()
-        _show_error("CIT Voice Studio", f"Không khởi động được: {e}")
+        _show_error("VietVoice Studio", f"Không khởi động được: {e}")
         return
     PORT = listener.getsockname()[1]
     BACKEND_URL = f"http://127.0.0.1:{PORT}"
@@ -707,7 +707,7 @@ def main():
         splash_close()
         reason = str(_BACKEND_ERROR) if _BACKEND_ERROR else "Server không phản hồi kịp."
         _show_error(
-            "CIT Voice Studio - Không khởi động được",
+            "VietVoice Studio - Không khởi động được",
             "Không mở được server nội bộ.\n\n"
             f"Chi tiết: {reason}\n\n"
             f"Xem nhật ký tại: {LOG_FILE}",
@@ -770,7 +770,7 @@ def main():
     #    Backend WebView2 của PyWebView nằm trong platforms/winforms.py nên vẫn cần
     #    pythonnet - lỗi ở đây không được làm chết ứng dụng.
     try:
-        log("[Desktop App] Mở cửa sổ CIT Voice Studio...")
+        log("[Desktop App] Mở cửa sổ VietVoice Studio...")
         desktop_api = DesktopApi()
         # Kep cua so vao vung lam viec that. Doc duoc thi tu tinh, khong doc duoc thi
         # de pywebview tu xu (CenterScreen) - van chay, chi la co the hoi lech.
@@ -784,7 +784,7 @@ def main():
                     "min_size": WINDOW_MIN}
             log("[Chan doan] Khong doc duoc vung lam viec - dung kich thuoc mac dinh.")
         window = webview.create_window(
-            title="CIT Voice Studio - AI Text to Speech",
+            title="VietVoice Studio - AI Text to Speech",
             url=BACKEND_URL,
             background_color="#f3f8f8",
             hidden=True,
@@ -811,9 +811,9 @@ def main():
 
         window.events.loaded += reveal_window
         threading.Thread(target=reveal_fallback, daemon=True).start()
-        # CIT_DEBUG=1 bật devtools để xem lỗi JavaScript - cách duy nhất chẩn đoán
+        # VIETVOICE_DEBUG=1 bật devtools để xem lỗi JavaScript - cách duy nhất chẩn đoán
         # được tình trạng "cửa sổ mở ra nhưng trắng trơn" trên máy người dùng.
-        debug = os.environ.get("CIT_DEBUG", "") not in ("", "0")
+        debug = os.environ.get("VIETVOICE_DEBUG", "") not in ("", "0")
         log(f"[Chẩn đoán] Mở cửa sổ (devtools={debug})...")
         # Windows ép WebView2 (xem 4b). macOS: None = backend Cocoa/WebKit mặc định.
         webview.start(gui="edgechromium" if sys.platform == "win32" else None, debug=debug)

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# CIT Voice Studio chạy làm máy chủ (không cửa sổ). Build từ GỐC repo:
+# VietVoice Studio chạy làm máy chủ (không cửa sổ). Build từ GỐC repo:
 #   docker compose -f packaging/docker/compose.yaml up -d --build          # CPU
 #   docker compose -f packaging/docker/compose.yaml -f packaging/docker/compose.gpu.yaml up -d --build   # NVIDIA
 # File được đưa vào build: packaging/docker/Dockerfile.dockerignore (danh sách cho phép).
@@ -9,9 +9,9 @@ FROM node:20-bookworm-slim AS ui
 WORKDIR /ui
 # "prepare": "husky" cần .git, ảnh không có.
 ENV HUSKY=0
-COPY app-desktop/cit-voice-app/package.json app-desktop/cit-voice-app/package-lock.json ./
+COPY app-desktop/vietvoice-app/package.json app-desktop/vietvoice-app/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
-COPY app-desktop/cit-voice-app/ ./
+COPY app-desktop/vietvoice-app/ ./
 RUN npm run build
 
 # ---- 2. Backend Python ------------------------------------------------------
@@ -28,7 +28,7 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_PROJECT_ENVIRONMENT=/app/.venv \
     PATH=/app/.venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
-    # Lịch sử, cài đặt, khoá API, từ điển phát âm: $LOCALAPPDATA/CitVoiceStudio.
+    # Lịch sử, cài đặt, khoá API, từ điển phát âm: $LOCALAPPDATA/VietVoiceStudio.
     LOCALAPPDATA=/data
 
 WORKDIR /app
@@ -41,12 +41,12 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 COPY src ./src
 COPY apps ./apps
-COPY docs/cit-voice-studio.md DIEU-KHOAN.md PRIVACY.md THIRD-PARTY-NOTICES.md ./
+COPY docs/vietvoice-studio.md DIEU-KHOAN.md PRIVACY.md THIRD-PARTY-NOTICES.md ./
 RUN --mount=type=cache,target=/root/.cache/uv \
     if [ "$GPU" = "1" ]; then G="--group gpu-app"; else G=""; fi; \
     uv sync --frozen $G
 
-COPY --from=ui /ui/dist ./app-desktop/cit-voice-app/dist
+COPY --from=ui /ui/dist ./app-desktop/vietvoice-app/dist
 
 # Mô hình (models/hf_cache), giọng nhân bản (models/custom_voices_*.json) và phần
 # tải thêm (addons/, gpu_venv/) nằm cạnh app: trỏ cả vào volume để không mất khi

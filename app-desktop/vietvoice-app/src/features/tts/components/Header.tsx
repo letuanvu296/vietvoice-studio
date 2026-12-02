@@ -39,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
       <span className="studio-logo">
         <AudioLines size={18} />
       </span>
-      <h1 className="font-bold text-sm tracking-tight">CIT Voice Studio</h1>
+      <h1 className="font-bold text-sm tracking-tight">VietVoice Studio</h1>
     </div>
     <div className="flex min-w-0 items-center gap-2">
       <button

@@ -24,7 +24,7 @@ VOICE_RIGHTS_STATEMENT = (
 
 
 def terms_path() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "terms-accepted.json"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "terms-accepted.json"
 
 
 def _terms_file() -> Path:

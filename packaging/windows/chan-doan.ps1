@@ -1,4 +1,4 @@
-# Cong cu chan doan CIT Voice Studio.
+# Cong cu chan doan VietVoice Studio.
 # Viet bang PowerShell chu khong phai .bat: batch hieu ky tu > va >= trong chuoi
 # thanh toan tu chuyen huong, lam mat noi dung va sinh file rac.
 
@@ -13,7 +13,7 @@ function Say([string]$t = "") {
 }
 
 Say "================================================================"
-Say " CIT VOICE STUDIO - KET QUA CHAN DOAN"
+Say " VIETVOICE STUDIO - KET QUA CHAN DOAN"
 Say " $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 Say "================================================================"
 Say ""
@@ -79,8 +79,8 @@ Say ""
 
 Say "== File ung dung =="
 $checks = @{
-    "CIT-Voice-Studio.exe"                                     = "File chay"
-    "_internal\app-desktop\cit-voice-app\dist\index.html"      = "Giao dien React"
+    "VietVoice-Studio.exe"                                     = "File chay"
+    "_internal\app-desktop\vietvoice-app\dist\index.html"      = "Giao dien React"
     "models\hf_cache\hub"                                      = "Mo hinh kem san"
 }
 foreach ($k in $checks.Keys) {
@@ -102,11 +102,11 @@ if ($busy) {
 Say ""
 
 Say "== Log lan chay gan nhat =="
-$log = Join-Path $root "cit-voice-studio.log"
+$log = Join-Path $root "vietvoice-studio.log"
 if (Test-Path $log) {
     Get-Content $log | ForEach-Object { Say ("  " + $_) }
 } else {
-    Say "  Chua co cit-voice-studio.log."
+    Say "  Chua co vietvoice-studio.log."
     Say "  Hay mo ung dung mot lan (de no chay toi luc hien man hinh trang), dong lai,"
     Say "  roi chay lai file chan doan nay."
 }
@@ -119,7 +119,7 @@ Say " Gui file do cho nguoi ho tro."
 Say ""
 Say " Muon xem loi JavaScript ben trong cua so trang, chay lenh sau"
 Say " trong cua so nay (DevTools se mo kem, xem tab Console):"
-Say "   `$env:CIT_DEBUG=1; .\CIT-Voice-Studio.exe"
+Say "   `$env:VIETVOICE_DEBUG=1; .\VietVoice-Studio.exe"
 Say "================================================================"
 
 $lines | Set-Content -Path $out -Encoding UTF8

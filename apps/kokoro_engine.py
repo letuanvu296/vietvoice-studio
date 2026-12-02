@@ -65,14 +65,14 @@ LANGUAGES = {code: _BY_CODE[code].name for code in ("en", "es", "fr", "it", "pt"
 # Câu nghe thử (nút ▶ ở danh sách giọng): dùng chung câu của Supertonic, thêm tiếng
 # Trung (Supertonic không đọc tiếng Trung).
 PREVIEW_TEXTS = {
-    "en": "Hello, this is a sample voice from CIT Voice Studio. Have a wonderful day.",
-    "es": "Hola, esta es una voz de muestra de CIT Voice Studio. Que tengas un día maravilloso.",
-    "fr": "Bonjour, ceci est une voix d'exemple de CIT Voice Studio. Passez une excellente journée.",
-    "it": "Ciao, questa è una voce di esempio di CIT Voice Studio. Buona giornata.",
-    "pt": "Olá, esta é uma voz de exemplo do CIT Voice Studio. Tenha um ótimo dia.",
-    "hi": "नमस्ते, यह CIT Voice Studio की एक नमूना आवाज़ है। आपका दिन शुभ हो।",
-    "ja": "こんにちは。CIT Voice Studioのサンプル音声です。素敵な一日をお過ごしください。",
-    "zh": "你好，这是CIT Voice Studio的示例声音。祝你今天过得愉快。",
+    "en": "Hello, this is a sample voice from VietVoice Studio. Have a wonderful day.",
+    "es": "Hola, esta es una voz de muestra de VietVoice Studio. Que tengas un día maravilloso.",
+    "fr": "Bonjour, ceci est une voix d'exemple de VietVoice Studio. Passez une excellente journée.",
+    "it": "Ciao, questa è una voce di esempio di VietVoice Studio. Buona giornata.",
+    "pt": "Olá, esta é uma voz de exemplo do VietVoice Studio. Tenha um ótimo dia.",
+    "hi": "नमस्ते, यह VietVoice Studio की एक नमूना आवाज़ है। आपका दिन शुभ हो।",
+    "ja": "こんにちは。VietVoice Studioのサンプル音声です。素敵な一日をお過ごしください。",
+    "zh": "你好，这是VietVoice Studio的示例声音。祝你今天过得愉快。",
 }
 
 # Giọng tốt nhất theo bảng chấm điểm của tác giả đứng đầu; còn lại theo thứ tự

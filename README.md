@@ -1,30 +1,29 @@
 <div align="center">
 
-<img src="assets/brand/cit-logo.png" width="104" alt="Logo CIT Voice Studio">
+<img src="assets/brand/vietvoice-logo.png" width="104" alt="Logo VietVoice Studio">
 
-# CIT Voice Studio
+# VietVoice Studio
 
 **Chuyển văn bản thành giọng nói tự nhiên ngay trên máy tính của bạn: tiếng Việt và hơn 30 ngôn ngữ khác.**
 
 Không cần tài khoản · Không cần Internet sau khi cài · Văn bản và giọng nói không rời khỏi máy
 
-[![Phiên bản mới nhất](https://img.shields.io/github/v/release/Cuongyd196/cit-voice-studio?label=phi%C3%AAn%20b%E1%BA%A3n&color=0f766e)](../../releases/latest)
-[![Lượt tải](https://img.shields.io/github/downloads/Cuongyd196/cit-voice-studio/total?label=l%C6%B0%E1%BB%A3t%20t%E1%BA%A3i&color=0f766e)](../../releases)
+[![Phiên bản mới nhất](https://img.shields.io/github/v/release/letuanvu296/vietvoice-studio?label=phi%C3%AAn%20b%E1%BA%A3n&color=0f766e)](../../releases/latest)
+[![Lượt tải](https://img.shields.io/github/downloads/letuanvu296/vietvoice-studio/total?label=l%C6%B0%E1%BB%A3t%20t%E1%BA%A3i&color=0f766e)](../../releases)
 ![Windows · Linux · macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-334155)
 ![Chạy offline](https://img.shields.io/badge/ch%E1%BA%A1y-offline-16a34a)
 ![Giấy phép Apache 2.0](https://img.shields.io/badge/gi%E1%BA%A5y%20ph%C3%A9p-Apache%202.0-64748b)
 
 **Tiếng Việt** · [English](README.en.md)
 
-**[⬇ Tải về](#tải-về)** &nbsp;·&nbsp; **[Tính năng](#tính-năng)** &nbsp;·&nbsp; **[API](#kết-nối-từ-phần-mềm-khác-api)** &nbsp;·&nbsp; **[Lỗi thường gặp](#lỗi-thường-gặp)** &nbsp;·&nbsp; **[☕ Ủng hộ](#ủng-hộ)**
+**[⬇ Tải về](#tải-về)** &nbsp;·&nbsp; **[Tính năng](#tính-năng)** &nbsp;·&nbsp; **[API](#kết-nối-từ-phần-mềm-khác-api)** &nbsp;·&nbsp; **[Lỗi thường gặp](#lỗi-thường-gặp)**
 
-💖 Muốn ủng hộ để Cường phát triển thêm, xem thông tin tại **[cuongit.net/donate](https://cuongit.net/donate)**.
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/giao-dien-toi.png">
-  <img src="assets/giao-dien-sang.png" alt="Giao diện CIT Voice Studio 1.0.4: soạn văn bản, gắn thẻ cảm xúc, chọn giọng đọc và tạo giọng nói" width="920">
+  <img src="assets/giao-dien-sang.png" alt="Giao diện VietVoice Studio 1.0.4: soạn văn bản, gắn thẻ cảm xúc, chọn giọng đọc và tạo giọng nói" width="920">
 </picture>
 
 </div>
@@ -59,10 +58,10 @@ Chi tiết từng phiên bản: [trang Releases](../../releases).
 
 | Máy của bạn | File tải | Dung lượng |
 |---|---|---|
-| Windows 10/11 64-bit | `CIT-Voice-Studio-v1.0.8-win-x86_64.exe` | ~361 MB |
-| Linux 64-bit: Ubuntu, Debian, Linux Mint… | `CIT-Voice-Studio-v1.0.8-amd64.deb` | ~457 MB |
-| Mac chip Apple (M1, M2, M3…, arm64), macOS 14 trở lên | `CIT-Voice-Studio-v1.0.8-macos-arm64.dmg` | ~425 MB |
-| Mac chip Intel (x86_64), macOS 13 trở lên | `CIT-Voice-Studio-v1.0.8-macos-x86_64.dmg` | ~442 MB |
+| Windows 10/11 64-bit | `VietVoice-Studio-v1.0.8-win-x86_64.exe` | ~361 MB |
+| Linux 64-bit: Ubuntu, Debian, Linux Mint… | `VietVoice-Studio-v1.0.8-amd64.deb` | ~457 MB |
+| Mac chip Apple (M1, M2, M3…, arm64), macOS 14 trở lên | `VietVoice-Studio-v1.0.8-macos-arm64.dmg` | ~425 MB |
+| Mac chip Intel (x86_64), macOS 13 trở lên | `VietVoice-Studio-v1.0.8-macos-x86_64.dmg` | ~442 MB |
 
 Mọi bản đều kèm sẵn mô hình giọng nói: cài xong dùng được ngay, không cần Internet, dữ liệu lưu trực tiếp trên máy bạn.
 
@@ -93,29 +92,29 @@ Tốc độ thử nghiệm: máy Intel Core i7 thế hệ 8 (4 nhân) - 10 phút
 
 ### Windows
 
-1. Tải file `CIT-Voice-Studio-v1.0.8-win-x86_64.exe`.
+1. Tải file `VietVoice-Studio-v1.0.8-win-x86_64.exe`.
 2. Bấm đúp và làm theo hướng dẫn. Bộ cài không đòi quyền quản trị (Administrator).
 3. Mở ứng dụng từ biểu tượng ngoài Desktop hoặc trong Start Menu.
 
 > **Nếu hiện màn hình xanh "Windows protected your PC"** thì đây là điều bình thường, không phải virus: bộ cài chưa mua chữ ký số (code signing) nên Windows chưa "quen" ứng dụng. Bấm dòng chữ **More info** (Thông tin thêm), rồi bấm nút **Run anyway** (Vẫn chạy) hiện ra ở dưới. Chỉ làm vậy với file tải từ [trang Releases](../../releases/latest) chính thức. Windows hiện thông báo khác thì xem [Lỗi thường gặp](#lỗi-thường-gặp).
 
-**Gỡ cài đặt:** Settings → Apps → CIT Voice Studio → Uninstall.
+**Gỡ cài đặt:** Settings → Apps → VietVoice Studio → Uninstall.
 
 ### Linux
 
 Cài file `.deb` (Ubuntu, Debian, Linux Mint và các bản dựa trên Debian):
 
 ```bash
-sudo apt install ./CIT-Voice-Studio-v1.0.8-amd64.deb
+sudo apt install ./VietVoice-Studio-v1.0.8-amd64.deb
 ```
 
-Mở bằng mục **CIT Voice Studio** trong menu ứng dụng, hoặc gõ `cit-voice-studio` trong Terminal. Gỡ: `sudo apt remove cit-voice-studio`.
+Mở bằng mục **VietVoice Studio** trong menu ứng dụng, hoặc gõ `vietvoice-studio` trong Terminal. Gỡ: `sudo apt remove vietvoice-studio`.
 
 Trên Linux, ứng dụng chạy trong một cửa sổ Terminal và mở giao diện bằng trình duyệt tại `http://127.0.0.1:8001`. Giữ Terminal mở trong lúc dùng; đóng Terminal hoặc bấm `Ctrl+C` để tắt.
 
 ### macOS
 
-1. Mở file `.dmg`, kéo **CIT Voice Studio** vào thư mục **Applications**.
+1. Mở file `.dmg`, kéo **VietVoice Studio** vào thư mục **Applications**.
 2. Lần đầu mở, macOS chặn vì ứng dụng chưa được Apple chứng thực: vào **System Settings → Privacy & Security**, kéo xuống cuối, bấm **Open Anyway**.
 3. Ứng dụng có cửa sổ riêng; tắt bằng `Cmd+Q`.
 
@@ -162,7 +161,7 @@ Bản Linux và macOS có file `HUONG-DAN.txt` đi kèm, hướng dẫn chi ti�
 - **31 ngôn ngữ:** Anh, Việt, Nhật, Hàn, Pháp, Đức, Tây Ban Nha, Bồ Đào Nha, Ý, Nga, Indonesia, Hindi, Ả Rập, Thổ Nhĩ Kỳ, Hà Lan, Ba Lan, Ukraina, Thuỵ Điển, Đan Mạch, Phần Lan, Hy Lạp, Séc, Slovakia, Hungary, Romania, Bulgaria, Croatia, Slovenia, Estonia, Latvia, Litva.
 - **Chất lượng:** mô hình khoảng 99 triệu tham số, âm thanh 44,1 kHz. Theo Supertone, độ chính xác khi đọc (WER/CER) ngang các mô hình mở lớn hơn nhiều lần, và ít lỗi lặp/bỏ chữ hơn Supertonic 2. Đo trên laptop Core i7-8650U: tiếng Anh tạo nhanh hơn thời gian đọc; tiếng Việt không nhanh hơn VieNeu và đọc chậm hơn khoảng 2 lần, nên tiếng Việt vẫn nên dùng VieNeu. Supertone đã ngừng phát triển mô hình này (kho mã được lưu trữ), nên sẽ không có bản cập nhật.
 - **Thẻ cảm xúc** riêng của mô hình: `<laugh>` (cười), `<breath>` (lấy hơi), `<sigh>` (thở dài), chèn bằng thanh cảm xúc. Thẻ nghỉ `[nghỉ 2s]` dùng như bình thường.
-- **Từ điển phát âm** dùng được như với VieNeu, tiện để sửa tên riêng, viết tắt mà mô hình đọc sai, ví dụ `CIT` → `C I T`, `Nguyễn` → `Nwin`, `km` → `kilometers`. Từ điển dùng chung cho mọi mô hình đọc được tiếng Việt.
+- **Từ điển phát âm** dùng được như với VieNeu, tiện để sửa tên riêng, viết tắt mà mô hình đọc sai, ví dụ `VTV` → `V T V`, `Nguyễn` → `Nwin`, `km` → `kilometers`. Từ điển dùng chung cho mọi mô hình đọc được tiếng Việt.
 
 ### Giọng bản xứ với Kokoro (mới ở 1.0.6)
 - Tải thêm mô hình **Kokoro** trong **Cài đặt → Mô hình** (~350 MB, lần đầu ứng dụng tự cài thêm bộ tách âm khoảng 22 MB) để có **41 giọng bản xứ**: tiếng Anh (Mỹ, Anh), Tây Ban Nha, Pháp, Ý, Bồ Đào Nha, Hindi. Tiếng Nhật (~52 MB, chiếm ~250 MB trên ổ đĩa) và tiếng Trung (~25 MB) thêm bằng nút ngay dưới dòng Kokoro. Âm thanh 24 kHz.
@@ -276,9 +275,9 @@ open("giong-noi.wav", "wb").write(r.content)
 
 **Tài liệu đầy đủ:**
 - `http://127.0.0.1:8001/docs`: bấm thử từng API ngay trong trình duyệt.
-- `http://127.0.0.1:8001/cit-voice-studio.md`: hướng dẫn tích hợp dạng Markdown, nạp thẳng cho Cursor, Claude, ChatGPT…
+- `http://127.0.0.1:8001/vietvoice-studio.md`: hướng dẫn tích hợp dạng Markdown, nạp thẳng cho Cursor, Claude, ChatGPT…
 - `http://127.0.0.1:8001/openapi.json`: nhập vào Postman.
-- [docs/postman/CIT-Voice-Studio.postman_collection.json](docs/postman/CIT-Voice-Studio.postman_collection.json): bộ request Postman dựng sẵn, sửa biến `baseUrl` và `apiKey` là dùng.
+- [docs/postman/VietVoice-Studio.postman_collection.json](docs/postman/VietVoice-Studio.postman_collection.json): bộ request Postman dựng sẵn, sửa biến `baseUrl` và `apiKey` là dùng.
 
 ### Gọi từ máy khác trong mạng LAN
 
@@ -306,10 +305,10 @@ Dùng khi muốn một máy Linux chạy suốt ngày làm máy chủ giọng n�
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh     # cài uv, mở lại terminal
-git clone https://github.com/Cuongyd196/cit-voice-studio && cd cit-voice-studio
+git clone https://github.com/letuanvu296/vietvoice-studio && cd vietvoice-studio
 uv sync                                             # chạy bằng CPU
 # uv sync --group gpu-app                           # hoặc: có card NVIDIA (driver ≥ 570, tải thêm ~3,5 GB)
-cd app-desktop/cit-voice-app && npm ci && npm run build && cd ../..   # giao diện (bỏ qua nếu chỉ dùng API)
+cd app-desktop/vietvoice-app && npm ci && npm run build && cd ../..   # giao diện (bỏ qua nếu chỉ dùng API)
 ```
 
 **2. Chạy thử:**
@@ -320,12 +319,12 @@ uv run vieneu-stream        # cổng 8001, Ctrl+C để dừng
 
 Lần đầu, máy chủ tải mô hình VieNeu (~312 MB, bản GPU ~1 GB) vào `models/hf_cache/` trong thư mục mã nguồn. Có card NVIDIA thì tự dùng GPU. Đổi cổng bằng biến `PORT` (ví dụ `PORT=9000 uv run vieneu-stream`).
 
-**3. Cho máy khác gọi API.** Mặc định máy chủ chỉ nhận request từ chính nó. Bật bằng cách sửa file `~/CitVoiceStudio/remote-access.json` (khởi động một lần ở bước 2 để file tự tạo kèm khoá):
+**3. Cho máy khác gọi API.** Mặc định máy chủ chỉ nhận request từ chính nó. Bật bằng cách sửa file `~/VietVoiceStudio/remote-access.json` (khởi động một lần ở bước 2 để file tự tạo kèm khoá):
 
 ```bash
 python3 - <<'EOF'
 import json, pathlib
-p = pathlib.Path.home() / "CitVoiceStudio" / "remote-access.json"
+p = pathlib.Path.home() / "VietVoiceStudio" / "remote-access.json"
 d = json.loads(p.read_text()); d["enabled"] = True; p.write_text(json.dumps(d))
 print("Khoá API:", d["api_key"])
 EOF
@@ -346,9 +345,9 @@ Qua đường hầm, máy chủ coi bạn như đang ngồi tại chỗ nên kh�
 
 ```bash
 mkdir -p ~/.config/systemd/user
-cat > ~/.config/systemd/user/cit-voice-studio.service <<EOF
+cat > ~/.config/systemd/user/vietvoice-studio.service <<EOF
 [Unit]
-Description=CIT Voice Studio
+Description=VietVoice Studio
 After=network-online.target
 
 [Service]
@@ -360,12 +359,12 @@ Restart=on-failure
 WantedBy=default.target
 EOF
 systemctl --user daemon-reload
-systemctl --user enable --now cit-voice-studio
+systemctl --user enable --now vietvoice-studio
 sudo loginctl enable-linger $USER          # chạy cả khi chưa đăng nhập
-journalctl --user -u cit-voice-studio -f   # xem log
+journalctl --user -u vietvoice-studio -f   # xem log
 ```
 
-Khởi động lại: `systemctl --user restart cit-voice-studio`. Cập nhật: `git pull`, chạy lại `uv sync` (cùng nhóm đã chọn ở bước 1) và `npm run build`, rồi khởi động lại.
+Khởi động lại: `systemctl --user restart vietvoice-studio`. Cập nhật: `git pull`, chạy lại `uv sync` (cùng nhóm đã chọn ở bước 1) và `npm run build`, rồi khởi động lại.
 
 Muốn đưa ra Internet, đặt máy chủ sau đường hầm HTTPS (Cloudflare Tunnel, Tailscale) thay vì mở cổng router; request qua đường hầm luôn bị coi là từ xa nên vẫn phải có khoá.
 
@@ -374,7 +373,7 @@ Muốn đưa ra Internet, đặt máy chủ sau đường hầm HTTPS (Cloudflar
 Thay cho các bước 1, 2 và 5 ở trên. Cần Docker Engine trên Linux, kèm plugin compose. Container dùng mạng của máy chủ (`network_mode: host`) để phân biệt request từ chính máy chủ với request từ máy khác, nên không chạy đúng trên Docker Desktop của Windows/macOS.
 
 ```bash
-git clone https://github.com/Cuongyd196/cit-voice-studio && cd cit-voice-studio
+git clone https://github.com/letuanvu296/vietvoice-studio && cd vietvoice-studio
 C="docker compose -f packaging/docker/compose.yaml"
 $C up -d --build            # build lần đầu vài phút
 $C logs -f                  # chờ dòng "Sẵn sàng"
@@ -387,7 +386,7 @@ C="docker compose -f packaging/docker/compose.yaml -f packaging/docker/compose.g
 $C up -d --build            # ảnh GPU nặng hơn ~3,5 GB
 ```
 
-- Ảnh không chứa mô hình. Lần chạy đầu, app tải mô hình vào volume `cit-data` (`/data`). Volume này giữ cả lịch sử, cài đặt, khoá API, từ điển và giọng nhân bản, nên build lại hay xoá container không mất gì.
+- Ảnh không chứa mô hình. Lần chạy đầu, app tải mô hình vào volume `vietvoice-data` (`/data`). Volume này giữ cả lịch sử, cài đặt, khoá API, từ điển và giọng nhân bản, nên build lại hay xoá container không mất gì.
 - Container tự chạy lại khi bật máy (`restart: unless-stopped`), không cần systemd.
 - Mở giao diện: trên chính máy chủ vào `http://127.0.0.1:8001`, hoặc từ máy khác qua đường hầm SSH như bước 4. Lần đầu phải đồng ý điều khoản trong giao diện.
 - Đổi cổng: bỏ comment dòng `PORT` trong `packaging/docker/compose.yaml`.
@@ -397,7 +396,7 @@ Bật cho máy khác gọi API (thay cho bước 3) rồi khởi động lại:
 ```bash
 $C exec app python -c "
 import json, pathlib
-p = pathlib.Path('/data/CitVoiceStudio/remote-access.json')
+p = pathlib.Path('/data/VietVoiceStudio/remote-access.json')
 d = json.loads(p.read_text()); d['enabled'] = True; p.write_text(json.dumps(d))
 print('Khoá API:', d['api_key'])"
 $C restart
@@ -420,9 +419,9 @@ Mọi thứ nằm trên máy bạn:
 
 | Hệ điều hành | Thư mục |
 |---|---|
-| Windows | `%LOCALAPPDATA%\CitVoiceStudio\` |
-| Linux | `~/CitVoiceStudio/` |
-| macOS | `~/Library/Application Support/CIT Voice Studio/` |
+| Windows | `%LOCALAPPDATA%\VietVoiceStudio\` |
+| Linux | `~/VietVoiceStudio/` |
+| macOS | `~/Library/Application Support/VietVoice Studio/` |
 
 Trong đó:
 
@@ -453,7 +452,7 @@ Bộ cài chưa được ký số (code signing), nên Windows có thể cảnh 
 Vào **System Settings → Privacy & Security**, bấm **Open Anyway**. Hoặc chạy trong Terminal:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/CIT Voice Studio.app"
+xattr -dr com.apple.quarantine "/Applications/VietVoice Studio.app"
 ```
 
 **macOS: ứng dụng không mở trên máy cũ**
@@ -491,30 +490,16 @@ Thêm từ đó vào **Từ điển** với cách đọc mong muốn, ví dụ `
 
 ---
 
-## Dự án tạo video có thể dùng kèm
-
-- Tạo video so sánh 2 khái niệm: 🔗 [github.com/Cuongyd196/auto-compare-video](https://github.com/Cuongyd196/auto-compare-video)
-- Tạo video từ một đường link / bài viết: 🔗 [github.com/Cuongyd196/auto-video-gen](https://github.com/Cuongyd196/auto-video-gen)
-- Tạo video từ một chủ đề bằng Remotion: 🔗 [github.com/Cuongyd196/remotion-cuongit-template](https://github.com/Cuongyd196/remotion-cuongit-template)
-- Tạo video vẽ tay bảng trắng từ chủ đề, kịch bản hoặc file SRT: 🔗 [github.com/Cuongyd196/whiteboard-video](https://github.com/Cuongyd196/whiteboard-video)
-- Các video mẫu mình đã làm, xem trong Reels hoặc TikTok:
-  - 📹 Facebook: [www.facebook.com/cuongit96/reels/](https://www.facebook.com/cuongit96/reels/)
-  - 📹 TikTok: [www.tiktok.com/@cuongit96](https://www.tiktok.com/@cuongit96)
-
-**Trao đổi về làm video với AI:** [Nhóm Facebook](https://www.facebook.com/groups/1010029065373486/) · [Nhóm Zalo](https://zalo.me/g/8bfeotyh5ewtkzxmp5gt)
-
----
-
 ## Nguồn gốc
 
-CIT Voice Studio do **Cường IT** phát triển. Ứng dụng dùng các mô hình giọng nói của bên thứ ba:
+VietVoice Studio do **Lê Tuấn Vũ** phát triển, dựa trên mã nguồn mở [CIT Voice Studio](https://github.com/Cuongyd196/cit-voice-studio) của **Cường IT** (Apache-2.0). Ứng dụng dùng các mô hình giọng nói của bên thứ ba:
 
-- **VieNeu-TTS** của tác giả **Phạm Nguyễn Ngọc Bảo** - giọng tiếng Việt, nhân bản giọng; kèm sẵn trong bộ cài. Đây là nền tảng của CIT Voice Studio.
+- **VieNeu-TTS** của tác giả **Phạm Nguyễn Ngọc Bảo** - giọng tiếng Việt, nhân bản giọng; kèm sẵn trong bộ cài. Đây là nền tảng của VietVoice Studio.
 - **blaze-voice-ai/vienue-v3-turbo-enhanced** của **Blaze AI** (Apache-2.0), trong ứng dụng tên VieNeu-TTS v3 Turbo d3 - bản tinh chỉnh từ VieNeu-TTS v3 Turbo; chỉ tải khi bạn chọn. Ứng dụng tải từ bản sao trên Hugging Face, được Blaze AI cho phép phân phối lại.
 - **Supertonic 3** của **Supertone Inc.** - giọng nước ngoài 31 ngôn ngữ; chỉ tải khi bạn chọn (từ 1.0.3).
 - **Kokoro-82M** của **hexgrad** (Apache-2.0) - giọng bản xứ 8 ngôn ngữ; chỉ tải khi bạn chọn.
 
-Các mô hình giọng nói là của tác giả của chúng. Phần Cường IT làm là ứng dụng: giao diện, bổ sung một số tính năng và bộ cài cho Windows, Linux và macOS.
+Các mô hình giọng nói là của tác giả của chúng. Phần ứng dụng (giao diện, các tính năng bổ sung và bộ cài cho Windows, Linux và macOS) do Cường IT xây dựng trong CIT Voice Studio, nay được Lê Tuấn Vũ tiếp tục phát triển.
 
 Xin cảm ơn tác giả Phạm Nguyễn Ngọc Bảo đã xây dựng và chia sẻ VieNeu-TTS, Blaze AI đã chia sẻ bản cải tiến d3, Supertone đã công bố Supertonic, và hexgrad đã công bố Kokoro.
 
@@ -527,7 +512,7 @@ Xin cảm ơn tác giả Phạm Nguyễn Ngọc Bảo đã xây dựng và chia 
 | Supertonic 3 trên Hugging Face | [supertone-oss-archive/supertonic-3](https://huggingface.co/supertone-oss-archive/supertonic-3) |
 | Kokoro (mã nguồn) | [hexgrad/kokoro](https://github.com/hexgrad/kokoro) |
 | Kokoro-82M trên Hugging Face | [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) |
-| Tác giả bản này | [me.cuongit.net](https://me.cuongit.net) |
+| Tác giả bản này | [letuanvu296/vietvoice-studio](https://github.com/letuanvu296/vietvoice-studio) |
 
 ---
 
@@ -538,30 +523,15 @@ Xin cảm ơn tác giả Phạm Nguyễn Ngọc Bảo đã xây dựng và chia 
 - **Tôn trọng bản quyền:** văn bản (sách, truyện, báo) phải là của bạn hoặc đã được phép sử dụng.
 - Khi đăng tải công khai nội dung mô phỏng giọng người thật, **phải ghi rõ "giọng đọc được tạo bằng AI"**.
 
-Khi cài và mở ứng dụng lần đầu, bạn cần đồng ý [Điều khoản sử dụng](DIEU-KHOAN.md). Người dùng tự chịu trách nhiệm trước pháp luật về nội dung mình tạo ra. Tác giả CIT Voice Studio, VieNeu-TTS, Supertone và Kokoro không chịu trách nhiệm với việc sử dụng sai mục đích.
+Khi cài và mở ứng dụng lần đầu, bạn cần đồng ý [Điều khoản sử dụng](DIEU-KHOAN.md). Người dùng tự chịu trách nhiệm trước pháp luật về nội dung mình tạo ra. Tác giả VietVoice Studio, VieNeu-TTS, Supertone và Kokoro không chịu trách nhiệm với việc sử dụng sai mục đích.
 
-CIT Voice Studio là ứng dụng độc lập, **không phải sản phẩm chính thức của VieNeu-TTS, Supertone hay Kokoro**.
-
----
-
-## Ủng hộ
-
-CIT Voice Studio luôn miễn phí. Nếu thấy hữu ích và muốn ủng hộ tác giả làm tiếp, bạn có thể (hoàn toàn tự nguyện):
-
-| Cách ủng hộ | Link |
-|---|---|
-| 💖 Mọi cách ủng hộ | [cuongit.net/donate](https://cuongit.net/donate) |
-| ☕ Visa / PayPal | [buymeacoffee.com/cuongit96](https://buymeacoffee.com/cuongit96) |
-| 🏦 Chuyển khoản ngân hàng Việt Nam (mã QR) | [Xem mã QR](https://buymeacoffee.com/cuongit96/gallery/5234541) |
-| 💖 GitHub Sponsors | [github.com/sponsors/Cuongyd196](https://github.com/sponsors/Cuongyd196) |
-
-Góp ý, báo lỗi hay chia sẻ ứng dụng cho người cần cũng là một cách ủng hộ rất lớn. Cảm ơn bạn!
+VietVoice Studio là ứng dụng độc lập, **không phải sản phẩm chính thức của VieNeu-TTS, Supertone hay Kokoro**.
 
 ---
 
 ## Giấy phép
 
-Apache License 2.0 - © Cường IT, dựa trên VieNeu-TTS © Phạm Nguyễn Ngọc Bảo.
+Apache License 2.0 - © 2026 Lê Tuấn Vũ, phát triển từ CIT Voice Studio © Cường IT, dựa trên VieNeu-TTS © Phạm Nguyễn Ngọc Bảo.
 
 Mô hình Supertonic 3 © Supertone Inc., giấy phép **OpenRAIL-M**: được dùng cả mục đích thương mại, nhưng cấm mạo danh người khác khi chưa được đồng ý, lừa đảo, tin giả gây hại, đăng nội dung do AI tạo mà không ghi rõ… (xem [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). Mô hình không nằm trong bộ cài; file giấy phép tải kèm khi bạn tải mô hình. Giấy phép gốc của Supertone:
 

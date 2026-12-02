@@ -2,8 +2,8 @@
 không đụng tới Windows/macOS.
 
 Bản .tar.gz giải nén vào thư mục người dùng (ghi được) nên mô hình dùng tại chỗ.
-Bản .deb cài vào /opt/cit-voice-studio, chỉ root ghi được: runtime_paths đã tự chuyển
-cache sang ~/CitVoiceStudio/hf_cache, nhưng mô hình đi kèm trong /opt thì không dùng
+Bản .deb cài vào /opt/vietvoice-studio, chỉ root ghi được: runtime_paths đã tự chuyển
+cache sang ~/VietVoiceStudio/hf_cache, nhưng mô hình đi kèm trong /opt thì không dùng
 thẳng được (huggingface_hub ghi file khoá vào cache) - không chép ra là app tải lại
 ~312 MB dù đã có sẵn trên máy.
 """

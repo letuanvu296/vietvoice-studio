@@ -224,7 +224,7 @@ export const UpdateDialog: React.FC<{
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-bold text-base text-foreground" id={titleId}>
-                CIT Voice Studio
+                VietVoice Studio
               </h2>
               <span className="update-dialog-badge">Cập nhật</span>
             </div>
@@ -413,12 +413,12 @@ export const SidebarFooter: React.FC<{
         by{" "}
         <a
           className="rounded-sm font-bold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2"
-          href="https://me.cuongit.net"
+          href="https://github.com/letuanvu296/vietvoice-studio"
           rel="noopener noreferrer"
           target="_blank"
-          title="Trang cá nhân Cường IT (mở tab mới)"
+          title="Mã nguồn VietVoice Studio (mở tab mới)"
         >
-          Cường IT
+          Lê Tuấn Vũ
         </a>
       </span>
       <span className="studio-sidebar-version" title="Phiên bản hiện tại">

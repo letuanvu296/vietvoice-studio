@@ -1,7 +1,7 @@
 """Cài bộ tách âm cho Kokoro vào venv riêng, CHỈ khi người dùng bấm Tải về.
 
 Vì sao không đóng gói sẵn: `kokoro-onnx` dựa vào `phonemizer` (GPLv3+) và
-`espeakng-loader` (mang theo espeak-ng, GPLv3). Bộ cài CIT Voice Studio không chứa
+`espeakng-loader` (mang theo espeak-ng, GPLv3). Bộ cài VietVoice Studio không chứa
 thành phần GPL nào; các gói này do chính máy người dùng tải từ PyPI về khi họ chọn
 mô hình Kokoro - giống cách `apps/gpu_installer.py` cài PyTorch.
 
@@ -101,7 +101,7 @@ def venv_dir() -> Path:
     if _is_writable(d.parent):
         return d
     base = os.getenv("LOCALAPPDATA") or str(Path.home())
-    return Path(base) / "CitVoiceStudio" / "addons" / "kokoro" / gpu_installer._runtime_tag()
+    return Path(base) / "VietVoiceStudio" / "addons" / "kokoro" / gpu_installer._runtime_tag()
 
 
 def _base_python_present(venv: Path) -> bool:
@@ -192,7 +192,7 @@ def _verify_pack_in_process(code: str) -> None:
 
 def run_selftest() -> Path:
     """Chẩn đoán cho bản .exe: nạp bộ tách âm ngay trong tiến trình app và ghi kết
-    quả ra `kokoro-selftest.txt` cạnh app. Bật bằng `CIT_KOKORO_SELFTEST=1`.
+    quả ra `kokoro-selftest.txt` cạnh app. Bật bằng `VIETVOICE_KOKORO_SELFTEST=1`.
 
     Cài xong trong Python riêng chưa chắc nạp được vào bản đóng gói (thiếu module
     thư viện chuẩn hoặc module con của gói đã đóng gói, vd. `numpy.typing`)."""
@@ -201,7 +201,7 @@ def run_selftest() -> Path:
     out = app_root() / "kokoro-selftest.txt"
     packs = [c for c in PACK_PACKAGES if pack_ready(c)]
     lines = [f"deps_ready={deps_ready()} activate={activate()} packs={packs} venv={venv_dir()}"]
-    lines.append(f"torch_kokoro_device={os.getenv('CIT_KOKORO_TORCH_DEVICE', 'cuda')}")
+    lines.append(f"torch_kokoro_device={os.getenv('VIETVOICE_KOKORO_TORCH_DEVICE', 'cuda')}")
     mods = ["phonemizer", "espeakng_loader", "joblib", "numpy.typing",
             "kokoro_onnx", "kokoro_onnx.tokenizer", "apps.kokoro_engine"]
     if "ja" in packs:
@@ -272,7 +272,7 @@ def install_deps(on_progress: Optional[Callable[[str], None]] = None,
     if not uv:
         raise RuntimeError(
             "Bản ứng dụng thiếu công cụ cài bộ tách âm cho Kokoro. "
-            "Hãy cập nhật hoặc cài lại bản CIT Voice Studio mới nhất."
+            "Hãy cập nhật hoặc cài lại bản VietVoice Studio mới nhất."
         )
     run = _runner(check)
 
@@ -348,7 +348,7 @@ def install_pack(code: str, on_progress: Optional[Callable[[str], None]] = None,
     if not uv:
         raise RuntimeError(
             f"Bản ứng dụng thiếu công cụ cài bộ tách âm {ten}. "
-            "Hãy cập nhật hoặc cài lại bản CIT Voice Studio mới nhất."
+            "Hãy cập nhật hoặc cài lại bản VietVoice Studio mới nhất."
         )
     run = _runner(check)
     venv = venv_dir()

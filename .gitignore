@@ -28,7 +28,7 @@ models/
 chan-doan.txt
 
 /work
-# Ban clone repo public (github.com/Cuongyd196/cit-voice-studio), khong thuoc repo nay
+# Ban clone repo public (github.com/letuanvu296/vietvoice-studio), khong thuoc repo nay
 /public/
 
 # Ghi chu noi bo cho Claude Code - giu tren may, khong dua len repo

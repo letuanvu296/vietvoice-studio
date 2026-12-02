@@ -1,30 +1,29 @@
 <div align="center">
 
-<img src="assets/brand/cit-logo.png" width="104" alt="CIT Voice Studio logo">
+<img src="assets/brand/vietvoice-logo.png" width="104" alt="VietVoice Studio logo">
 
-# CIT Voice Studio
+# VietVoice Studio
 
 **Natural-sounding text-to-speech that runs entirely on your own computer: Vietnamese and 30+ other languages.**
 
 No account · No Internet needed after install · Your text and voices never leave your machine
 
-[![Latest release](https://img.shields.io/github/v/release/Cuongyd196/cit-voice-studio?label=release&color=0f766e)](../../releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Cuongyd196/cit-voice-studio/total?label=downloads&color=0f766e)](../../releases)
+[![Latest release](https://img.shields.io/github/v/release/letuanvu296/vietvoice-studio?label=release&color=0f766e)](../../releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/letuanvu296/vietvoice-studio/total?label=downloads&color=0f766e)](../../releases)
 ![Windows · Linux · macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-334155)
 ![Runs offline](https://img.shields.io/badge/runs-offline-16a34a)
 ![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-64748b)
 
 [Tiếng Việt](README.md) · **English**
 
-**[⬇ Download](#download)** &nbsp;·&nbsp; **[Features](#features)** &nbsp;·&nbsp; **[API](#api-for-other-apps)** &nbsp;·&nbsp; **[Troubleshooting](#troubleshooting)** &nbsp;·&nbsp; **[☕ Support](#support-the-project)**
+**[⬇ Download](#download)** &nbsp;·&nbsp; **[Features](#features)** &nbsp;·&nbsp; **[API](#api-for-other-apps)** &nbsp;·&nbsp; **[Troubleshooting](#troubleshooting)**
 
-💖 If you'd like to support Cường in developing it further, see **[cuongit.net/donate](https://cuongit.net/donate)**.
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/giao-dien-toi.png">
-  <img src="assets/giao-dien-sang.png" alt="CIT Voice Studio: write text, add emotion tags, pick a voice and generate speech" width="920">
+  <img src="assets/giao-dien-sang.png" alt="VietVoice Studio: write text, add emotion tags, pick a voice and generate speech" width="920">
 </picture>
 
 </div>
@@ -61,10 +60,10 @@ Full history: [Releases](../../releases).
 
 | Your machine | File | Size |
 |---|---|---|
-| Windows 10/11 64-bit | `CIT-Voice-Studio-v1.0.8-win-x86_64.exe` | ~361 MB |
-| Linux 64-bit: Ubuntu, Debian, Linux Mint… | `CIT-Voice-Studio-v1.0.8-amd64.deb` | ~457 MB |
-| Mac with Apple chip (M1, M2, M3…, arm64), macOS 14 or later | `CIT-Voice-Studio-v1.0.8-macos-arm64.dmg` | ~425 MB |
-| Mac with Intel chip (x86_64), macOS 13 or later | `CIT-Voice-Studio-v1.0.8-macos-x86_64.dmg` | ~442 MB |
+| Windows 10/11 64-bit | `VietVoice-Studio-v1.0.8-win-x86_64.exe` | ~361 MB |
+| Linux 64-bit: Ubuntu, Debian, Linux Mint… | `VietVoice-Studio-v1.0.8-amd64.deb` | ~457 MB |
+| Mac with Apple chip (M1, M2, M3…, arm64), macOS 14 or later | `VietVoice-Studio-v1.0.8-macos-arm64.dmg` | ~425 MB |
+| Mac with Intel chip (x86_64), macOS 13 or later | `VietVoice-Studio-v1.0.8-macos-x86_64.dmg` | ~442 MB |
 
 Every package ships with the voice model: it works right after install, with no Internet, and all data stays on your machine.
 
@@ -84,29 +83,29 @@ Measured speed: on an 8th-gen Intel Core i7 (4 cores), 10 minutes of audio takes
 
 ### Windows
 
-1. Download `CIT-Voice-Studio-v1.0.8-win-x86_64.exe`.
+1. Download `VietVoice-Studio-v1.0.8-win-x86_64.exe`.
 2. Double-click it and follow the steps. The installer does not need administrator rights.
 3. Open the app from the Desktop shortcut or the Start Menu.
 
 > **If a blue "Windows protected your PC" screen appears**, that is expected, not a virus: the installer is not code-signed yet, so Windows doesn't recognise it. Click **More info**, then **Run anyway**. Only do this for files downloaded from the official [Releases page](../../releases/latest). For other warnings, see [Troubleshooting](#troubleshooting).
 
-**Uninstall:** Settings → Apps → CIT Voice Studio → Uninstall.
+**Uninstall:** Settings → Apps → VietVoice Studio → Uninstall.
 
 ### Linux
 
 Install the `.deb` package (Ubuntu, Debian, Linux Mint and other Debian-based distributions):
 
 ```bash
-sudo apt install ./CIT-Voice-Studio-v1.0.8-amd64.deb
+sudo apt install ./VietVoice-Studio-v1.0.8-amd64.deb
 ```
 
-Open **CIT Voice Studio** from the application menu, or run `cit-voice-studio` in a terminal. Uninstall: `sudo apt remove cit-voice-studio`.
+Open **VietVoice Studio** from the application menu, or run `vietvoice-studio` in a terminal. Uninstall: `sudo apt remove vietvoice-studio`.
 
 On Linux the app runs in a terminal window and opens its interface in your browser at `http://127.0.0.1:8001`. Keep the terminal open while you use it; close it or press `Ctrl+C` to quit.
 
 ### macOS
 
-1. Open the `.dmg` and drag **CIT Voice Studio** into **Applications**.
+1. Open the `.dmg` and drag **VietVoice Studio** into **Applications**.
 2. On first launch macOS blocks it because the app is not notarized by Apple: go to **System Settings → Privacy & Security**, scroll to the bottom and click **Open Anyway**.
 3. The app has its own window; quit with `Cmd+Q`.
 
@@ -153,7 +152,7 @@ The Linux and macOS packages include a detailed `HUONG-DAN.txt` guide (in Vietna
 - **31 languages:** English, Vietnamese, Japanese, Korean, French, German, Spanish, Portuguese, Italian, Russian, Indonesian, Hindi, Arabic, Turkish, Dutch, Polish, Ukrainian, Swedish, Danish, Finnish, Greek, Czech, Slovak, Hungarian, Romanian, Bulgarian, Croatian, Slovenian, Estonian, Latvian, Lithuanian.
 - **Quality:** about 99 million parameters, 44.1 kHz audio. According to Supertone, its accuracy (WER/CER) matches open models many times larger, with fewer repeated or skipped words than Supertonic 2. On a Core i7-8650U laptop English generates faster than real time; Vietnamese is no faster than VieNeu and is spoken about 2x slower, so keep VieNeu for Vietnamese. Supertone has stopped developing this model (the repository is archived), so there will be no updates.
 - **Model-specific emotion tags**: `<laugh>`, `<breath>`, `<sigh>`, inserted from the emotion bar. Pause tags work as usual.
-- The **pronunciation dictionary** works here too, handy for names and abbreviations, e.g. `CIT` → `C I T`, `km` → `kilometers`.
+- The **pronunciation dictionary** works here too, handy for names and abbreviations, e.g. `VTV` → `V T V`, `km` → `kilometers`.
 
 ### Native voices with Kokoro (new in 1.0.6)
 - Download **Kokoro** in **Cài đặt → Mô hình** (~350 MB; on first use the app also installs a ~22 MB phonemizer) to get **41 native voices**: English (US, UK), Spanish, French, Italian, Portuguese, Hindi. Japanese (~52 MB download, ~250 MB on disk) and Chinese (~25 MB) are added with a button under the Kokoro entry. 24 kHz audio.
@@ -266,9 +265,9 @@ open("speech.wav", "wb").write(r.content)
 
 **Full documentation:**
 - `http://127.0.0.1:8001/docs`: try each endpoint in your browser.
-- `http://127.0.0.1:8001/cit-voice-studio.md`: integration guide in Markdown (Vietnamese), ready to feed to Cursor, Claude, ChatGPT…
+- `http://127.0.0.1:8001/vietvoice-studio.md`: integration guide in Markdown (Vietnamese), ready to feed to Cursor, Claude, ChatGPT…
 - `http://127.0.0.1:8001/openapi.json`: import into Postman.
-- [docs/postman/CIT-Voice-Studio.postman_collection.json](docs/postman/CIT-Voice-Studio.postman_collection.json): a ready-made Postman collection; set the `baseUrl` and `apiKey` variables.
+- [docs/postman/VietVoice-Studio.postman_collection.json](docs/postman/VietVoice-Studio.postman_collection.json): a ready-made Postman collection; set the `baseUrl` and `apiKey` variables.
 
 ### Calling from other machines on your LAN
 
@@ -296,10 +295,10 @@ For a Linux machine that runs all day as a speech server for other machines. It 
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh     # install uv, then reopen the terminal
-git clone https://github.com/Cuongyd196/cit-voice-studio && cd cit-voice-studio
+git clone https://github.com/letuanvu296/vietvoice-studio && cd vietvoice-studio
 uv sync                                             # CPU
 # uv sync --group gpu-app                           # or: NVIDIA card (driver ≥ 570, ~3.5 GB extra)
-cd app-desktop/cit-voice-app && npm ci && npm run build && cd ../..   # web UI (skip if you only need the API)
+cd app-desktop/vietvoice-app && npm ci && npm run build && cd ../..   # web UI (skip if you only need the API)
 ```
 
 **2. Test run:**
@@ -310,12 +309,12 @@ uv run vieneu-stream        # port 8001, Ctrl+C to stop
 
 On first start the server downloads the VieNeu model (~312 MB, ~1 GB for GPU) into `models/hf_cache/` in the source folder. With an NVIDIA card it uses the GPU automatically. Change the port with `PORT` (e.g. `PORT=9000 uv run vieneu-stream`).
 
-**3. Allow other machines to call the API.** By default the server only accepts requests from itself. Enable remote access by editing `~/CitVoiceStudio/remote-access.json` (start the server once in step 2 so the file and key are created):
+**3. Allow other machines to call the API.** By default the server only accepts requests from itself. Enable remote access by editing `~/VietVoiceStudio/remote-access.json` (start the server once in step 2 so the file and key are created):
 
 ```bash
 python3 - <<'EOF'
 import json, pathlib
-p = pathlib.Path.home() / "CitVoiceStudio" / "remote-access.json"
+p = pathlib.Path.home() / "VietVoiceStudio" / "remote-access.json"
 d = json.loads(p.read_text()); d["enabled"] = True; p.write_text(json.dumps(d))
 print("API key:", d["api_key"])
 EOF
@@ -336,9 +335,9 @@ Through the tunnel the server treats you as local, so no key is needed. The **Kh
 
 ```bash
 mkdir -p ~/.config/systemd/user
-cat > ~/.config/systemd/user/cit-voice-studio.service <<EOF
+cat > ~/.config/systemd/user/vietvoice-studio.service <<EOF
 [Unit]
-Description=CIT Voice Studio
+Description=VietVoice Studio
 After=network-online.target
 
 [Service]
@@ -350,12 +349,12 @@ Restart=on-failure
 WantedBy=default.target
 EOF
 systemctl --user daemon-reload
-systemctl --user enable --now cit-voice-studio
+systemctl --user enable --now vietvoice-studio
 sudo loginctl enable-linger $USER          # run even when you are not logged in
-journalctl --user -u cit-voice-studio -f   # view logs
+journalctl --user -u vietvoice-studio -f   # view logs
 ```
 
-Restart: `systemctl --user restart cit-voice-studio`. Update: `git pull`, run `uv sync` again (with the same group as in step 1) and `npm run build`, then restart.
+Restart: `systemctl --user restart vietvoice-studio`. Update: `git pull`, run `uv sync` again (with the same group as in step 1) and `npm run build`, then restart.
 
 To expose it to the Internet, put the server behind an HTTPS tunnel (Cloudflare Tunnel, Tailscale) instead of opening a router port; requests through a tunnel are always treated as remote, so the key is still required.
 
@@ -364,7 +363,7 @@ To expose it to the Internet, put the server behind an HTTPS tunnel (Cloudflare 
 Replaces steps 1, 2 and 5 above. Requires Docker Engine on Linux with the compose plugin. The container uses the host network (`network_mode: host`) so the app can tell requests from the server itself apart from requests from other machines; it therefore does not work correctly on Docker Desktop for Windows/macOS.
 
 ```bash
-git clone https://github.com/Cuongyd196/cit-voice-studio && cd cit-voice-studio
+git clone https://github.com/letuanvu296/vietvoice-studio && cd vietvoice-studio
 C="docker compose -f packaging/docker/compose.yaml"
 $C up -d --build            # first build takes a few minutes
 $C logs -f                  # wait for "Sẵn sàng" (ready)
@@ -377,7 +376,7 @@ C="docker compose -f packaging/docker/compose.yaml -f packaging/docker/compose.g
 $C up -d --build            # the GPU image is ~3.5 GB larger
 ```
 
-- The image contains no models. On first run the app downloads them into the `cit-data` volume (`/data`). That volume also keeps history, settings, the API key, the dictionary and cloned voices, so rebuilding or removing the container loses nothing.
+- The image contains no models. On first run the app downloads them into the `vietvoice-data` volume (`/data`). That volume also keeps history, settings, the API key, the dictionary and cloned voices, so rebuilding or removing the container loses nothing.
 - The container restarts on boot (`restart: unless-stopped`); no systemd needed.
 - Web interface: on the server itself open `http://127.0.0.1:8001`, or from another machine through an SSH tunnel as in step 4. Accept the terms of use in the interface on first open.
 - Change the port: uncomment the `PORT` line in `packaging/docker/compose.yaml`.
@@ -387,7 +386,7 @@ Allow other machines to call the API (replaces step 3), then restart:
 ```bash
 $C exec app python -c "
 import json, pathlib
-p = pathlib.Path('/data/CitVoiceStudio/remote-access.json')
+p = pathlib.Path('/data/VietVoiceStudio/remote-access.json')
 d = json.loads(p.read_text()); d['enabled'] = True; p.write_text(json.dumps(d))
 print('API key:', d['api_key'])"
 $C restart
@@ -410,9 +409,9 @@ Everything stays on your machine:
 
 | OS | Folder |
 |---|---|
-| Windows | `%LOCALAPPDATA%\CitVoiceStudio\` |
-| Linux | `~/CitVoiceStudio/` |
-| macOS | `~/Library/Application Support/CIT Voice Studio/` |
+| Windows | `%LOCALAPPDATA%\VietVoiceStudio\` |
+| Linux | `~/VietVoiceStudio/` |
+| macOS | `~/Library/Application Support/VietVoice Studio/` |
 
 Inside it:
 
@@ -443,7 +442,7 @@ The installer is not code-signed, so Windows may warn you. Depending on the mess
 Go to **System Settings → Privacy & Security** and click **Open Anyway**. Or run in Terminal:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/CIT Voice Studio.app"
+xattr -dr com.apple.quarantine "/Applications/VietVoice Studio.app"
 ```
 
 **macOS: the app does not open on an older Mac**
@@ -481,30 +480,16 @@ Add it to the **Từ điển** (Dictionary) with the reading you want, e.g. `KTX
 
 ---
 
-## Related video projects
-
-- Create videos comparing two concepts: 🔗 [github.com/Cuongyd196/auto-compare-video](https://github.com/Cuongyd196/auto-compare-video)
-- Create a video from a link or article: 🔗 [github.com/Cuongyd196/auto-video-gen](https://github.com/Cuongyd196/auto-video-gen)
-- Create a video from a topic with Remotion: 🔗 [github.com/Cuongyd196/remotion-cuongit-template](https://github.com/Cuongyd196/remotion-cuongit-template)
-- Create hand-drawn whiteboard videos from a topic, script or SRT file: 🔗 [github.com/Cuongyd196/whiteboard-video](https://github.com/Cuongyd196/whiteboard-video)
-- Sample videos made with these tools:
-  - 📹 Facebook: [www.facebook.com/cuongit96/reels/](https://www.facebook.com/cuongit96/reels/)
-  - 📹 TikTok: [www.tiktok.com/@cuongit96](https://www.tiktok.com/@cuongit96)
-
-**Chat about making videos with AI** (Vietnamese): [Facebook group](https://www.facebook.com/groups/1010029065373486/) · [Zalo group](https://zalo.me/g/8bfeotyh5ewtkzxmp5gt)
-
----
-
 ## Credits
 
-CIT Voice Studio is developed by **Cường IT**. It uses these third-party speech models:
+VietVoice Studio is developed by **Lê Tuấn Vũ**, based on the open-source [CIT Voice Studio](https://github.com/Cuongyd196/cit-voice-studio) by **Cường IT** (Apache-2.0). It uses these third-party speech models:
 
-- **VieNeu-TTS** by **Phạm Nguyễn Ngọc Bảo** - Vietnamese voices and voice cloning; included in the installer. This is the foundation of CIT Voice Studio.
+- **VieNeu-TTS** by **Phạm Nguyễn Ngọc Bảo** - Vietnamese voices and voice cloning; included in the installer. This is the foundation of VietVoice Studio.
 - **blaze-voice-ai/vienue-v3-turbo-enhanced** by **Blaze AI** (Apache-2.0), named VieNeu-TTS v3 Turbo d3 in the app - a fine-tune of VieNeu-TTS v3 Turbo; downloaded only if you choose it. The app downloads it from a Hugging Face mirror, redistributed with Blaze AI's permission.
 - **Supertonic 3** by **Supertone Inc.** - foreign voices in 31 languages; downloaded only if you choose it.
 - **Kokoro-82M** by **hexgrad** - native voices in 8 languages; downloaded only if you choose it.
 
-The speech models belong to their authors. Cường IT's part is the application: the interface, additional features and the installers for Windows, Linux and macOS.
+The speech models belong to their authors. The application part (the interface, additional features and the installers for Windows, Linux and macOS) was built by Cường IT as CIT Voice Studio and is now developed further by Lê Tuấn Vũ.
 
 Many thanks to Phạm Nguyễn Ngọc Bảo for building and sharing VieNeu-TTS, to Blaze AI for sharing the d3 fine-tune, to Supertone for releasing Supertonic, and to hexgrad for releasing Kokoro.
 
@@ -517,7 +502,7 @@ Many thanks to Phạm Nguyễn Ngọc Bảo for building and sharing VieNeu-TTS,
 | Supertonic 3 on Hugging Face | [supertone-oss-archive/supertonic-3](https://huggingface.co/supertone-oss-archive/supertonic-3) |
 | Kokoro (source) | [hexgrad/kokoro](https://github.com/hexgrad/kokoro) |
 | Kokoro-82M on Hugging Face | [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) |
-| Author of this app | [me.cuongit.net](https://me.cuongit.net) |
+| Author of this app | [letuanvu296/vietvoice-studio](https://github.com/letuanvu296/vietvoice-studio) |
 
 ---
 
@@ -528,30 +513,15 @@ Many thanks to Phạm Nguyễn Ngọc Bảo for building and sharing VieNeu-TTS,
 - **Respect copyright:** the text you read (books, stories, articles) must be yours or used with permission.
 - When publishing content that imitates a real person's voice, **clearly label it as AI-generated**.
 
-On first launch you must accept the [Terms of use](DIEU-KHOAN.md) (Vietnamese). Users are legally responsible for the content they create. The authors of CIT Voice Studio, VieNeu-TTS, Supertone and Kokoro are not responsible for misuse.
+On first launch you must accept the [Terms of use](DIEU-KHOAN.md) (Vietnamese). Users are legally responsible for the content they create. The authors of VietVoice Studio, VieNeu-TTS, Supertone and Kokoro are not responsible for misuse.
 
-CIT Voice Studio is an independent application, **not an official product of VieNeu-TTS, Supertone or Kokoro**.
-
----
-
-## Support the project
-
-CIT Voice Studio is and will stay free. If you find it useful and want to help the author keep going (entirely optional):
-
-| How | Link |
-|---|---|
-| 💖 All options | [cuongit.net/donate](https://cuongit.net/donate) |
-| ☕ Visa / PayPal | [buymeacoffee.com/cuongit96](https://buymeacoffee.com/cuongit96) |
-| 🏦 Vietnamese bank transfer (QR code) | [View QR code](https://buymeacoffee.com/cuongit96/gallery/5234541) |
-| 💖 GitHub Sponsors | [github.com/sponsors/Cuongyd196](https://github.com/sponsors/Cuongyd196) |
-
-Feedback, bug reports and sharing the app with people who need it help a lot too. Thank you!
+VietVoice Studio is an independent application, **not an official product of VieNeu-TTS, Supertone or Kokoro**.
 
 ---
 
 ## License
 
-Apache License 2.0 - © Cường IT, based on VieNeu-TTS © Phạm Nguyễn Ngọc Bảo.
+Apache License 2.0 - © 2026 Lê Tuấn Vũ, derived from CIT Voice Studio © Cường IT, based on VieNeu-TTS © Phạm Nguyễn Ngọc Bảo.
 
 The Supertonic 3 model © Supertone Inc. is licensed under **OpenRAIL-M**: commercial use is allowed, but impersonating others without consent, fraud, harmful misinformation and publishing AI-generated content without disclosure are prohibited (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). The model is not in the installer; its license file is downloaded with it. Supertone's original licenses:
 

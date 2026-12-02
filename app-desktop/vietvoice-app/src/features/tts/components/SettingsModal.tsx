@@ -41,7 +41,7 @@ function needsServiceUrl(current: string): boolean {
   );
 }
 
-// Chỉ liệt kê API công khai, khớp với /openapi.json và cit-voice-studio.md.
+// Chỉ liệt kê API công khai, khớp với /openapi.json và vietvoice-studio.md.
 // Khi thêm đường dẫn API công khai, cập nhật danh sách này.
 const API_ENDPOINTS = [
   { method: "GET", path: "/health", desc: "Trạng thái máy chủ, tên mô hình" },
@@ -60,7 +60,7 @@ const API_ENDPOINTS = [
   },
   {
     method: "GET",
-    path: "/cit-voice-studio.md",
+    path: "/vietvoice-studio.md",
     desc: "Tài liệu Markdown cho AI Agent",
   },
 ] as const;
@@ -106,7 +106,7 @@ const SETTINGS_SECTIONS = [
     id: "api",
     label: "Tích hợp API",
     icon: Plug,
-    description: "Kết nối CIT Voice Studio với ứng dụng và quy trình của bạn.",
+    description: "Kết nối VietVoice Studio với ứng dụng và quy trình của bạn.",
   },
 ] as const;
 type SettingsSection = (typeof SETTINGS_SECTIONS)[number]["id"];
@@ -377,7 +377,7 @@ with urllib.request.urlopen(req) as r:
             </span>
             <div>
               <h2 id={titleId}>Cài đặt</h2>
-              <p>CIT Voice Studio · Tuỳ chỉnh không gian làm việc</p>
+              <p>VietVoice Studio · Tuỳ chỉnh không gian làm việc</p>
             </div>
           </div>
           <button
@@ -651,7 +651,7 @@ with urllib.request.urlopen(req) as r:
                   </a>
                   <a
                     className="settings-docs-secondary"
-                    href={`${apiBase}/cit-voice-studio.md`}
+                    href={`${apiBase}/vietvoice-studio.md`}
                     rel="noreferrer"
                     target="_blank"
                     title="Tài liệu Markdown để đưa cho AI Agent (ChatGPT, Claude…)"

@@ -102,10 +102,10 @@ const DEFAULT_SETTINGS: AppSettings = {
 };
 
 const DEFAULT_TEXT =
-  "Xin chào các bạn! Chào mừng đến với CIT Voice Studio. Đây là giải pháp trí tuệ nhân tạo tổng hợp giọng nói tiếng Việt với chất lượng phòng thu 48kHz, hỗ trợ đầy đủ các tính năng: Voice Cloning, Podcast đa người nói và đọc tài liệu PDF.";
+  "Xin chào các bạn! Chào mừng đến với VietVoice Studio. Đây là giải pháp trí tuệ nhân tạo tổng hợp giọng nói tiếng Việt với chất lượng phòng thu 48kHz, hỗ trợ đầy đủ các tính năng: Voice Cloning, Podcast đa người nói và đọc tài liệu PDF.";
 // Doan mau khi dang dung mo hinh giong nuoc ngoai (Supertonic, mac dinh tieng Anh).
 const DEFAULT_TEXT_FOREIGN =
-  "Hello and welcome to CIT Voice Studio. This voice runs entirely on your computer, with no internet connection needed. Choose a language and a voice, then press the button to listen.";
+  "Hello and welcome to VietVoice Studio. This voice runs entirely on your computer, with no internet connection needed. Choose a language and a voice, then press the button to listen.";
 
 // Seed dùng khi bật "Ổn định". Cố định (không ngẫu nhiên) để mở lại app vẫn ra
 // đúng bản cũ; đổi giá trị này sẽ đổi giọng của mọi bản "Ổn định" về sau.
@@ -127,7 +127,7 @@ export const TtsStudio: React.FC = () => {
 
   // Cài đặt và giao diện sáng/tối
   const [settings, setSettings] = useState<AppSettings>(() => {
-    const saved = localStorage.getItem("cit_voice_settings");
+    const saved = localStorage.getItem("vietvoice_settings");
     return saved
       ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) }
       : DEFAULT_SETTINGS;
@@ -135,7 +135,7 @@ export const TtsStudio: React.FC = () => {
 
   const [isDark, setIsDark] = useState<boolean>(() => {
     return (
-      localStorage.getItem("cit_voice_theme") === "dark" ||
+      localStorage.getItem("vietvoice_theme") === "dark" ||
       window.matchMedia("(prefers-color-scheme: dark)").matches
     );
   });
@@ -237,10 +237,10 @@ export const TtsStudio: React.FC = () => {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add("dark");
-      localStorage.setItem("cit_voice_theme", "dark");
+      localStorage.setItem("vietvoice_theme", "dark");
     } else {
       root.classList.remove("dark");
-      localStorage.setItem("cit_voice_theme", "light");
+      localStorage.setItem("vietvoice_theme", "light");
     }
   }, [isDark]);
 
@@ -259,7 +259,7 @@ export const TtsStudio: React.FC = () => {
         if (Object.keys(rest).length > 0) {
           setSettings((prev) => {
             const next = { ...prev, ...rest };
-            localStorage.setItem("cit_voice_settings", JSON.stringify(next));
+            localStorage.setItem("vietvoice_settings", JSON.stringify(next));
             return next;
           });
         }
@@ -630,7 +630,7 @@ export const TtsStudio: React.FC = () => {
       return entryFileBase(currentAudioEntry);
     }
     const selectedVoice = voices.find((v) => v.id === selectedVoiceId);
-    return `cit_tts_${selectedVoice ? selectedVoice.name : "voice"}_${Date.now()}`;
+    return `vietvoice_tts_${selectedVoice ? selectedVoice.name : "voice"}_${Date.now()}`;
   };
 
   // Mục đã lưu trên đĩa: tải thẳng từ file, không qua trình duyệt.
@@ -1208,7 +1208,7 @@ export const TtsStudio: React.FC = () => {
           onSaveSettings={(newSettings) => {
             setSettings(newSettings);
             localStorage.setItem(
-              "cit_voice_settings",
+              "vietvoice_settings",
               JSON.stringify(newSettings)
             );
             persistUiPrefs({

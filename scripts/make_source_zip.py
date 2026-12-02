@@ -2,7 +2,7 @@
 
     python make_source_zip.py
 
-Kết quả: dist/CIT-Voice-Studio-source.zip
+Kết quả: dist/VietVoice-Studio-source.zip
 
 Loại bỏ những thứ KHÔNG được phép đi theo bản phát hành:
   - `.venv` / `.xpu_venv`: venv do uv tạo dùng trampoline trỏ cứng vào đường dẫn
@@ -11,7 +11,7 @@ Loại bỏ những thứ KHÔNG được phép đi theo bản phát hành:
   - `dist/`, `build/`: sản phẩm build, vừa nặng vừa vô dụng với bản source.
   - `node_modules`: cài lại bằng npm khi cần.
   - `.env`: có thể chứa token riêng.
-Giữ lại `app-desktop/cit-voice-app/dist` (giao diện React đã build) để run_stream.bat
+Giữ lại `app-desktop/vietvoice-app/dist` (giao diện React đã build) để run_stream.bat
 và desktop_app.py chạy được ngay mà không cần Node.js.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]  # gốc repo (script nằm trong scripts/)
-TOP = "CIT-Voice-Studio"
+TOP = "VietVoice-Studio"
 
 # Tên thư mục bị loại ở bất kỳ cấp nào
 SKIP_DIR_NAMES = {
@@ -30,15 +30,15 @@ SKIP_DIR_NAMES = {
     ".pytest_cache", ".mypy_cache", ".ruff_cache", ".husky",
     "outputs", "merged_models_cache", ".idea", ".vscode",
 }
-# Đường dẫn bị loại, tính từ gốc repo (không đụng app-desktop/cit-voice-app/dist)
+# Đường dẫn bị loại, tính từ gốc repo (không đụng app-desktop/vietvoice-app/dist)
 # CLAUDE.md: ghi chú nội bộ; gpu_venv/: GPU tự cài (vài GB); addons/: bộ tách âm Kokoro
 # tự cài (có espeak-ng GPL, không được phát hành kèm); public/: bản clone repo công khai.
 SKIP_ROOT_PATHS = {"dist", "build", "wheels", "models", "gpu_venv", "addons", "public"}
 SKIP_SUFFIXES = {".pyc", ".pyo", ".spec", ".zip", ".log"}
 # chan-doan.txt: báo cáo chẩn đoán của máy đang build.
-SKIP_NAMES = {".env", "CIT-Voice-Studio.spec", "CLAUDE.md", "chan-doan.txt"}
+SKIP_NAMES = {".env", "VietVoice-Studio.spec", "CLAUDE.md", "chan-doan.txt"}
 
-HUONG_DAN = """CIT VOICE STUDIO - HUONG DAN SU DUNG
+HUONG_DAN = """VIETVOICE STUDIO - HUONG DAN SU DUNG
 ====================================================================
 
 YEU CAU: Windows 10/11 + ket noi Internet (chi can cho lan chay dau).
@@ -46,7 +46,7 @@ Khong can cai Python, khong can cai Node.js.
 
 CACH CHAY
 --------------------------------------------------------------------
-1. Giai nen TOAN BO thu muc nay ra o dia (vi du: D:\\CIT-Voice-Studio).
+1. Giai nen TOAN BO thu muc nay ra o dia (vi du: D:\\VietVoice-Studio).
    KHONG chay truc tiep tu ben trong file .zip.
 
 2. Bam dup vao file:  run_desktop_app.bat
@@ -113,7 +113,7 @@ LOI THUONG GAP
   Chay stop.bat truoc, roi chay lai run_desktop_app.bat.
 
 ====================================================================
-Tac gia: Cuong IT (https://me.cuongit.net)
+Tac gia: Le Tuan Vu
 Phat trien dua tren VieNeu-TTS (Pham Nguyen Ngoc Bao) - Apache 2.0
 """
 

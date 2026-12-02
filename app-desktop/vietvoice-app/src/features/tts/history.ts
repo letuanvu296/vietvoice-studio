@@ -96,7 +96,7 @@ export function hasSubtitles(entry: HistoryEntry): boolean {
 
 /** Ten file tai ve thong nhat cho audio va phu de cua cung mot muc. */
 export function entryFileBase(entry: HistoryEntry): string {
-  return `cit_tts_${entry.voiceName || "voice"}_${entry.timestamp}`;
+  return `vietvoice_tts_${entry.voiceName || "voice"}_${entry.timestamp}`;
 }
 
 export function srtBlob(srt: string): Blob {

@@ -1,6 +1,6 @@
 """Lưu từ điển phát âm của người dùng và cung cấp API chỉnh sửa cho giao diện.
 
-File nằm ở ``%LOCALAPPDATA%/CitVoiceStudio/pronunciation-dict.json`` (cùng chỗ với
+File nằm ở ``%LOCALAPPDATA%/VietVoiceStudio/pronunciation-dict.json`` (cùng chỗ với
 ``server-settings.json``) để giữ nguyên qua các lần cài lại/nâng cấp app. Người
 dùng sửa tay file này cũng được: app đọc lại khi thời điểm sửa file thay đổi, không
 cần khởi động lại.
@@ -24,7 +24,7 @@ from vieneu_utils.pronunciation import (
 
 
 def dict_path() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "pronunciation-dict.json"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "pronunciation-dict.json"
 
 
 _lock = threading.Lock()

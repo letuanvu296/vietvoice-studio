@@ -1,8 +1,8 @@
-"""Ve logo CIT Voice Studio: nen bo goc gradient emerald, chu CIT + song am."""
+"""Ve logo VietVoice Studio: nen bo goc gradient xanh-tim, chu VV + song am."""
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "cit-logo.png"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "vietvoice-logo.png"
 S = 1024
 K = 4  # supersample cho canh min
 W = S * K
@@ -10,7 +10,7 @@ W = S * K
 def lerp(a, b, t):
     return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
-top, bot = (16, 185, 129), (13, 116, 144)  # emerald-500 -> teal/cyan dam
+top, bot = (37, 99, 235), (124, 58, 237)  # blue-600 -> violet-600
 grad = Image.new("RGB", (W, W))
 gd = ImageDraw.Draw(grad)
 for y in range(W):
@@ -25,9 +25,9 @@ img = Image.new("RGBA", (W, W), (0, 0, 0, 0))
 img.paste(grad, (0, 0), mask)
 d = ImageDraw.Draw(img)
 
-# Chu CIT
+# Chu VV
 font = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 330 * K)
-text = "CIT"
+text = "VV"
 bbox = d.textbbox((0, 0), text, font=font)
 tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
 tx = (W - tw) / 2 - bbox[0]

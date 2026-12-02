@@ -1,16 +1,16 @@
-CIT Voice Studio cho macOS
+VietVoice Studio cho macOS
 ==========================
 
 YÊU CẦU
-    Mac chip Apple (M1, M2, M3...): macOS 14 Sonoma trở lên -> file CIT-Voice-Studio-v1.0.0-macos-arm64.dmg
-    Mac chip Intel:                 macOS 13 Ventura trở lên -> file CIT-Voice-Studio-v1.0.0-macos-x86_64.dmg
+    Mac chip Apple (M1, M2, M3...): macOS 14 Sonoma trở lên -> file VietVoice-Studio-v1.0.0-macos-arm64.dmg
+    Mac chip Intel:                 macOS 13 Ventura trở lên -> file VietVoice-Studio-v1.0.0-macos-x86_64.dmg
     Xem chip: menu Apple -> About This Mac (Giới thiệu về máy Mac này).
 
 CÀI
-    Kéo biểu tượng "CIT Voice Studio" thả vào thư mục Applications (ngay bên cạnh).
+    Kéo biểu tượng "VietVoice Studio" thả vào thư mục Applications (ngay bên cạnh).
 
 MỞ
-    Launchpad, hoặc Finder -> Applications -> CIT Voice Studio.
+    Launchpad, hoặc Finder -> Applications -> VietVoice Studio.
     Lần đầu mở mất thêm vài giây để chuẩn bị mô hình.
 
 LẦN ĐẦU MỞ BỊ CHẶN ("không xác minh được nhà phát triển")
@@ -18,9 +18,9 @@ LẦN ĐẦU MỞ BỊ CHẶN ("không xác minh được nhà phát triển")
       1. Bấm "Done" / "OK" để đóng thông báo.
       2. Vào System Settings (Cài đặt hệ thống) -> Privacy & Security
          (Quyền riêng tư & Bảo mật), kéo xuống cuối.
-      3. Bấm "Open Anyway" (Vẫn mở) cạnh dòng CIT Voice Studio, nhập mật khẩu máy.
+      3. Bấm "Open Anyway" (Vẫn mở) cạnh dòng VietVoice Studio, nhập mật khẩu máy.
     Hoặc chạy trong Terminal:
-        xattr -dr com.apple.quarantine "/Applications/CIT Voice Studio.app"
+        xattr -dr com.apple.quarantine "/Applications/VietVoice Studio.app"
 
 TẮT
     Đóng cửa sổ app, hoặc bấm Cmd+Q.
@@ -38,9 +38,9 @@ CHO MÁY KHÁC GỌI API
 
 GHI CHÚ
     Bản macOS chạy bằng CPU (Mac không dùng card NVIDIA).
-    Dữ liệu nằm trong ~/Library/Application Support/CIT Voice Studio và
-    ~/CitVoiceStudio. Cập nhật app (kéo bản mới đè lên) không làm mất dữ liệu.
+    Dữ liệu nằm trong ~/Library/Application Support/VietVoice Studio và
+    ~/VietVoiceStudio. Cập nhật app (kéo bản mới đè lên) không làm mất dữ liệu.
 
 GẶP LỖI
-    Gửi file ~/Library/Application Support/CIT Voice Studio/cit-voice-studio.log
+    Gửi file ~/Library/Application Support/VietVoice Studio/vietvoice-studio.log
     cho bộ phận hỗ trợ.

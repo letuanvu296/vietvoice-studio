@@ -135,7 +135,7 @@ def gpu_venv_dir() -> Path:
     if _is_writable(d.parent):
         return d
     base = os.getenv("LOCALAPPDATA") or str(Path.home())
-    return Path(base) / "CitVoiceStudio" / "gpu_venv" / _runtime_tag()
+    return Path(base) / "VietVoiceStudio" / "gpu_venv" / _runtime_tag()
 
 
 def _python_install_dir() -> Path:
@@ -233,7 +233,7 @@ def _download_one(url: str, dest: Path, check_cancel, report, label: str = "GPU"
     import urllib.request
 
     tmp = dest.with_suffix(dest.suffix + ".part")
-    req = urllib.request.Request(url, headers={"User-Agent": "CIT-Voice-Studio (python-urllib)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "VietVoice-Studio (python-urllib)"})
     with urllib.request.urlopen(req, timeout=60, context=https_context()) as resp, \
             open(tmp, "wb") as f:
         total = int(resp.headers.get("Content-Length") or 0)
@@ -416,7 +416,7 @@ def activate_gpu_venv() -> bool:
 
 def run_gpu_selftest() -> Path:
     """Chẩn đoán: import bộ GPU NGAY TRONG tiến trình app, ghi kết quả ra
-    `gpu-selftest.txt` cạnh app. Bật bằng `CIT_GPU_SELFTEST=1`.
+    `gpu-selftest.txt` cạnh app. Bật bằng `VIETVOICE_GPU_SELFTEST=1`.
 
     Kiểm tra trong Python riêng (`install_gpu_deps`) có thể qua trong khi nạp vào bản
     .exe vẫn hỏng - vd. thiếu `unittest.mock` - nên cần một phép thử ở đúng chỗ đó.
@@ -469,7 +469,7 @@ def install_gpu_deps(on_progress: Optional[Callable[[str], None]] = None,
 
     uv = find_uv()
     if not uv:
-        raise RuntimeError("Bản ứng dụng thiếu công cụ cài GPU. Hãy cập nhật hoặc cài lại bản CIT Voice Studio mới nhất.")
+        raise RuntimeError("Bản ứng dụng thiếu công cụ cài GPU. Hãy cập nhật hoặc cài lại bản VietVoice Studio mới nhất.")
 
     venv = gpu_venv_dir()
     venv.parent.mkdir(parents=True, exist_ok=True)

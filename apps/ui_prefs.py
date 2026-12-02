@@ -10,7 +10,7 @@ không phụ thuộc cả hai.
 Chỉ nhận các khoá trong ``_FIELDS``, kiểm kiểu từng khoá; khoá lạ bị bỏ qua. Không lưu
 địa chỉ API (cần địa chỉ đó mới gọi được tới đây).
 
-``%LOCALAPPDATA%\\CitVoiceStudio\\ui-prefs.json``.
+``%LOCALAPPDATA%\\VietVoiceStudio\\ui-prefs.json``.
 """
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ _FIELDS = {
 
 
 def settings_path() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "ui-prefs.json"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "ui-prefs.json"
 
 
 def _clean(data: Any) -> Dict[str, Any]:

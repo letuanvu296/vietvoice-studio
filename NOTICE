@@ -1,5 +1,16 @@
-CIT Voice Studio
-Copyright 2026 Cuong IT (https://me.cuongit.net)
+VietVoice Studio
+Copyright 2026 Le Tuan Vu
+https://github.com/letuanvu296/vietvoice-studio
+
+VietVoice Studio la ban phat trien tiep (derivative work) tu CIT Voice Studio.
+Cac file trong kho nay da duoc Le Tuan Vu sua doi tu nam 2026 (doi ten, thuong
+hieu, giao dien va tinh nang); lich su thay doi chi tiet xem trong git log.
+
+    CIT Voice Studio
+    Copyright 2026 Cuong IT (https://me.cuongit.net)
+    https://github.com/Cuongyd196/cit-voice-studio
+    Ten va bieu tuong "CIT Voice Studio" thuoc ve tac gia cua no va khong
+    duoc dung lam ten/bieu tuong cua VietVoice Studio.
 
 Phan mem nay duoc phat trien dua tren VieNeu-TTS.
 
@@ -7,10 +18,9 @@ Phan mem nay duoc phat trien dua tren VieNeu-TTS.
     Copyright 2024-2026 Pham Nguyen Ngoc Bao
     https://github.com/pnnbao97/VieNeu-TTS
 
-Ca hai deu duoc phat hanh theo giay phep Apache License 2.0.
+Ca ba deu duoc phat hanh theo giay phep Apache License 2.0.
 Xem toan van giay phep trong file LICENSE di kem.
-Ma nguon CIT Voice Studio cong khai tai https://github.com/Cuongyd196/cit-voice-studio
-Ten va bieu tuong "CIT Voice Studio" khong nam trong giay phep Apache-2.0 (muc 6).
+Ten va bieu tuong "VietVoice Studio" khong nam trong giay phep Apache-2.0 (muc 6).
 
 VieNeu-TTS v3 Nano integration:
     src/vieneu/v3nano.py, src/vieneu/_nano_audio.py,

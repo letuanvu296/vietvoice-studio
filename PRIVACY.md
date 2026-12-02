@@ -1,6 +1,6 @@
-# Quyền riêng tư - CIT Voice Studio
+# Quyền riêng tư - VietVoice Studio
 
-**CIT Voice Studio không thu thập dữ liệu của bạn.** Không cần tài khoản, không có
+**VietVoice Studio không thu thập dữ liệu của bạn.** Không cần tài khoản, không có
 quảng cáo, không gửi thống kê sử dụng hay báo lỗi về cho tác giả.
 
 ## Dữ liệu nằm ở đâu
@@ -31,7 +31,7 @@ trong các trường hợp sau, và chỉ tải xuống, không gửi nội dung
 | Bạn bấm một đường link trong ứng dụng | Trang web đó, mở bằng trình duyệt | Chỉ khi bạn bấm |
 
 Như mọi kết nối Internet, các máy chủ trên thấy địa chỉ IP của bạn và tên phần mềm
-(`CIT-Voice-Studio/<phiên bản>`). Ứng dụng không gửi kèm văn bản, audio hay thông tin cá
+(`VietVoice-Studio/<phiên bản>`). Ứng dụng không gửi kèm văn bản, audio hay thông tin cá
 nhân nào.
 
 ## Thu micro hoặc nhập MP3 để tạo giọng
@@ -58,6 +58,6 @@ trong mạng nội bộ dùng HTTP không mã hoá, nên chỉ bật trong mạn
 
 ## Audio tạo ra
 
-File WAV/MP3 ứng dụng xuất ra có ghi chú "AI-generated speech … CIT Voice Studio"
+File WAV/MP3 ứng dụng xuất ra có ghi chú "AI-generated speech … VietVoice Studio"
 trong phần thông tin của file (theo yêu cầu đánh dấu nội dung do AI tạo ra). Ghi chú này
 không chứa thông tin cá nhân nào.

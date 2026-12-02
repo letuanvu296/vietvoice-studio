@@ -18,7 +18,7 @@ def client(tmp_path, monkeypatch):
 
     def fake_fetch():
         calls.append(1)
-        return {"version": "9.0.0", "url": "https://github.com/Cuongyd196/cit-voice-studio/releases/tag/9.0.0",
+        return {"version": "9.0.0", "url": "https://github.com/letuanvu296/vietvoice-studio/releases/tag/9.0.0",
                 "published_at": "2026-10-01T00:00:00Z"}
 
     monkeypatch.setattr(au, "fetch_latest", fake_fetch)
@@ -37,7 +37,7 @@ def test_installer_version_matches_app_version():
 def test_parse_and_compare_versions():
     assert au.parse_version("v1.0.1") == (1, 0, 1)
     assert au.parse_version("1.2") == (1, 2, 0)
-    assert au.parse_version("CIT Voice Studio 2.0.0") == (2, 0, 0)
+    assert au.parse_version("VietVoice Studio 2.0.0") == (2, 0, 0)
     assert au.parse_version("latest") == ()
     assert au.is_newer("1.0.10", "1.0.9")
     assert au.is_newer("v1.1.0", "1.0.1")
@@ -157,7 +157,7 @@ def test_https_context_tin_ca_bo_chung_chi_certifi(monkeypatch):
 
 def test_highlights_lay_tieu_de_nhom_thay_doi():
     body = (
-        "## CIT Voice Studio 1.0.5\n\n**Cập nhật:** cài đè.\n\n"
+        "## VietVoice Studio 1.0.5\n\n**Cập nhật:** cài đè.\n\n"
         "### Giới hạn **VRAM** cho card 4 GB\n- chi tiết\n"
         "### [Lưu file](https://x) và mở file\n### Sửa lỗi\n#### không lấy\n"
         + "".join(f"### Mục {i}\n" for i in range(10))

@@ -3,7 +3,6 @@ import {
   Code2,
   Cpu,
   ExternalLink,
-  Globe,
   Lock,
   Sparkles,
   Volume2,
@@ -13,8 +12,8 @@ import type React from "react";
 import type { AppUpdateInfo } from "../api";
 import { UpdateCheckButton } from "./AppUpdate";
 
-// Kho ma nguon cua ban CIT Voice Studio (dung o ca the nguon goc lan chan trang).
-const REPO_CIT = "https://github.com/Cuongyd196/cit-voice-studio";
+// Kho ma nguon VietVoice Studio (dung o ca the nguon goc lan chan trang).
+const REPO_APP = "https://github.com/letuanvu296/vietvoice-studio";
 
 interface AboutTabProps {
   apiUrl: string;
@@ -47,7 +46,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <h2 className="font-black text-2xl text-foreground tracking-tight md:text-3xl">
-                  CIT Voice Studio
+                  VietVoice Studio
                 </h2>
                 <span className="rounded-full border border-brand-500/30 bg-brand-500/15 px-2.5 py-0.5 font-bold text-brand-600 text-xs uppercase shadow-xs dark:text-brand-400">
                   Desktop Edition{update ? ` v${update.current}` : ""}
@@ -172,7 +171,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({
         </ul>
         <p className="mt-3 border-amber-500/30 border-t pt-2 text-muted-foreground text-xs leading-relaxed">
           Người dùng tự chịu trách nhiệm trước pháp luật về nội dung mình tạo
-          ra. Tác giả CIT Voice Studio, VieNeu-TTS, Blaze AI, Supertone và
+          ra. Tác giả VietVoice Studio, VieNeu-TTS, Blaze AI, Supertone và
           Kokoro không chịu trách nhiệm với việc sử dụng sai mục đích.
         </p>
       </div>
@@ -180,8 +179,9 @@ export const AboutTab: React.FC<AboutTabProps> = ({
       {/* 4. Nguồn gốc - một thẻ, không hơn */}
       <div className="space-y-3 rounded-xl border border-border/80 bg-card p-5 shadow-xs">
         <p className="text-foreground/90 text-sm leading-relaxed">
-          <strong>CIT Voice Studio</strong> do <strong>Cường IT</strong> phát
-          triển, dựa trên <strong>VieNeu-TTS</strong> của tác giả{" "}
+          <strong>VietVoice Studio</strong> do <strong>Lê Tuấn Vũ</strong> phát
+          triển từ mã nguồn mở <strong>CIT Voice Studio</strong> (Cường IT,
+          Apache-2.0), dựa trên <strong>VieNeu-TTS</strong> của tác giả{" "}
           <strong>Phạm Nguyễn Ngọc Bảo</strong> (giọng tiếng Việt). Bản cải tiến{" "}
           <strong>VieNeu-TTS d3</strong> của <strong>Blaze AI</strong> là mô
           hình tải thêm tuỳ chọn. Giọng nước ngoài dùng{" "}
@@ -192,30 +192,20 @@ export const AboutTab: React.FC<AboutTabProps> = ({
         </p>
 
         {/* Hai kho ma nguon phai ghi RO cua ai. Truoc day chi co mot lien ket ten
-            "GitHub" tro vao repo goc - de hieu nham la repo cua Cuong IT. */}
+            "GitHub" tro vao repo goc - de hieu nham la repo cua tac gia khac. */}
         <div className="space-y-2 pt-1">
           <div className="flex flex-wrap items-baseline gap-2 text-xs">
             <span className="w-28 shrink-0 text-muted-foreground">
-              CIT Voice Studio
+              VietVoice Studio
             </span>
             <a
               className="inline-flex items-center gap-1 font-bold text-sky-500 transition-colors hover:text-sky-400"
-              href={REPO_CIT}
+              href={REPO_APP}
               rel="noreferrer"
               target="_blank"
             >
               <Code2 className="h-3.5 w-3.5" />
-              <span>Cuongyd196/cit-voice-studio</span>
-              <ExternalLink className="h-3 w-3 opacity-70" />
-            </a>
-            <a
-              className="inline-flex items-center gap-1 font-bold text-sky-500 transition-colors hover:text-sky-400"
-              href="https://me.cuongit.net"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <Globe className="h-3.5 w-3.5" />
-              <span>me.cuongit.net</span>
+              <span>letuanvu296/vietvoice-studio</span>
               <ExternalLink className="h-3 w-3 opacity-70" />
             </a>
           </div>
@@ -326,11 +316,11 @@ export const AboutTab: React.FC<AboutTabProps> = ({
       <div className="pt-1 text-center">
         <a
           className="inline-flex items-center gap-1.5 font-bold text-muted-foreground text-xs transition-colors hover:text-sky-500"
-          href={REPO_CIT}
+          href={REPO_APP}
           rel="noreferrer"
           target="_blank"
         >
-          <span>Cường IT</span>
+          <span>Lê Tuấn Vũ</span>
           <ExternalLink className="h-3 w-3 opacity-70" />
         </a>
       </div>

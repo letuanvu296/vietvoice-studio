@@ -14,8 +14,8 @@ from __future__ import annotations
 from apps.app_version import APP_VERSION
 
 # Tên app nằm cả trong ghi chú: với MP3, LAME ghi đè thẻ phần mềm bằng tên chính nó.
-AI_COMMENT = "AI-generated speech (text-to-speech), CIT Voice Studio. Giong doc duoc tao bang AI."
-SOFTWARE = f"CIT Voice Studio {APP_VERSION}"
+AI_COMMENT = "AI-generated speech (text-to-speech), VietVoice Studio. Giong doc duoc tao bang AI."
+SOFTWARE = f"VietVoice Studio {APP_VERSION}"
 
 
 HEADER = "X-AI-Generated"

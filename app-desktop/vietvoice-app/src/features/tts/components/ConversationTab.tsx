@@ -29,7 +29,7 @@ interface ConversationTabProps {
 const SAMPLE_SCRIPTS = [
   {
     title: "Phỏng vấn Podcast AI",
-    script: `[Host]: [hắng giọng] Xin chào quý thính giả đã quay trở lại với Podcast Công nghệ CIT! Hôm nay chúng ta có sự tham gia của chuyên gia AI.
+    script: `[Host]: [hắng giọng] Xin chào quý thính giả đã quay trở lại với Podcast Công nghệ VietVoice! Hôm nay chúng ta có sự tham gia của chuyên gia AI.
 [Khách mời]: Chào anh Host và các bạn thính giả. [cười] Rất vui được chia sẻ cùng mọi người về công nghệ giọng nói VieNeu-TTS v3 Turbo.
 [Host]: Anh có thể cho biết điểm đột phá lớn nhất của phiên bản này là gì không?
 [Khách mời]: Đó chính là khả năng chạy thời gian thực trên CPU thông thường và hỗ trợ clone giọng siêu nhanh chỉ trong vài giây!`,
@@ -42,7 +42,7 @@ const SAMPLE_SCRIPTS = [
   },
   {
     title: "Tư vấn khách hàng",
-    script: `[Tư vấn viên]: Dạ CIT Voice Studio xin nghe! Em có thể hỗ trợ gì cho anh chị ạ?
+    script: `[Tư vấn viên]: Dạ VietVoice Studio xin nghe! Em có thể hỗ trợ gì cho anh chị ạ?
 [Khách hàng]: [hắng giọng] Chào bạn, mình muốn tích hợp giọng đọc AI vào phần mềm làm video ngắn tự động.
 [Tư vấn viên]: [cười] Dạ vâng, bên em có sẵn API tốc độ cao, hỗ trợ xuất cả chuẩn WAV phòng thu và MP3 nén rất tiện lợi anh nhé!`,
   },
@@ -60,7 +60,7 @@ const SAMPLE_SCRIPTS = [
 const SAMPLE_SCRIPTS_FOREIGN = [
   {
     title: "Phỏng vấn Podcast AI",
-    script: `[Host]: Welcome back to the CIT Tech Podcast! Today we are joined by an AI expert.
+    script: `[Host]: Welcome back to the VietVoice Tech Podcast! Today we are joined by an AI expert.
 [Guest]: Thanks for having me. <laugh> I'm happy to talk about AI voice technology.
 [Host]: What is the biggest breakthrough in this new version?
 [Guest]: It runs in real time on an ordinary computer, with no graphics card needed!`,
@@ -73,7 +73,7 @@ const SAMPLE_SCRIPTS_FOREIGN = [
   },
   {
     title: "Tư vấn khách hàng",
-    script: `[Agent]: Thank you for calling CIT Voice Studio! How can I help you today?
+    script: `[Agent]: Thank you for calling VietVoice Studio! How can I help you today?
 [Customer]: Hi, I'd like to add an AI voice to my short video app.
 [Agent]: <laugh> Of course! We have a fast API that exports both studio-quality WAV and compact MP3.`,
   },
@@ -301,7 +301,7 @@ export const ConversationTab: React.FC<ConversationTabProps> = ({
     if (!outputBlob) {
       return;
     }
-    await downloadBlobAsFile(outputBlob, `cit_podcast_${Date.now()}.wav`);
+    await downloadBlobAsFile(outputBlob, `vietvoice_podcast_${Date.now()}.wav`);
   };
 
   // Download MP3
@@ -311,7 +311,7 @@ export const ConversationTab: React.FC<ConversationTabProps> = ({
     }
     try {
       const mp3Blob = await convertToMp3(apiUrl, outputBlob);
-      await downloadBlobAsFile(mp3Blob, `cit_podcast_${Date.now()}.mp3`);
+      await downloadBlobAsFile(mp3Blob, `vietvoice_podcast_${Date.now()}.mp3`);
     } catch {
       handleDownloadWav();
     }

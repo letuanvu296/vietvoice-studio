@@ -89,7 +89,7 @@ def setup_hf_home() -> Path:
     Thứ tự ưu tiên:
       1. HF_HOME người dùng tự đặt  → tôn trọng, không ghi đè.
       2. `<thư mục app>/models/hf_cache` → đi kèm bản phát hành, gỡ app là sạch.
-      3. `%LOCALAPPDATA%\\CitVoiceStudio\\hf_cache` → khi thư mục app chỉ đọc
+      3. `%LOCALAPPDATA%\\VietVoiceStudio\\hf_cache` → khi thư mục app chỉ đọc
          (cài trong Program Files, chạy từ ổ mạng, ổ USB khoá ghi...).
     """
     existing = os.environ.get("HF_HOME")
@@ -99,7 +99,7 @@ def setup_hf_home() -> Path:
     cache = app_root() / "models" / "hf_cache"
     if not _is_writable(cache):
         base = os.getenv("LOCALAPPDATA") or str(Path.home())
-        cache = Path(base) / "CitVoiceStudio" / "hf_cache"
+        cache = Path(base) / "VietVoiceStudio" / "hf_cache"
         cache.mkdir(parents=True, exist_ok=True)
 
     if sys.platform == "darwin" and getattr(sys, "frozen", False):

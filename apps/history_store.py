@@ -3,7 +3,7 @@
 Vì sao không lưu ở trình duyệt: bản desktop chạy PyWebView, mà ``webview.start()``
 mặc định ``private_mode=True`` - localStorage/IndexedDB bị xoá mỗi lần tắt app.
 
-Bố cục: ``%LOCALAPPDATA%/CitVoiceStudio/history/``
+Bố cục: ``%LOCALAPPDATA%/VietVoiceStudio/history/``
     index.json        danh sách mục (mới nhất trước), ghi nguyên tử
     <tên>.wav|.mp3    audio, tên dạng "2026-09-24_20-14-12_Minh Đức_3f2a1b2c"
     <tên>.srt         phụ đề (nếu có)
@@ -44,7 +44,7 @@ _lock = threading.Lock()
 
 
 def history_dir() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "history"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "history"
 
 
 def _index_path() -> Path:

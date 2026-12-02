@@ -3,7 +3,7 @@ sửa ở đây không đụng tới Windows/Linux.
 
 Vì sao cần: trên Windows/Linux "thư mục chứa file chạy" là thư mục app người dùng
 giải nén ra, ghi dữ liệu vào đó là hợp lý. Trên macOS file chạy nằm TRONG gói
-`CIT Voice Studio.app/Contents/MacOS/`. Ghi vào đó thì:
+`VietVoice Studio.app/Contents/MacOS/`. Ghi vào đó thì:
   - cập nhật app (kéo bản .app mới đè lên) là MẤT mô hình đã tải, giọng nhân bản…
   - nội dung gói đổi sau khi ký -> macOS có thể báo app "bị hỏng".
 Nên mọi dữ liệu ghi được của bản .app nằm ở ~/Library/Application Support.
@@ -14,7 +14,7 @@ import shutil
 import sys
 from pathlib import Path
 
-APP_DIR_NAME = "CIT Voice Studio"
+APP_DIR_NAME = "VietVoice Studio"
 
 
 def is_frozen_app() -> bool:

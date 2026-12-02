@@ -16,7 +16,7 @@ PUBLIC = {
     "/health", "/voices", "/stream",
     "/api/tts/generate", "/api/tts/generate-with-subtitles",
     "/api/tts/conversation",
-    "/cit-voice-studio.md",
+    "/vietvoice-studio.md",
 }
 
 
@@ -45,12 +45,12 @@ def test_openapi_version_and_audio_response_types():
 
 
 def test_markdown_examples_and_version_are_valid():
-    markdown = (Path(__file__).resolve().parents[1] / "docs" / "cit-voice-studio.md").read_text(encoding="utf-8")
+    markdown = (Path(__file__).resolve().parents[1] / "docs" / "vietvoice-studio.md").read_text(encoding="utf-8")
     assert f"`{APP_VERSION}`" in markdown
     for block in re.findall(r"```json\n(.*?)\n```", markdown, re.DOTALL):
         json.loads(block)
     for block in re.findall(r"```python\n(.*?)\n```", markdown, re.DOTALL):
-        compile(block, "cit-voice-studio.md", "exec")
+        compile(block, "vietvoice-studio.md", "exec")
 
 
 def test_conversation_mp3_fallback_reports_actual_wav_type(monkeypatch):

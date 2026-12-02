@@ -17,7 +17,7 @@ from apps.app_version import APP_VERSION
 
 SCALE = 3
 WIDTH, HEIGHT = 640, 380
-FONT_DIR = ROOT / "app-desktop" / "cit-voice-app" / "node_modules" / "@fontsource" / "be-vietnam-pro" / "files"
+FONT_DIR = ROOT / "app-desktop" / "vietvoice-app" / "node_modules" / "@fontsource" / "be-vietnam-pro" / "files"
 # unicode-range cua bo "vietnamese" trong @fontsource/be-vietnam-pro.
 VI_RANGES = (
     (0x0102, 0x0103), (0x0110, 0x0111), (0x0128, 0x0129), (0x0168, 0x0169),
@@ -87,7 +87,7 @@ def _wave(canvas: Image.Image) -> None:
 
 
 def _logo(canvas: Image.Image, x: int, y: int, size: int) -> None:
-    logo = Image.open(ROOT / "assets" / "brand" / "cit-logo.png").convert("RGBA")
+    logo = Image.open(ROOT / "assets" / "brand" / "vietvoice-logo.png").convert("RGBA")
     # Bo le trong suot cua anh goc (40/1024) de logo khop dung o vuong.
     inset = round(logo.width * 40 / 1024)
     logo = logo.crop((inset, inset, logo.width - inset, logo.height - inset))
@@ -107,7 +107,7 @@ def render(output: Path = ROOT / "assets" / "splash.png") -> Path:
     draw.rectangle((0, 0, WIDTH * s - 1, HEIGHT * s - 1), outline="#1e293b", width=s)
 
     _logo(canvas, 48, 62, 64)
-    _text(draw, 130, 98, "CIT Voice Studio", 28, "#f8fafc", 700)
+    _text(draw, 130, 98, "VietVoice Studio", 28, "#f8fafc", 700)
     _text(draw, 131, 122, "Chuyển văn bản thành giọng nói tiếng Việt", 13, "#94a3b8", 400)
 
     _wave(canvas)
@@ -116,7 +116,7 @@ def render(output: Path = ROOT / "assets" / "splash.png") -> Path:
     draw.line((48 * s, 316 * s, 592 * s, 316 * s), fill="#1e293b", width=s)
     draw.ellipse((48 * s, 340 * s, 55 * s, 347 * s), fill="#2dd4bf")
     _text(draw, 64, 348, "Đang khởi động…", 12, "#e2e8f0", 600)
-    _text(draw, 592, 348, f"v{APP_VERSION}  ·  Cường IT", 11, "#64748b", 500, anchor_right=True)
+    _text(draw, 592, 348, f"v{APP_VERSION}  ·  Lê Tuấn Vũ", 11, "#64748b", 500, anchor_right=True)
 
     canvas.convert("RGB").resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS).save(output)
     return output

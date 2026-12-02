@@ -16,7 +16,7 @@ Hai lớp chặn:
   và đọc lại với lô nhỏ hơn.
 
 Cấu hình (``{"vram_limit_gb": null | số}``, null = tự động) nằm ở
-``%LOCALAPPDATA%\\CitVoiceStudio\\gpu-memory.json``.
+``%LOCALAPPDATA%\\VietVoiceStudio\\gpu-memory.json``.
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ _state: Dict[str, Any] = {}
 
 
 def settings_path() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "gpu-memory.json"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "gpu-memory.json"
 
 
 def configured_limit_gb() -> Optional[float]:

@@ -13,7 +13,7 @@ from apps.remote_access import require_this_machine
 
 
 def settings_path() -> Path:
-    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "CitVoiceStudio" / "server-settings.json"
+    return Path(os.getenv("LOCALAPPDATA") or Path.home()) / "VietVoiceStudio" / "server-settings.json"
 
 
 def configured_port() -> int:
