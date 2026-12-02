@@ -155,6 +155,14 @@ class VieNeuV3TurboForTTS(PreTrainedModel):
             self.xvec_proj = None
         self.post_init()
 
+    # PEFT (huấn luyện LoRA) gọi hai hàm này khi bọc mô hình.
+    def get_input_embeddings(self) -> nn.Embedding:
+        return self.text_embeddings
+
+    def set_input_embeddings(self, value: nn.Embedding) -> None:
+        self.text_embeddings = value
+        self.semantic_backbone.embed_tokens = value
+
     @property
     def _tied_weights_keys(self) -> dict[str, str]:
         d = {'semantic_backbone.embed_tokens.weight': 'text_embeddings.weight', 'text_lm_head.weight': 'text_embeddings.weight'}

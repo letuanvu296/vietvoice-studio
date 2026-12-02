@@ -22,6 +22,14 @@ Ca ba deu duoc phat hanh theo giay phep Apache License 2.0.
 Xem toan van giay phep trong file LICENSE di kem.
 Ten va bieu tuong "VietVoice Studio" khong nam trong giay phep Apache-2.0 (muc 6).
 
+Voice training (LoRA, VietVoice Studio):
+    src/vieneu/finetune/data.py, model.py, lora.py, trainer.py
+    Adapted from pnnbao97/VieNeu-TTS finetune/ (Apache-2.0), revision
+    a37952907cd2e30e4105faee9f2c2abd22e9f5c2. Local changes: in-process training
+    with progress/cancel callbacks, JSONL dataset, averaged speaker embedding for
+    the packed voice. Automatic transcription downloads vinai/PhoWhisper-medium
+    (BSD-3-Clause) on request; it is not shipped.
+
 VieNeu-TTS v3 Nano integration:
     src/vieneu/v3nano.py, src/vieneu/_nano_audio.py,
     src/vieneu/assets/voices_v3_nano.json

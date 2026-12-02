@@ -45,6 +45,24 @@ def _marker_value() -> str:
     return json.dumps({"python": _runtime_tag(), "torch": _TORCH_VERSION, "schema": 1})
 
 
+# Thư viện LoRA cho "Huấn luyện giọng" (apps/voice_training.py). Cài cùng bộ GPU;
+# máy đã cài bộ GPU từ bản cũ thì cài bổ sung bằng install_training_deps().
+PEFT_REQUIREMENT = "peft==0.19.1"
+
+
+def install_training_deps(check_cancel: Optional[Callable[[], None]] = None) -> None:
+    """Cài bổ sung peft vào Python GPU đã có (không tải lại PyTorch)."""
+    check = check_cancel or (lambda: None)
+    uv = find_uv()
+    venv = gpu_venv_dir()
+    py = _venv_python(venv)
+    if not (uv and py.exists()):
+        raise RuntimeError("Chưa có bộ hỗ trợ GPU. Mở Cài đặt → Mô hình và cài hỗ trợ GPU trước.")
+    _run([uv, "pip", "install", "--python", str(py), PEFT_REQUIREMENT,
+          "--index-url", "https://pypi.org/simple"], check)
+    importlib.invalidate_caches()
+
+
 def _verify_cuda() -> None:
     import torch
     import torchaudio  # noqa: F401
@@ -492,7 +510,8 @@ def install_gpu_deps(on_progress: Optional[Callable[[str], None]] = None,
           "--index-url", _PYTORCH_INDEX], check)
     report("Đang tải các thư viện hỗ trợ giọng nói...")
     _run([uv, "pip", "install", "--python", py,
-          "transformers==4.57.6", "safetensors", "--index-url", "https://pypi.org/simple"], check)
+          "transformers==4.57.6", "safetensors", PEFT_REQUIREMENT,
+          "--index-url", "https://pypi.org/simple"], check)
     report("Đang kiểm tra phép tính trên GPU NVIDIA...")
     _run([py, "-c", "import torch, torchaudio, transformers, safetensors; "
           "assert torch.cuda.is_available(), 'GPU chưa sẵn sàng. Hãy cập nhật driver NVIDIA'; "

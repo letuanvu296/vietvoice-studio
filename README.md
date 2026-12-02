@@ -178,6 +178,15 @@ Bản Linux và macOS có file `HUONG-DAN.txt` đi kèm, hướng dẫn chi ti�
 - Giọng và cam kết lưu trên máy, xoá cùng nhau; không gửi về tác giả, không tự sao chép file âm thanh gốc. Cả micro và file âm thanh không cần bộ nhận dạng câu đồng ý.
 - Lưu giọng đã nhân bản để dùng lại, và xoá khi không cần nữa.
 
+### Huấn luyện giọng chuyên sâu (cần card NVIDIA)
+Khi có nhiều phút giọng (thu dài hoặc nhiều file), tab **Huấn luyện giọng** luyện riêng một bản mô hình theo giọng đó (LoRA), không giới hạn thời lượng dữ liệu.
+- **Cần**: card NVIDIA (đã thử trên RTX 3060 12 GB) và gói GPU; lần đầu bấm **Cài thư viện huấn luyện** (thêm `peft`), tải mô hình nhận dạng chữ PhoWhisper (~3 GB) và trọng số PyTorch của mô hình gốc (~250 MB).
+- **1. Thu / nhập giọng**: thu micro (gửi dần từng phút) hoặc nhập nhiều file MP3, WAV, FLAC, M4A, OGG… Tối thiểu 2 phút có tiếng, khuyên dùng từ 10 phút; một người nói, không nhạc nền. App tự cắt thành câu 3–15 giây và bỏ ra các câu vỡ tiếng hoặc quá ồn; file gốc không giữ lại.
+- **2. Nhận dạng chữ**: PhoWhisper tự ghi chữ cho từng câu; nghe lại, sửa chữ hoặc bỏ câu nào chưa đạt.
+- **3. Huấn luyện**: chọn **Mức luyện** (Tự động / Nhanh / Kỹ). App tự đặt số bước theo lượng dữ liệu và giữ bản có kết quả tốt nhất. Với 10 phút giọng trên RTX 3060: nhận dạng chữ khoảng 1,5 phút, luyện khoảng 5 phút.
+- Xong, bấm **Dùng giọng này ngay**: mô hình **Giọng huấn luyện: <tên>** xuất hiện trong danh sách mô hình. Trên mô hình này vẫn nhân bản thêm từ mẫu 30–60 giây được, thường cho giọng giống nhất.
+- Chỉ huấn luyện giọng của bạn hoặc giọng đã được chủ giọng cho phép (cùng cam kết như nhân bản giọng). Dữ liệu và mô hình lưu tại `models/trained_voices/` trên máy; xoá phiên là xoá hết.
+
 ### Hội thoại / Podcast
 - Viết kịch bản nhiều nhân vật, mỗi nhân vật một giọng; ứng dụng ghép thành một file audio.
 

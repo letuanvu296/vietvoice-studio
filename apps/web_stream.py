@@ -142,6 +142,9 @@ from apps import terms
 app.include_router(terms.router, include_in_schema=False)
 from apps import ui_prefs
 app.include_router(ui_prefs.router, include_in_schema=False)
+# VietVoice: huấn luyện giọng chuyên sâu (LoRA), xem apps/voice_training.py.
+from apps import voice_training  # noqa: E402
+app.include_router(voice_training.router, include_in_schema=False)
 
 @app.get("/vietvoice-studio.md", response_class=FileResponse, tags=["Documentation"])
 async def get_vietvoice_studio_doc(download: bool = False):
@@ -319,7 +322,25 @@ def load_model_instance(model_name: str = "VieNeu-TTS-v3-Turbo (int8)", device: 
         print(f"⏳ Đang tải mô hình: {model_name} (Thiết bị: {device})...")
         t0 = time.time()
 
-        if model_name == model_catalog.SUPERTONIC_ID:
+        if model_name.startswith("trained:"):
+            # Giọng đã huấn luyện (LoRA gộp sẵn): v3 Turbo PyTorch/CUDA nạp từ thư mục
+            # cục bộ; giọng dựng sẵn nằm trong voices_v3_turbo.json của thư mục đó.
+            model_dir = voice_training.trained_model_dir(model_name)
+            if model_dir is None:
+                raise RuntimeError("Không tìm thấy giọng đã huấn luyện này (có thể đã bị xoá).")
+            if not cuda_is_available():
+                raise RuntimeError(
+                    "Giọng đã huấn luyện chạy bằng GPU NVIDIA. Hãy mở Cài đặt và cài hỗ trợ GPU."
+                )
+            vieneu = Vieneu(mode="v3turbo", backbone_repo=str(model_dir),
+                            backend="pytorch", device="cuda", dtype="float32")
+            gpu_memory.apply(vieneu)
+            current_model_info = {
+                "name": model_name, "backend": "pytorch", "precision": "fp32",
+                "device": "cuda", "sample_rate": 48_000, "gpu_name": gpu_name(),
+                "trained": True,
+            }
+        elif model_name == model_catalog.SUPERTONIC_ID:
             from apps.supertonic_engine import LANGUAGES, SupertonicTTS
             vieneu = SupertonicTTS(_supertonic_dir())
             current_model_info = {
@@ -2071,7 +2092,22 @@ async def list_available_models():
         "models": [
             _mo_ta_model(s, has_torch=has_torch, has_cuda=has_cuda)
             for s in model_catalog.MODELS
-        ],
+        ] + [_mo_ta_trained(m) for m in voice_training.trained_models()],
+    }
+
+
+def _mo_ta_trained(m: Dict[str, Any]) -> Dict[str, Any]:
+    """Giọng đã huấn luyện, cùng khuôn với `_mo_ta_model` để giao diện hiện như mô hình."""
+    ok = cuda_is_available()
+    met = m.get("metrics") or {}
+    return {
+        "id": m["id"], "name": f"Giọng huấn luyện: {m['name']}",
+        "description": f"LoRA riêng từ {met.get('minutes', 0):.0f} phút dữ liệu · chạy bằng GPU",
+        "supports_cloning": True, "supports_streaming": True, "precision": "fp32",
+        "device": "cuda", "sample_rate": 48_000, "available": ok, "compatible": ok,
+        "downloaded": True, "needs_gpu_setup": False, "needs_addon_setup": False, "packs": [],
+        "approx_bytes": 0, "unavailable_reason": None if ok else "Cần GPU NVIDIA và bộ hỗ trợ GPU.",
+        "note": None, "trained": True,
     }
 
 

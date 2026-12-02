@@ -25,6 +25,7 @@ export type ConnectionStatus = "connecting" | "connected" | "disconnected";
 export type ActiveTab =
   | "tts"
   | "clone"
+  | "train"
   | "conversation"
   | "pdf"
   | "batch"

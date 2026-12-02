@@ -292,6 +292,12 @@ bản dùng giọng đã lưu qua `voice_id` (tên giọng, xem `GET /voices`).
 Giọng đã lưu thuộc mô hình hỗ trợ giọng đó; sau khi đổi mô hình phải gọi lại `/voices`.
 Supertonic 3 và Kokoro không tạo hoặc dùng giọng nhân bản VieNeu. Các route tạo giọng trong ứng dụng là API nội bộ, không dành cho tích hợp bên ngoài; `/api/tts/clone` và `/api/tts/clone-to-history` không còn hoạt động.
 
+**Giọng huấn luyện (LoRA).** Tab **Huấn luyện giọng** luyện riêng mô hình theo giọng từ
+nhiều phút dữ liệu (cần card NVIDIA). Các route `/api/training/*` là API nội bộ của ứng
+dụng, chỉ nhận yêu cầu từ chính máy này. Mô hình đã luyện có tên `trained:<id>` trong
+`GET /api/models`, nạp như mô hình thường; giọng dựng sẵn của nó dùng qua `voice_id` như
+mọi giọng khác.
+
 ---
 
 ### 4.7. Tạo Podcast & Hội Thoại Đa Nhân Vật - `POST /api/tts/conversation`

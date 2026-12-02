@@ -1184,3 +1184,142 @@ export async function acceptTerms(apiUrl: string): Promise<void> {
     throw new Error("Không lưu được lựa chọn đồng ý. Thử lại.");
   }
 }
+
+// ── Huấn luyện giọng chuyên sâu (LoRA), xem apps/voice_training.py ─────────────
+
+export interface TrainingEnv {
+  cuda: boolean;
+  gpu_name: string | null;
+  min_minutes: number;
+  peft: boolean;
+  ready: boolean;
+  reason: string | null;
+  recommended_minutes: number;
+  torch: boolean;
+  vram_gb: number | null;
+}
+
+export interface TrainingClip {
+  asr?: boolean;
+  duration: number;
+  file: string;
+  id: string;
+  include: boolean;
+  notes: string[];
+  quality: number;
+  source: string;
+  start: number;
+  text: string;
+}
+
+export interface TrainingJob {
+  clips?: TrainingClip[];
+  created_at: string;
+  error: string | null;
+  id: string;
+  metrics?: Record<string, number | null>;
+  model_dir?: string;
+  name: string;
+  progress: {
+    done: number;
+    message: string;
+    total: number;
+  } | null;
+  running: boolean;
+  status:
+    | "collecting"
+    | "segmenting"
+    | "collected"
+    | "transcribing"
+    | "transcribed"
+    | "training"
+    | "done"
+    | "failed"
+    | "cancelled";
+  summary: {
+    clips_included: number;
+    clips_total: number;
+    clips_transcribed: number;
+    minutes_included: number;
+  };
+}
+
+async function trainingFetch<T>(
+  apiUrl: string,
+  path: string,
+  init?: RequestInit
+): Promise<T> {
+  const response = await fetch(`${clean(apiUrl)}/api/training${path}`, init);
+  if (!response.ok) {
+    const err = await response.json().catch(() => null);
+    throw new Error(err?.detail || `Lỗi máy chủ (${response.status}).`);
+  }
+  return (await response.json()) as T;
+}
+
+const jsonInit = (method: string, body: unknown): RequestInit => ({
+  method,
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
+
+export const trainingApi = {
+  env: (apiUrl: string) => trainingFetch<TrainingEnv>(apiUrl, "/env"),
+  installEnv: (apiUrl: string) =>
+    trainingFetch<TrainingEnv>(apiUrl, "/env/install", { method: "POST" }),
+  list: (apiUrl: string) =>
+    trainingFetch<{ jobs: TrainingJob[] }>(apiUrl, "/jobs"),
+  get: (apiUrl: string, id: string, clips = true) =>
+    trainingFetch<TrainingJob>(apiUrl, `/jobs/${id}?clips=${clips}`),
+  create: (
+    apiUrl: string,
+    body: { name: string; rights_confirmed: boolean; rights_version: string }
+  ) => trainingFetch<TrainingJob>(apiUrl, "/jobs", jsonInit("POST", body)),
+  remove: (apiUrl: string, id: string) =>
+    trainingFetch<{ status: string }>(apiUrl, `/jobs/${id}`, {
+      method: "DELETE",
+    }),
+  addAudio: (
+    apiUrl: string,
+    id: string,
+    files: { blob: Blob; name: string }[]
+  ) => {
+    const form = new FormData();
+    for (const f of files) {
+      form.append("files", f.blob, f.name);
+    }
+    return trainingFetch<TrainingJob>(apiUrl, `/jobs/${id}/audio`, {
+      method: "POST",
+      body: form,
+    });
+  },
+  patchClip: (
+    apiUrl: string,
+    id: string,
+    clipId: string,
+    body: { include?: boolean; text?: string }
+  ) =>
+    trainingFetch<{ clip: TrainingClip }>(
+      apiUrl,
+      `/jobs/${id}/clips/${clipId}`,
+      jsonInit("PATCH", body)
+    ),
+  clipUrl: (apiUrl: string, id: string, clipId: string) =>
+    `${clean(apiUrl)}/api/training/jobs/${id}/clips/${clipId}/audio`,
+  transcribe: (apiUrl: string, id: string, onlyMissing = true) =>
+    trainingFetch<TrainingJob>(
+      apiUrl,
+      `/jobs/${id}/transcribe?only_missing=${onlyMissing}`,
+      { method: "POST" }
+    ),
+  train: (apiUrl: string, id: string, strength: number) =>
+    trainingFetch<TrainingJob>(
+      apiUrl,
+      `/jobs/${id}/train`,
+      jsonInit("POST", { strength })
+    ),
+  cancel: (apiUrl: string, id: string) =>
+    trainingFetch<{ status: string }>(apiUrl, `/jobs/${id}/cancel`, {
+      method: "POST",
+    }),
+};

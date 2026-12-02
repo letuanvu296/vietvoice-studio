@@ -34,6 +34,17 @@ Toàn văn LGPL-2.1 có trong thư mục cài đặt, file `_internal/_soundfile
 | Supertonic 3 (Supertone Inc.) - giọng nước ngoài 31 ngôn ngữ, tải khi bạn bấm Tải về trong mục Mô hình. File `LICENSE` của giấy phép tải kèm mô hình. Giấy phép có danh sách cấm dùng (mạo danh khi không được đồng ý, lừa đảo, tin giả gây hại, nội dung do máy tạo mà không ghi rõ…) áp dụng cho mọi người dùng | OpenRAIL-M ([LICENSE](https://huggingface.co/supertone-oss-archive/supertonic-3/blob/main/LICENSE)) | https://huggingface.co/supertone-oss-archive/supertonic-3 (mã nguồn mẫu, MIT: https://github.com/supertone-oss-archive/supertonic, [LICENSE](https://github.com/supertone-oss-archive/supertonic/blob/main/LICENSE)) |
 | Kokoro-82M (hexgrad) - giọng nước ngoài 8 ngôn ngữ, tải khi bạn bấm Tải về trong mục Mô hình (bản CPU dùng bản ONNX, bản GPU dùng trọng số PyTorch gốc) | Apache-2.0 | https://huggingface.co/hexgrad/Kokoro-82M, https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX |
 
+## Huấn luyện giọng chuyên sâu (tải khi dùng)
+
+| Thành phần | Giấy phép | Nguồn |
+|---|---|---|
+| PhoWhisper-medium (VinAI) - nhận dạng chữ tiếng Việt cho các câu huấn luyện, tải khi bạn bấm Nhận dạng chữ tự động | BSD-3-Clause | https://huggingface.co/vinai/PhoWhisper-medium |
+| Trọng số PyTorch của VieNeu-TTS v3 Turbo (`update/`) - mô hình gốc để huấn luyện LoRA, tải khi bạn bấm Bắt đầu huấn luyện | Apache-2.0 | https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo |
+| peft (Hugging Face) - thư viện LoRA, cài cùng bộ hỗ trợ GPU | Apache-2.0 | https://github.com/huggingface/peft |
+
+Mã huấn luyện (`src/vieneu/finetune/`) chuyển thể từ thư mục `finetune/` của
+VieNeu-TTS (pnnbao97/VieNeu-TTS, Apache-2.0); xem `NOTICE`.
+
 ## Kokoro: mã chạy mô hình và bộ tách âm
 
 Mã chạy Kokoro trên GPU (`apps/_kokoro_torch`) chép từ hexgrad/kokoro 0.9.4,

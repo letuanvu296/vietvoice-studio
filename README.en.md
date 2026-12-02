@@ -169,6 +169,15 @@ The Linux and macOS packages include a detailed `HUONG-DAN.txt` guide (in Vietna
 - Voices and declarations are stored on your machine and deleted together; nothing is sent to the author, and the original audio file is not copied.
 - Save cloned voices to reuse them, and delete them when no longer needed.
 
+### Deep voice training (NVIDIA GPU required)
+With several minutes of speech (one long recording or many files), the **Huấn luyện giọng** tab fine-tunes a copy of the model on that voice (LoRA), with no limit on the amount of audio.
+- **Requires** an NVIDIA GPU (tested on an RTX 3060 12 GB) and the GPU pack; the first time, click **Cài thư viện huấn luyện** (installs `peft`); the PhoWhisper speech recogniser (~3 GB) and the base model's PyTorch weights (~250 MB) are downloaded.
+- **1. Record / import**: record from the microphone (uploaded minute by minute) or import many MP3, WAV, FLAC, M4A, OGG… files. At least 2 minutes of speech, 10+ minutes recommended; one speaker, no music. The app splits it into 3–15 second sentences and leaves out clipped or noisy ones; the original files are not kept.
+- **2. Transcribe**: PhoWhisper writes the text of each sentence; listen, fix the text or drop sentences.
+- **3. Train**: pick the intensity (auto / quick / thorough). The number of steps follows the amount of data and the best checkpoint is kept. With 10 minutes on an RTX 3060: about 1.5 min of transcription and 5 min of training.
+- Then click **Dùng giọng này ngay**: the model **Giọng huấn luyện: <name>** appears in the model list. You can still clone a 30–60 second sample on top of it, which usually gives the closest voice.
+- Only train your own voice or one whose owner allowed it (same declaration as cloning). Data and models stay in `models/trained_voices/` on your machine; deleting the job deletes everything.
+
 ### Dialogue / podcast
 - Write a script with several characters, one voice each; the app merges it into one audio file.
 

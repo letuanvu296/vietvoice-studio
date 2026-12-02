@@ -1,6 +1,7 @@
 import {
   AlertCircle,
   BookOpen,
+  Brain,
   FileText,
   History,
   Info,
@@ -57,6 +58,7 @@ import { SavedFileToast } from "./components/SavedFileToast";
 import { SettingsModal } from "./components/SettingsModal";
 import { TermsGate } from "./components/TermsGate";
 import { TextEditor } from "./components/TextEditor";
+import { TrainingTab } from "./components/TrainingTab";
 import { VoiceCloningTab } from "./components/VoiceCloningTab";
 import { VoiceSelector } from "./components/VoiceSelector";
 import {
@@ -790,6 +792,7 @@ export const TtsStudio: React.FC = () => {
                     },
                     { tab: "batch", label: "Tạo hàng loạt", icon: ListOrdered },
                     { tab: "clone", label: "Nhân bản giọng", icon: Sparkles },
+                    { tab: "train", label: "Huấn luyện giọng", icon: Brain },
                   ],
                 },
                 {
@@ -974,6 +977,19 @@ export const TtsStudio: React.FC = () => {
                   onAddCustomVoice={handleAddCustomVoice}
                   onAddHistory={handleAddHistory}
                   onDeleteCustomVoice={handleDeleteCustomVoice}
+                />
+              </div>
+
+              {/* Tab huấn luyện giọng chuyên sâu (LoRA) */}
+              <div hidden={activeTab !== "train"}>
+                <TrainingTab
+                  apiUrl={settings.apiUrl}
+                  isActive={activeTab === "train"}
+                  onModelSwitched={(model) => {
+                    setEngineName(model);
+                    appliedDefaultVoice.current = "";
+                    restartConnection();
+                  }}
                 />
               </div>
 
