@@ -1,10 +1,16 @@
-// Giọng mẫu để nhân bản. Engine chỉ dùng 8 giây đầu của đoạn gửi lên (sau khi cắt
-// im lặng hai đầu), nên mặc định chọn đúng 8 giây: người dùng nghe đoạn chọn là
-// nghe đúng thứ mô hình học. Cho chọn tới 15 giây (giới hạn của máy chủ) nhưng
-// phần quá 8 giây không được dùng - giao diện nói rõ điều này.
-export const REF_MAX_SECONDS = 15;
+// Giọng mẫu để nhân bản (VietVoice). Máy chủ dùng TRỌN đoạn chọn, tối đa 120 giây:
+// chia thành các khúc 3–8 giây, lấy dấu vân giọng trung bình các khúc tốt và chọn
+// khúc rõ nhất làm mẫu ngữ điệu (xem src/vieneu/long_reference.py). Nói càng nhiều
+// (30–60 giây) thì âm sắc càng giống; dưới 10 giây có tiếng thì máy chủ dùng cách
+// nhân bản nhanh như trước.
+export const REF_MAX_SECONDS = 120;
 export const REF_MIN_SECONDS = 3;
-export const REF_USED_SECONDS = 8;
+/** Đoạn chọn mặc định: tối đa chừng này giây kể từ tiếng nói đầu tiên. */
+export const REF_DEFAULT_SECONDS = 60;
+/** Thời lượng thu âm nên đạt để giọng giống thật. */
+export const REF_RECOMMENDED_SECONDS = 30;
+/** Ít hơn chừng này giây CÓ TIẾNG thì máy chủ đi đường nhân bản nhanh (một khúc). */
+export const LONG_REF_MIN_SPEECH_SECONDS = 10;
 
 // Phần đầu file được giải mã để người dùng chọn đoạn. File ghi âm dài hàng giờ
 // không giải mã trọn (trang treo, xem audio-engine.decodeReferenceAudio), và
@@ -62,15 +68,15 @@ export function clampSelection(
   return { start: Math.max(0, start), length };
 }
 
-/** Đoạn chọn mặc định: ``REF_USED_SECONDS`` giây bắt đầu từ chỗ có tiếng đầu tiên. */
+/** Đoạn chọn mặc định: tới ``REF_DEFAULT_SECONDS`` giây bắt đầu từ chỗ có tiếng đầu tiên. */
 export function defaultSelection(
   samples: Float32Array,
   sampleRate: number
 ): RefSelection {
   const duration = samples.length / sampleRate;
-  const [start] = voicedWindow(samples, sampleRate, REF_USED_SECONDS);
+  const [start] = voicedWindow(samples, sampleRate, REF_DEFAULT_SECONDS);
   return clampSelection(
-    { start: start / sampleRate, length: REF_USED_SECONDS },
+    { start: start / sampleRate, length: REF_DEFAULT_SECONDS },
     duration
   );
 }
@@ -141,4 +147,58 @@ export function encodeWav(
     view.setInt16(44 + i * 2, s < 0 ? s * 0x80_00 : s * 0x7f_ff, true);
   }
   return new Blob([buffer], { type: "audio/wav" });
+}
+
+export interface ReferenceStats {
+  /** Tỉ lệ mẫu chạm trần (vỡ tiếng). */
+  clippedRatio: number;
+  /** Mức tiếng nói (dBFS) - trung bình các khung to. */
+  levelDb: number;
+  /** Số giây có tiếng nói trong đoạn. */
+  speechSeconds: number;
+}
+
+/**
+ * Đánh giá nhanh đoạn mẫu ``samples[start, end)`` ngay trên máy, để nhắc người
+ * dùng trước khi tạo giọng: nói đủ lâu chưa, có quá nhỏ hay vỡ tiếng không.
+ */
+export function analyzeReference(
+  samples: Float32Array,
+  sampleRate: number,
+  start = 0,
+  end: number = samples.length
+): ReferenceStats {
+  const from = Math.max(0, Math.round(start));
+  const to = Math.min(samples.length, Math.round(end));
+  const frame = Math.max(1, Math.round(sampleRate * 0.03));
+  const rms: number[] = [];
+  let clipped = 0;
+  for (let i = from; i + frame <= to; i += frame) {
+    let sum = 0;
+    for (let j = i; j < i + frame; j++) {
+      const v = samples[j];
+      sum += v * v;
+      if (Math.abs(v) >= 0.985) {
+        clipped++;
+      }
+    }
+    rms.push(Math.sqrt(sum / frame));
+  }
+  if (rms.length === 0) {
+    return { clippedRatio: 0, levelDb: -100, speechSeconds: 0 };
+  }
+  const sorted = [...rms].sort((a, b) => a - b);
+  const p95 = sorted[Math.floor(0.95 * (sorted.length - 1))];
+  const p60 = sorted[Math.floor(0.6 * (sorted.length - 1))];
+  const loud = rms.filter((v) => v >= p60);
+  const loudRms = Math.sqrt(loud.reduce((s, v) => s + v * v, 0) / loud.length);
+  // Khung có tiếng: to hơn 1/10 mức đỉnh và trên ngưỡng im lặng tuyệt đối.
+  const voiced = rms.filter(
+    (v) => v > Math.max(p95 * 0.1, VOICE_THRESHOLD / 4)
+  );
+  return {
+    clippedRatio: clipped / Math.max(1, to - from),
+    levelDb: 20 * Math.log10(Math.max(loudRms, 1e-8)),
+    speechSeconds: (voiced.length * frame) / sampleRate,
+  };
 }

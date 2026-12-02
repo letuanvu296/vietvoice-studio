@@ -34,7 +34,7 @@ No account · No Internet needed after install · Your text and voices never lea
 
 | 🎙️ **25 Vietnamese voices** | 🧬 **Voice cloning** | 🌍 **Foreign-language voices** |
 |---|---|---|
-| Male and female; Northern, Central and Southern accents; news, storytelling, audiobook styles… 48 kHz audio. | Record 3–8 seconds from your mic or import an MP3/WAV/M4A file to create your own voice. | Optional download: Supertonic 3 (31 languages, 10 voices) or Kokoro (41 native voices: English, French, Japanese, Chinese…). |
+| Male and female; Northern, Central and Southern accents; news, storytelling, audiobook styles… 48 kHz audio. | Record 30–60 seconds (up to 2 minutes) from your mic or import an MP3/WAV/M4A file to create your own voice. | Optional download: Supertonic 3 (31 languages, 10 voices) or Kokoro (41 native voices: English, French, Japanese, Chinese…). |
 | 🎧 **Podcasts, dialogues** | 🎬 **Dubbing from subtitles** | 🔌 **API for other apps** |
 | One voice per character, merged into a single audio file. | Drop in an `.srt` file and the speech lands exactly on the video's timestamps. | Call it from scripts, other software or AI agents at `http://127.0.0.1:8001`. |
 
@@ -162,8 +162,8 @@ The Linux and macOS packages include a detailed `HUONG-DAN.txt` guide (in Vietna
 - Kokoro's phonemizer (partly GPL-licensed) is **not part of the installer**: your machine downloads it from PyPI when you click Download, into a separate `addons/` folder. Not available on macOS yet.
 
 ### Voice cloning
-- Choose **Thu micro** (record about 3–8 seconds of natural speech, any content) or **Nhập file âm thanh** (import an MP3, WAV or M4A file) with one clear speaker and no background music.
-- **Pick the sample** on the waveform: by default 8 seconds from the first speech; for long files (the first 2 minutes are shown) click the waveform or drag the sliders to pick the clearest 3–15 seconds, and listen before creating. Turbo only uses the first 8 seconds of the selection.
+- Choose **Thu micro** (read the guided script in the app naturally for 30–60 seconds, up to 2 minutes; with a level meter and clipping warnings) or **Nhập file âm thanh** (import an MP3, WAV or M4A file) with one clear speaker and no background music.
+- **Pick the sample** on the waveform (by default up to 60 seconds from the first speech, max 120 seconds). The whole selection is used: the app removes rumble, normalises loudness, splits it into 3–8 second chunks, averages the timbre over the clean chunks and picks the best chunk as the prosody sample. Under 10 seconds of speech it falls back to the quick clone. The more you speak (30–60 seconds), the closer the voice.
 - **Create & preview**: listen right away in the tab; if you don't like it, click **Bỏ giọng này** (discard) to delete it (with its declaration) and pick another sample, without going to the voice list.
 - Only clone your own voice, or a voice whose owner allowed you to clone and use it. You must confirm your right to use it before saving; this is a declaration, not an identity check.
 - Voices and declarations are stored on your machine and deleted together; nothing is sent to the author, and the original audio file is not copied.

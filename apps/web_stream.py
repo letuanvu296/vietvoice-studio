@@ -1535,9 +1535,9 @@ async def generate_tts_with_subtitles(req: TtsGenerateReq):
     }
 
 
-# Engine chỉ dùng tối đa 8 giây có tiếng của file mẫu (sau khi cắt im lặng hai đầu);
-# 30 giây là đủ dư mà không phải đọc cả bản ghi dài hàng giờ.
-REF_AUDIO_MAX_READ_SECONDS = 30.0
+# VietVoice: mẫu dài tới 2 phút được dùng trọn (dấu vân giọng lấy trung bình nhiều
+# khúc, xem vieneu.long_reference). Đọc dư 5 giây; không đọc cả bản ghi dài hàng giờ.
+REF_AUDIO_MAX_READ_SECONDS = 125.0
 
 
 def _normalize_ref_audio(file_bytes: bytes, original_filename: str = "sample.wav") -> str:
@@ -1597,8 +1597,8 @@ def _normalize_ref_audio(file_bytes: bytes, original_filename: str = "sample.wav
 # Micro và file dùng chung cam kết quyền sử dụng cục bộ, không xác minh danh tính.
 # Nhân bản thẳng từ file tải lên (/api/tts/clone) đã bỏ ở 1.0.2.
 # -------------------------------------------------------------
-# Giao diện cắt đoạn mẫu còn tối đa 15 giây; chừa nửa giây cho sai số giải mã.
-MAX_REF_SECONDS = 15.5
+# Giao diện cho chọn/thu tối đa 120 giây; chừa nửa giây cho sai số giải mã.
+MAX_REF_SECONDS = 120.5
 
 
 def _duration_seconds(wav_path: str) -> float:
@@ -1642,7 +1642,7 @@ async def add_custom_voice(
     try:
         duration = _duration_seconds(tmp_ref_path)
         if not 3 <= duration <= MAX_REF_SECONDS:
-            raise HTTPException(status_code=400, detail="Đoạn mẫu cần dài 3–15 giây. Nên đọc tự nhiên khoảng 3–8 giây, không nhạc nền.")
+            raise HTTPException(status_code=400, detail="Đoạn mẫu cần dài 3–120 giây. Nên đọc tự nhiên 30–60 giây ở nơi yên tĩnh, không nhạc nền.")
         # Cam kết và dữ liệu giọng được lưu nguyên tử trong cùng một file; xoá
         # giọng sẽ xoá luôn cam kết. Không lưu file gốc, IP hoặc danh tính người dùng.
         authorization = {
@@ -1667,7 +1667,10 @@ async def add_custom_voice(
     finally:
         _remove_quietly(tmp_ref_path)
 
-    return {"status": "ok", "voice_id": voice_id, "name": ten}
+    # Báo cáo nhân bản (mẫu dài: bao nhiêu giây được dùng, đoạn ngữ điệu, chất lượng).
+    report = getattr(vieneu, "last_enroll_report", None)
+    return {"status": "ok", "voice_id": voice_id, "name": ten,
+            "enroll": report if isinstance(report, dict) else {}}
 
 
 @app.get("/api/voices/consent", include_in_schema=False)

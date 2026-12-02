@@ -144,6 +144,13 @@ class V3TurboVieNeuTTS(BaseVieneuTTS):
             os.close(fd)
             out_path = Path(out_path)
 
+        # VietVoice: lọc ù tần thấp + đưa âm lượng giọng về mức chuẩn (mic rẻ, nói xa
+        # mic, nói nhỏ). Không đổi độ dài, không đổi tần số lấy mẫu.
+        try:
+            from .long_reference import condition_audio
+            wav_trimmed = condition_audio(wav_trimmed, sr)
+        except Exception:
+            pass
         sf.write(str(out_path), wav_trimmed, sr)
         return str(out_path)
 
@@ -228,6 +235,8 @@ class V3TurboVieNeuTTS(BaseVieneuTTS):
         # fresh temp path per upload still hits.
         from collections import OrderedDict
         self._ref_cache: "OrderedDict[tuple, Tuple[np.ndarray, Optional[np.ndarray]]]" = OrderedDict()
+        self._ref_reports: dict = {}
+        self.last_enroll_report: dict = {}
         self.backbone_repo = backbone_repo
         self._load_v3_voices()
         self._load_repo_voices(backbone_repo)
@@ -386,23 +395,103 @@ class V3TurboVieNeuTTS(BaseVieneuTTS):
             key = (digest, bool(denoise), bool(use_ref_codes))
         except OSError:
             pass   # unreadable path: let the engine raise its own error below
+        # setdefault: vài test dựng đối tượng bằng __new__, không qua __init__.
+        reports = self.__dict__.setdefault("_ref_reports", {})
         if key is not None and key in self._ref_cache:
             self._ref_cache.move_to_end(key)
+            self.last_enroll_report = reports.get(key, {"mode": "cached"})
             return self._ref_cache[key]
-        clean_ref = self._preclean_reference_audio(ref_audio)
+        # Mẫu dài (>= 10 giây có tiếng): dấu vân giọng lấy trung bình nhiều khúc,
+        # đoạn mẫu ngữ điệu là khúc tốt nhất. Mẫu ngắn đi đường cũ.
+        long_out = None
         try:
-            out = self.engine.prepare_reference(str(clean_ref), denoise=denoise, use_ref_codes=use_ref_codes)
-        finally:
-            if clean_ref and Path(clean_ref).resolve() != Path(ref_audio).resolve():
-                try:
-                    os.remove(clean_ref)
-                except Exception:
-                    pass
+            long_out = self._enroll_long_reference(ref_audio, denoise=denoise, use_ref_codes=use_ref_codes)
+        except Exception as e:  # noqa: BLE001 - lỗi đường mới thì vẫn nhân bản được bằng đường cũ
+            logger.warning("Long-reference enrollment failed, falling back: %s", e)
+        if long_out is not None:
+            out, report = long_out
+        else:
+            clean_ref = self._preclean_reference_audio(ref_audio)
+            try:
+                out = self.engine.prepare_reference(str(clean_ref), denoise=denoise, use_ref_codes=use_ref_codes)
+            finally:
+                if clean_ref and Path(clean_ref).resolve() != Path(ref_audio).resolve():
+                    try:
+                        os.remove(clean_ref)
+                    except Exception:
+                        pass
+            report = {"mode": "short"}
+        self.last_enroll_report = report
         if key is not None:
             self._ref_cache[key] = out
+            reports[key] = report
             while len(self._ref_cache) > self.REF_CACHE_MAX:
-                self._ref_cache.popitem(last=False)
+                old_key, _ = self._ref_cache.popitem(last=False)
+                reports.pop(old_key, None)
         return out
+
+    def _enroll_long_reference(self, ref_audio: Union[str, Path], *, denoise: bool, use_ref_codes: bool
+                               ) -> Optional[Tuple[Tuple[np.ndarray, Optional[np.ndarray]], dict]]:
+        """Nhân bản từ mẫu dài → ``((speaker_emb, ref_codes), báo_cáo)``; ``None`` nếu mẫu ngắn.
+
+        Xem :mod:`vieneu.long_reference`. Mỗi khúc 3-8 giây đi qua đúng
+        ``engine.prepare_reference`` như mẫu ngắn (khử ồn + x-vector), nên chạy được
+        trên cả bản ONNX lẫn PyTorch.
+        """
+        import os
+        import shutil
+        import tempfile
+        import soundfile as sf
+        from . import long_reference as lr
+
+        wav, sr = sf.read(str(ref_audio), dtype="float32", always_2d=True)
+        wav = wav.mean(axis=1)
+        total_speech = lr.speech_seconds(wav, sr)
+        if total_speech < lr.LONG_REF_MIN_SPEECH_SECONDS:
+            return None
+        cond = lr.condition_audio(wav, sr)
+        windows = lr.split_windows(cond, sr)
+        if len(windows) < 2:
+            return None
+        scores = [lr.score_window(wav, sr, a, b) for a, b in windows]
+        order = sorted(range(len(windows)), key=lambda i: scores[i].score, reverse=True)[: lr.MAX_WINDOWS]
+
+        tmpdir = tempfile.mkdtemp(prefix="vietvoice_ref_")
+        try:
+            paths, embs = {}, []
+            for i in order:
+                a, b = windows[i]
+                path = os.path.join(tmpdir, f"w{i}.wav")
+                sf.write(path, cond[a:b], sr)
+                paths[i] = path
+                emb, _ = self.engine.prepare_reference(path, denoise=denoise, use_ref_codes=False)
+                if emb is None:          # backend không dùng x-vector: đường cũ
+                    return None
+                embs.append(emb)
+            # Trọng số = điểm chất lượng x độ dài khúc (khúc dài cho x-vector tin cậy hơn).
+            weights = [max(scores[i].score, 0.05) * (scores[i].end - scores[i].start) for i in order]
+            emb, kept_pos = lr.average_embeddings(embs, weights)
+            kept = [order[p] for p in kept_pos]
+            best = lr.pick_prosody_window(scores, kept)
+            codes = None
+            if use_ref_codes:
+                _, codes = self.engine.prepare_reference(paths[best], denoise=denoise, use_ref_codes=True)
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+
+        used = [scores[i] for i in kept]
+        report = {
+            "mode": "long",
+            "speech_seconds": round(total_speech, 1),
+            "windows_total": len(windows),
+            "windows_used": len(kept),
+            "seconds_used": round(sum(s.end - s.start for s in used), 1),
+            "prosody_start": round(scores[best].start, 2),
+            "prosody_end": round(scores[best].end, 2),
+            "quality": lr.quality_label(used),
+            "warnings": sorted({n for s in scores for n in s.notes}),
+        }
+        return (np.asarray(emb, dtype=np.float32), codes), report
 
     def encode_reference(self, ref_audio: Union[str, Path], denoise: bool = True) -> Tuple[np.ndarray, np.ndarray]:
         """Enroll a voice from a wav → ``(speaker_emb, ref_codes)``.

@@ -367,6 +367,19 @@ export async function fetchConsentInfo(apiUrl: string): Promise<ConsentInfo> {
   return await response.json();
 }
 
+/** Báo cáo nhân bản từ máy chủ (mẫu dài: số giây dùng, đoạn ngữ điệu, chất lượng). */
+export interface EnrollReport {
+  mode?: "long" | "short" | "cached";
+  prosody_end?: number;
+  prosody_start?: number;
+  quality?: "tot" | "kha" | "kem";
+  seconds_used?: number;
+  speech_seconds?: number;
+  warnings?: string[];
+  windows_total?: number;
+  windows_used?: number;
+}
+
 export async function addCustomVoice(
   apiUrl: string,
   params: {
@@ -377,7 +390,7 @@ export async function addCustomVoice(
     rightsConfirmed: boolean;
     rightsVersion: string;
   }
-): Promise<{ voice_id: string }> {
+): Promise<{ voice_id: string; enroll?: EnrollReport }> {
   const cleanUrl = clean(apiUrl);
   const formData = new FormData();
   formData.append("name", params.name);

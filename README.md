@@ -32,7 +32,7 @@ Không cần tài khoản · Không cần Internet sau khi cài · Văn bản v�
 
 | 🎙️ **25 giọng tiếng Việt** | 🧬 **Nhân bản giọng** | 🌍 **Giọng nước ngoài** |
 |---|---|---|
-| Nam, nữ, ba miền Bắc - Trung - Nam; tin tức, kể chuyện, đọc truyện… Âm thanh 48 kHz. | Thu micro 3–8 giây hoặc nhập file MP3/WAV/M4A để tạo giọng của riêng bạn. | Tải thêm Supertonic 3 (31 ngôn ngữ, 10 giọng) hoặc Kokoro (41 giọng bản xứ: Anh, Pháp, Nhật, Trung…). |
+| Nam, nữ, ba miền Bắc - Trung - Nam; tin tức, kể chuyện, đọc truyện… Âm thanh 48 kHz. | Thu micro 30–60 giây (tối đa 2 phút) hoặc nhập file MP3/WAV/M4A để tạo giọng của riêng bạn. | Tải thêm Supertonic 3 (31 ngôn ngữ, 10 giọng) hoặc Kokoro (41 giọng bản xứ: Anh, Pháp, Nhật, Trung…). |
 | 🎧 **Podcast, hội thoại** | 🎬 **Lồng tiếng theo phụ đề** | 🔌 **API cho phần mềm khác** |
 | Mỗi nhân vật một giọng, ghép thành một file audio. | Thả file `.srt`, giọng đọc khớp đúng mốc thời gian của video. | Gọi từ script, phần mềm khác hay AI Agent qua `http://127.0.0.1:8001`. |
 
@@ -171,8 +171,8 @@ Bản Linux và macOS có file `HUONG-DAN.txt` đi kèm, hướng dẫn chi ti�
 - Bộ tách âm của Kokoro (có phần giấy phép GPL) **không nằm trong bộ cài**: máy bạn tự tải từ PyPI khi bấm Tải về, vào thư mục `addons/` riêng. Trên macOS chưa dùng được.
 
 ### Nhân bản giọng nói
-- Chọn **Thu micro** (đọc nội dung bất kỳ bằng giọng tự nhiên khoảng 3–8 giây) hoặc **Nhập file âm thanh** (MP3, WAV hoặc M4A; WAV và M4A có từ 1.0.4) có giọng nói rõ, một người nói, không nhạc nền. Không cần đọc câu cam kết.
-- **Chọn đoạn mẫu** trên dạng sóng: mặc định là 8 giây từ tiếng nói đầu tiên; file dài (hiện 2 phút đầu) thì bấm vào dạng sóng hoặc kéo thanh trượt để chọn đoạn nói rõ nhất, dài 3–15 giây, nghe lại trước khi tạo. Turbo chỉ dùng 8 giây đầu của đoạn chọn.
+- Chọn **Thu micro** (đọc theo kịch bản gợi ý trong app, tự nhiên, 30–60 giây, tối đa 2 phút; có đồng hồ đo âm lượng và cảnh báo vỡ tiếng) hoặc **Nhập file âm thanh** (MP3, WAV hoặc M4A; WAV và M4A có từ 1.0.4) có giọng nói rõ, một người nói, không nhạc nền. Không cần đọc câu cam kết.
+- **Chọn đoạn mẫu** trên dạng sóng (mặc định tới 60 giây từ tiếng nói đầu tiên, tối đa 120 giây). Toàn bộ đoạn chọn đều được dùng: app lọc ù, chuẩn hoá âm lượng, chia thành các khúc 3–8 giây, lấy âm sắc trung bình các khúc rõ và chọn khúc tốt nhất làm mẫu ngữ điệu. Mẫu dưới 10 giây có tiếng thì dùng cách nhân bản nhanh như trước. Nói càng nhiều (30–60 giây) giọng càng giống.
 - **Tạo giọng & nghe thử**: tạo xong đọc thử ngay trong tab; không ưng thì bấm **Bỏ giọng này** để xoá (cùng cam kết) rồi chọn lại đoạn mẫu, không phải sang danh sách giọng để xoá.
 - Chỉ dùng giọng của bạn hoặc giọng đã được chủ giọng cho phép nhân bản và sử dụng. Phải xác nhận quyền sử dụng trước khi lưu; đây là cam kết, không phải xác minh danh tính.
 - Giọng và cam kết lưu trên máy, xoá cùng nhau; không gửi về tác giả, không tự sao chép file âm thanh gốc. Cả micro và file âm thanh không cần bộ nhận dạng câu đồng ý.

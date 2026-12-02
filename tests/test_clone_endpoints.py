@@ -60,8 +60,8 @@ def test_file_mau_khong_doc_duoc_bao_loi_ro_rang(monkeypatch):
     assert ".m4a" in e.value.detail and "MP3" in e.value.detail
 
 
-def test_file_mau_dai_chi_doc_30_giay_dau():
-    path = ws._normalize_ref_audio(_wav_bytes(45), "dai.wav")
+def test_file_mau_dai_chi_doc_phan_dau_toi_da():
+    path = ws._normalize_ref_audio(_wav_bytes(int(ws.REF_AUDIO_MAX_READ_SECONDS) + 15), "dai.wav")
     try:
         info = sf.info(path)
         assert info.duration == pytest.approx(ws.REF_AUDIO_MAX_READ_SECONDS, abs=0.01)

@@ -5,7 +5,6 @@ import {
   computePeaks,
   REF_MAX_SECONDS,
   REF_MIN_SECONDS,
-  REF_USED_SECONDS,
   type RefSelection,
 } from "../ref-audio";
 
@@ -88,8 +87,6 @@ export const ReferenceTrimmer: React.FC<ReferenceTrimmerProps> = ({
 
   const left = (selection.start / duration) * 100;
   const width = (selection.length / duration) * 100;
-  const usedWidth =
-    (Math.min(selection.length, REF_USED_SECONDS) / duration) * 100;
   const maxLen = Math.min(REF_MAX_SECONDS, duration);
   const minLen = Math.min(REF_MIN_SECONDS, maxLen);
 
@@ -115,14 +112,10 @@ export const ReferenceTrimmer: React.FC<ReferenceTrimmerProps> = ({
           className="absolute inset-0 h-full w-full text-muted-foreground/50"
           ref={canvasRef}
         />
-        {/* Đoạn chọn; phần đậm hơn là phần mô hình thực sự dùng (8 giây đầu). */}
+        {/* Đoạn chọn: máy chủ dùng trọn đoạn này (chia khúc, chọn khúc rõ nhất). */}
         <div
-          className="pointer-events-none absolute inset-y-0 border-brand-500 border-x-2 bg-brand-500/10"
+          className="pointer-events-none absolute inset-y-0 border-brand-500 border-x-2 bg-brand-500/15"
           style={{ left: `${left}%`, width: `${width}%` }}
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 bg-brand-500/15"
-          style={{ left: `${left}%`, width: `${usedWidth}%` }}
         />
       </div>
 
@@ -174,12 +167,10 @@ export const ReferenceTrimmer: React.FC<ReferenceTrimmerProps> = ({
         </span>
       </div>
 
-      {selection.length > REF_USED_SECONDS && (
-        <p className="text-[12px] text-amber-700 dark:text-amber-300">
-          Mô hình chỉ dùng {REF_USED_SECONDS} giây đầu của đoạn chọn (phần tô
-          đậm).
-        </p>
-      )}
+      <p className="text-[12px] text-muted-foreground">
+        Toàn bộ đoạn chọn đều được dùng: app chia thành các khúc ngắn, lấy âm
+        sắc trung bình của các khúc rõ và chọn khúc tốt nhất làm mẫu ngữ điệu.
+      </p>
     </div>
   );
 };

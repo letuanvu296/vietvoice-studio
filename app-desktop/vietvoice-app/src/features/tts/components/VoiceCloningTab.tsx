@@ -1,6 +1,8 @@
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Download,
   FileUp,
   Mic,
@@ -12,10 +14,11 @@ import {
   Volume2,
 } from "lucide-react";
 import type React from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   addCustomVoice,
   type ConsentInfo,
+  type EnrollReport,
   fetchConsentInfo,
   generateToHistory,
 } from "../api";
@@ -26,11 +29,16 @@ import {
 } from "../audio-engine";
 import { downloadHistoryAudio, fromServer } from "../history";
 import { useModelCaps } from "../model-caps";
+import { READING_SCRIPT } from "../reading-script";
 import {
+  analyzeReference,
   defaultSelection,
   encodeWav,
+  LONG_REF_MIN_SPEECH_SECONDS,
   REF_EDIT_MAX_SECONDS,
+  REF_MAX_SECONDS,
   REF_MIN_SECONDS,
+  REF_RECOMMENDED_SECONDS,
   type RefSelection,
 } from "../ref-audio";
 import type { HistoryEntry } from "../types";
@@ -57,6 +65,36 @@ interface VoiceCloningTabProps {
 const SOURCE_EXTENSIONS = [".mp3", ".wav", ".m4a"];
 const SOURCE_ACCEPT = `${SOURCE_EXTENSIONS.join(",")},audio/mpeg,audio/wav,audio/mp4`;
 const SOURCE_FORMATS = "MP3, WAV hoặc M4A";
+
+// Thu âm dài tối đa bằng đoạn máy chủ nhận; tự dừng khi chạm mức này.
+const RECORD_MAX_SECONDS = REF_MAX_SECONDS;
+const QUALITY_TEXT: Record<string, string> = {
+  tot: "Tốt",
+  kha: "Khá",
+  kem: "Kém - nên thu lại ở nơi yên tĩnh hơn",
+};
+const mmss = (s: number) =>
+  `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+/** Gợi ý theo mức âm trực tiếp từ micro (dBFS của khung gần nhất). */
+function levelHint(db: number, peak: number): { text: string; tone: string } {
+  if (peak >= 0.98) {
+    return {
+      text: "Quá to, bị vỡ tiếng - lùi xa micro một chút",
+      tone: "text-rose-600",
+    };
+  }
+  if (db < -45) {
+    return { text: "Đang chờ giọng nói…", tone: "text-muted-foreground" };
+  }
+  if (db < -32) {
+    return {
+      text: "Hơi nhỏ - nói to hơn hoặc lại gần micro",
+      tone: "text-amber-600",
+    };
+  }
+  return { text: "Âm lượng tốt", tone: "text-emerald-600" };
+}
 export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
   apiUrl,
   isActive,
@@ -87,6 +125,16 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const recordTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Đồng hồ đo mức âm khi thu (Web Audio), cập nhật 10 lần/giây.
+  const meterRef = useRef<{
+    ctx: AudioContext;
+    timer: ReturnType<typeof setInterval>;
+  } | null>(null);
+  const [levelDb, setLevelDb] = useState(-100);
+  const [levelPeak, setLevelPeak] = useState(0);
+  const [clipHits, setClipHits] = useState(0);
+  const [scriptIndex, setScriptIndex] = useState(0);
+  const [enrollReport, setEnrollReport] = useState<EnrollReport | null>(null);
 
   // Bước 3: kiểm tra & lưu
   const [voiceName, setVoiceName] = useState("Giọng của tôi");
@@ -127,6 +175,16 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
     }
   }, [isActive, refreshConsent]);
 
+  const stopMeter = useCallback(() => {
+    if (meterRef.current) {
+      clearInterval(meterRef.current.timer);
+      meterRef.current.ctx.close().catch(() => undefined);
+      meterRef.current = null;
+    }
+    setLevelDb(-100);
+    setLevelPeak(0);
+  }, []);
+
   const stopRecording = useCallback(() => {
     if (mediaRecorderRef.current?.state === "recording") {
       mediaRecorderRef.current.stop();
@@ -136,7 +194,15 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
       clearInterval(recordTimerRef.current);
       recordTimerRef.current = null;
     }
-  }, []);
+    stopMeter();
+  }, [stopMeter]);
+
+  // Tự dừng khi chạm giới hạn thời lượng.
+  useEffect(() => {
+    if (isRecording && recordSeconds >= RECORD_MAX_SECONDS) {
+      stopRecording();
+    }
+  }, [isRecording, recordSeconds, stopRecording]);
 
   // Dừng micro khi rời tab (giữ bản nháp).
   useEffect(() => {
@@ -159,6 +225,7 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
     setAudioFile(null);
     setAudioPreviewUrl(null);
     setAudioDuration(null);
+    setEnrollReport(null);
   };
 
   const handleRecorded = async (raw: Blob) => {
@@ -246,7 +313,16 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
 
   const startRecording = async () => {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      // Tắt khử ồn/tự chỉnh âm lượng của trình duyệt: chúng làm méo âm sắc (giọng
+      // "robot", mất hơi thở). App tự khử ồn và chuẩn hoá âm lượng ở máy chủ.
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          autoGainControl: false,
+          channelCount: 1,
+          echoCancellation: false,
+          noiseSuppression: false,
+        },
+      });
       audioChunksRef.current = [];
       const recorder = new MediaRecorder(stream);
       recorder.ondataavailable = (e) => {
@@ -266,6 +342,33 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
       };
       mediaRecorderRef.current = recorder;
       recorder.start(100);
+      try {
+        const ctx = new AudioContext();
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 2048;
+        ctx.createMediaStreamSource(stream).connect(analyser);
+        const buf = new Float32Array(analyser.fftSize);
+        const timer = setInterval(() => {
+          analyser.getFloatTimeDomainData(buf);
+          let sum = 0;
+          let peak = 0;
+          for (const v of buf) {
+            sum += v * v;
+            peak = Math.max(peak, Math.abs(v));
+          }
+          setLevelDb(
+            20 * Math.log10(Math.max(Math.sqrt(sum / buf.length), 1e-8))
+          );
+          setLevelPeak(peak);
+          if (peak >= 0.98) {
+            setClipHits((n) => n + 1);
+          }
+        }, 100);
+        meterRef.current = { ctx, timer };
+      } catch {
+        // Không có Web Audio: vẫn thu bình thường, chỉ thiếu đồng hồ đo.
+      }
+      setClipHits(0);
       setIsRecording(true);
       setRecordSeconds(0);
       setErrorMessage(null);
@@ -298,6 +401,7 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
       });
       await onAddCustomVoice(saved.voice_id);
       setSavedVoice(saved.voice_id);
+      setEnrollReport(saved.enroll ?? null);
     } catch (err) {
       setSaveError(errorText(err, "Không lưu được giọng."));
     } finally {
@@ -317,6 +421,7 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
     try {
       await onDeleteCustomVoice(savedVoice);
       setSavedVoice(null);
+      setEnrollReport(null);
       setOutputUrl(null);
       setOutputEntryId(null);
     } catch (err) {
@@ -367,6 +472,20 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
   };
 
   const canRecord = agreed && !isSaving && !isPreparing;
+  // Đánh giá đoạn đang chọn ngay trên máy (giây có tiếng, mức âm, vỡ tiếng).
+  const stats = useMemo(() => {
+    if (!(reference && selection)) {
+      return null;
+    }
+    const sr = reference.sampleRate;
+    return analyzeReference(
+      reference.samples,
+      sr,
+      selection.start * sr,
+      (selection.start + selection.length) * sr
+    );
+  }, [reference, selection]);
+  const hint = levelHint(levelDb, levelPeak);
   const stepBadge = (n: number) => (
     <span className="flex h-6 w-6 items-center justify-center rounded-full border border-brand-500/20 bg-brand-500/10 font-bold text-brand-600 text-xs dark:text-brand-400">
       {n}
@@ -465,8 +584,11 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
               </h3>
               {inputSource === "recording" && (
                 <span className="font-bold font-mono text-foreground text-sm">
-                  {String(Math.floor(recordSeconds / 60)).padStart(2, "0")}:
-                  {String(recordSeconds % 60).padStart(2, "0")}
+                  {mmss(recordSeconds)}
+                  <span className="font-normal text-muted-foreground text-xs">
+                    {" "}
+                    / {mmss(RECORD_MAX_SECONDS)}
+                  </span>
                 </span>
               )}
               {inputSource === "recording" &&
@@ -529,13 +651,78 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
               </div>
             ) : (
               <>
-                <p className="clone-sample select-text rounded-lg border border-border/60 bg-secondary/30 px-3 py-2 font-semibold text-foreground text-sm leading-relaxed">
-                  “Đây là giọng nói của tôi. Tôi đồng ý tạo giọng đọc AI để kể
-                  những câu chuyện thật ý nghĩa!”
-                </p>
+                <div className="space-y-1.5 rounded-lg border border-border/60 bg-secondary/30 px-3 py-2">
+                  <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
+                    <span className="flex-1">
+                      Kịch bản đọc · câu {scriptIndex + 1}/
+                      {READING_SCRIPT.length}
+                    </span>
+                    <button
+                      aria-label="Câu trước"
+                      className="rounded-md border border-border bg-card p-1 disabled:opacity-40"
+                      disabled={scriptIndex === 0}
+                      onClick={() => setScriptIndex((i) => Math.max(0, i - 1))}
+                      type="button"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      aria-label="Câu tiếp theo"
+                      className="rounded-md border border-border bg-card p-1 disabled:opacity-40"
+                      disabled={scriptIndex >= READING_SCRIPT.length - 1}
+                      onClick={() =>
+                        setScriptIndex((i) =>
+                          Math.min(READING_SCRIPT.length - 1, i + 1)
+                        )
+                      }
+                      type="button"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <p className="clone-sample select-text font-semibold text-foreground text-sm leading-relaxed">
+                    “{READING_SCRIPT[scriptIndex]}”
+                  </p>
+                </div>
                 <p className="text-[12px] text-muted-foreground">
-                  Đọc tự nhiên 3–8 giây ở nơi yên tĩnh.
+                  Đọc lần lượt từng câu, tự nhiên như đang nói chuyện, nghỉ một
+                  nhịp giữa các câu. Nói càng nhiều giọng càng giống: nên thu{" "}
+                  {REF_RECOMMENDED_SECONDS}–60 giây, tối đa{" "}
+                  {RECORD_MAX_SECONDS / 60} phút, ở nơi yên tĩnh.
                 </p>
+                {isRecording && (
+                  <div className="space-y-1">
+                    <div className="h-2 overflow-hidden rounded-full bg-secondary">
+                      <div
+                        className={`h-full transition-[width] duration-100 ${levelPeak >= 0.98 ? "bg-rose-500" : "bg-emerald-500"}`}
+                        style={{
+                          width: `${Math.min(100, Math.max(0, ((levelDb + 60) / 60) * 100))}%`,
+                        }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between text-[12px]">
+                      <span className={hint.tone}>{hint.text}</span>
+                      <span className="text-muted-foreground">
+                        {recordSeconds < REF_RECOMMENDED_SECONDS
+                          ? `Còn ${REF_RECOMMENDED_SECONDS - recordSeconds}s nữa là đủ mức khuyên dùng`
+                          : "Đã đủ mức khuyên dùng - đọc thêm càng tốt"}
+                      </span>
+                    </div>
+                    <div className="h-1 overflow-hidden rounded-full bg-secondary">
+                      <div
+                        className="h-full bg-brand-500"
+                        style={{
+                          width: `${Math.min(100, (recordSeconds / RECORD_MAX_SECONDS) * 100)}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
+                {!isRecording && clipHits > 3 && audioFile && (
+                  <p className="text-[12px] text-rose-600">
+                    Bản thu có chỗ bị vỡ tiếng. Nên thu lại, đứng xa micro hơn.
+                  </p>
+                )}
               </>
             )}
             {reference && selection && (
@@ -555,6 +742,45 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
                       chọn đoạn.
                     </p>
                   )}
+                {stats && (
+                  <div className="space-y-0.5 rounded-lg border border-border/60 bg-secondary/20 px-3 py-2 text-[12px]">
+                    <p className="text-foreground">
+                      Đoạn chọn có khoảng{" "}
+                      <strong>{stats.speechSeconds.toFixed(0)} giây</strong>{" "}
+                      tiếng nói.
+                    </p>
+                    {stats.speechSeconds < LONG_REF_MIN_SPEECH_SECONDS ? (
+                      <p className="text-amber-700 dark:text-amber-300">
+                        Mẫu ngắn: app dùng cách nhân bản nhanh. Nói thêm (
+                        {REF_RECOMMENDED_SECONDS}–60 giây) để giọng giống thật
+                        hơn.
+                      </p>
+                    ) : stats.speechSeconds < REF_RECOMMENDED_SECONDS ? (
+                      <p className="text-muted-foreground">
+                        Đã dùng được cách nhân bản kỹ. Thêm tới{" "}
+                        {REF_RECOMMENDED_SECONDS}–60 giây thì âm sắc ổn định
+                        hơn.
+                      </p>
+                    ) : (
+                      <p className="text-emerald-700 dark:text-emerald-300">
+                        Đủ dài để nhân bản kỹ: app lấy âm sắc trung bình nhiều
+                        khúc và chọn khúc rõ nhất làm mẫu ngữ điệu.
+                      </p>
+                    )}
+                    {stats.clippedRatio > 0.001 && (
+                      <p className="text-rose-600">
+                        Có chỗ bị vỡ tiếng (âm quá to). App sẽ ưu tiên các khúc
+                        không vỡ, nhưng thu lại sẽ tốt hơn.
+                      </p>
+                    )}
+                    {stats.levelDb < -38 && (
+                      <p className="text-amber-700 dark:text-amber-300">
+                        Giọng hơi nhỏ. App tự đưa âm lượng về mức chuẩn, nhưng
+                        nói gần micro hơn sẽ rõ hơn.
+                      </p>
+                    )}
+                  </div>
+                )}
                 {savedVoice && (
                   <p className="text-[12px] text-muted-foreground">
                     Muốn chọn đoạn khác: bấm “Bỏ giọng này” ở bước 3.
@@ -641,6 +867,38 @@ export const VoiceCloningTab: React.FC<VoiceCloningTabProps> = ({
                   Đã lưu “{savedVoice}”. Chọn giọng này ở TTS Studio, Hội thoại
                   hoặc gọi API với voice_id = “{savedVoice}”.
                 </p>
+                {enrollReport?.mode === "long" && (
+                  <div className="space-y-0.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-2 text-[12px] text-foreground">
+                    <p>
+                      Nhân bản kỹ: dùng{" "}
+                      <strong>{enrollReport.seconds_used} giây</strong> giọng
+                      nói từ {enrollReport.windows_used}/
+                      {enrollReport.windows_total} khúc để lấy âm sắc.
+                    </p>
+                    <p>
+                      Mẫu ngữ điệu: giây {enrollReport.prosody_start}–
+                      {enrollReport.prosody_end} của đoạn chọn.
+                    </p>
+                    {enrollReport.quality && (
+                      <p>
+                        Chất lượng mẫu:{" "}
+                        <strong>
+                          {QUALITY_TEXT[enrollReport.quality] ??
+                            enrollReport.quality}
+                        </strong>
+                        {enrollReport.warnings &&
+                          enrollReport.warnings.length > 0 &&
+                          ` (có khúc: ${enrollReport.warnings.join(", ")})`}
+                      </p>
+                    )}
+                  </div>
+                )}
+                {enrollReport?.mode === "short" && (
+                  <p className="text-[12px] text-muted-foreground">
+                    Nhân bản nhanh từ mẫu ngắn. Thu {REF_RECOMMENDED_SECONDS}–60
+                    giây để có bản giống thật hơn.
+                  </p>
+                )}
                 <button
                   className="flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-secondary px-4 py-1.5 font-semibold text-foreground text-xs hover:bg-secondary/70 disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={isDiscarding || isGenerating}

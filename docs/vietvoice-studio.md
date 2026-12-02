@@ -283,7 +283,7 @@ Máy chủ đọc theo **từng câu** (gộp câu quá ngắn) và đo độ d�
 ### 4.6. Dùng giọng nhân bản
 API công khai **không nhận file giọng mẫu** (`POST /api/tts/clone` đã bỏ từ 1.0.2).
 Tạo giọng trong ứng dụng, tab **Nhân bản giọng**, bằng micro (đọc nội dung bất kỳ,
-khuyến nghị 3–8 giây) hoặc nhập MP3. Cả hai không cần ASR. Trước khi lưu, người
+khuyến nghị 30–60 giây, tối đa 120 giây; mẫu từ 10 giây có tiếng trở lên được nhân bản kỹ: âm sắc trung bình nhiều khúc, khúc rõ nhất làm mẫu ngữ điệu) hoặc nhập MP3. Cả hai không cần ASR. Trước khi lưu, người
 dùng xác nhận đây là giọng của mình hoặc đã được chủ giọng cho phép nhân bản và sử dụng.
 Cam kết, thời điểm, nguồn mẫu và phiên bản điều khoản lưu cùng giọng trên máy; xoá
 giọng xoá cả cam kết. Đây không phải xác minh danh tính. Sau đó các endpoint đọc văn
